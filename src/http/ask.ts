@@ -1,0 +1,669 @@
+import { z } from "zod";
+import { emitMinimalLog } from "./logger.js";
+import { getPortfolioData } from "../data/loader.js";
+import { pickLocale } from "../data/localize.js";
+import type { Locale } from "../data/schemas.js";
+import { GetArticlesInputSchema } from "../tools/get-articles.js";
+import { GetExperienceInputSchema } from "../tools/get-experience.js";
+import { GetProfileInputSchema } from "../tools/get-profile.js";
+import { GetStackInputSchema } from "../tools/get-stack.js";
+import { handleGetProject, GetProjectInputSchema } from "../tools/get-project.js";
+import { ListProjectsInputSchema } from "../tools/list-projects.js";
+import { handleGetArticles } from "../tools/get-articles.js";
+import { handleGetExperience } from "../tools/get-experience.js";
+import { handleGetProfile } from "../tools/get-profile.js";
+import { handleGetStack } from "../tools/get-stack.js";
+import { handleListProjects } from "../tools/list-projects.js";
+
+/**
+ * POST /ask — V2 "Pergunte sobre mim" answer endpoint.
+ *
+ * Visual/behavioral contract (Maintainer decision, 26/11/2026):
+ * - Default path is static/deterministic (--via=static): V1 data, zero LLM.
+ * - LLM providers: Cloudflare Workers AI (binding, main) then Groq
+ *   openai/gpt-oss-120b (reserve). Zero-retention providers only.
+ * - Final fallback is always the static answer, and every fallback is
+ *   communicated in the response (never a silent provider swap).
+ * - GEMINI_API_KEY is deliberately NOT part of this endpoint (cut by
+ *   Maintainer decision: data retention / EEA restrictions on the free tier).
+ */
+
+const ALLOWED_ORIGIN = "https://caiobarilli.github.io";
+const LOCAL_DEV_ORIGINS = new Set(["http://127.0.0.1:3000", "http://localhost:3000"]);
+const MAX_ASK_BODY_BYTES = 2_048;
+const MAX_QUESTION_CHARS = 500;
+const RATE_LIMIT_MINUTE = 10;
+const RATE_LIMIT_DAY = 100;
+const LLM_TIMEOUT_MS = 15_000;
+const WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const GROQ_MODEL = "openai/gpt-oss-120b";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const ORCAROUTER_URL = "https://api.orcarouter.ai/v1/chat/completions";
+
+type RateLimitBinding = { limit({ key }: { key: string }): Promise<{ success: boolean }> };
+type KvBinding = {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+};
+type WorkersAiBinding = {
+  run(model: string, input: Record<string, unknown>): Promise<unknown>;
+};
+
+export type AskEnv = {
+  ASK_LLM_ENABLED?: string;
+  ASK_DISABLE_RESERVE?: string;
+  ASK_DEV_ALLOW_LOCALHOST?: string;
+  GROQ_API_KEY?: string;
+  ORCAROUTER_API_KEY?: string;
+  ORCAROUTER_MODEL?: string;
+  AI?: WorkersAiBinding;
+  ASK_RATE_LIMIT_MINUTE?: RateLimitBinding;
+  ASK_RATE_LIMIT_DAY?: KvBinding;
+};
+
+/* Provider ids follow the frontend vocabulary (providers.ts): the Workers AI
+   binding is exposed as "cloudflare". "workers-ai" stays accepted on "via"
+   as a legacy alias. */
+type AskProvider = "static" | "cloudflare" | "groq" | "deepseek";
+
+const PROVIDER_ENUM = ["static", "cloudflare", "groq", "deepseek"] as const;
+
+const VIA_ENUM = ["static", "workers-ai", "cloudflare", "groq", "deepseek"] as const;
+
+const AskBodySchema = z
+  .object({
+    question: z.string().min(1).max(MAX_QUESTION_CHARS),
+    locale: z.enum(["pt-br", "en"]).default("pt-br"),
+    via: z.enum(VIA_ENUM).optional(),
+    provider: z.enum(PROVIDER_ENUM).optional(),
+    tool: z.string().max(64).nullable().optional(),
+    args: z.record(z.string(), z.unknown()).nullable().optional(),
+  })
+  .strict();
+
+type AskBody = z.infer<typeof AskBodySchema>;
+type AskLocale = AskBody["locale"];
+
+function corsHeaders(origin: string): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function resolveAllowedOrigin(request: Request, env?: AskEnv): string | null {
+  const origin = request.headers.get("Origin");
+  if (!origin) {
+    return null;
+  }
+  if (origin === ALLOWED_ORIGIN) {
+    return origin;
+  }
+  const allowLocalDev =
+    env?.ASK_DEV_ALLOW_LOCALHOST === "true" || env?.ASK_DEV_ALLOW_LOCALHOST === "1";
+  if (allowLocalDev && LOCAL_DEV_ORIGINS.has(origin)) {
+    return origin;
+  }
+  return null;
+}
+
+function json(status: number, body: unknown, allowedOrigin: string | null): Response {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (allowedOrigin !== null) {
+    Object.assign(headers, corsHeaders(allowedOrigin));
+  }
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+export function handleAskPreflight(request: Request, env?: AskEnv): Response {
+  const allowedOrigin = resolveAllowedOrigin(request, env);
+  return new Response(null, {
+    status: allowedOrigin !== null ? 204 : 403,
+    headers: allowedOrigin !== null ? corsHeaders(allowedOrigin) : { Vary: "Origin" },
+  });
+}
+
+function clientIp(request: Request): string {
+  return (
+    request.headers.get("CF-Connecting-IP") ??
+    request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ??
+    "unknown"
+  );
+}
+
+const minuteCounters = new Map<string, { windowStart: number; count: number }>();
+
+async function rateLimited(request: Request, env: AskEnv, ip: string): Promise<boolean> {
+  // Minute cap: native rate-limit binding when bound, in-isolate fallback otherwise.
+  if (env.ASK_RATE_LIMIT_MINUTE) {
+    const result = await env.ASK_RATE_LIMIT_MINUTE.limit({ key: ip });
+    if (!result.success) {
+      return true;
+    }
+  } else {
+    const now = Date.now();
+    const entry = minuteCounters.get(ip);
+    if (!entry || now - entry.windowStart >= 60_000) {
+      minuteCounters.set(ip, { windowStart: now, count: 1 });
+    } else if (entry.count >= RATE_LIMIT_MINUTE) {
+      return true;
+    } else {
+      entry.count += 1;
+    }
+  }
+
+  // Daily cap (100/day): KV counter when bound; no fallback quota without it —
+  // an isolate-local map cannot be trusted for a day-long window, so the cap is
+  // enforced by the minute limiter only until the KV binding exists.
+  if (env.ASK_RATE_LIMIT_DAY) {
+    const dayKey = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+    const key = `ask:${ip}:${dayKey}`;
+    const current = Number((await env.ASK_RATE_LIMIT_DAY.get(key)) ?? "0");
+    if (current >= RATE_LIMIT_DAY) {
+      return true;
+    }
+    await env.ASK_RATE_LIMIT_DAY.put(key, String(current + 1), {
+      expirationTtl: 90_000,
+    });
+  }
+  return false;
+}
+
+type Section =
+  | { tool: "get_profile"; data: ReturnType<typeof handleGetProfile> }
+  | { tool: "get_experience"; data: ReturnType<typeof handleGetExperience> }
+  | { tool: "get_stack"; data: ReturnType<typeof handleGetStack> }
+  | { tool: "list_projects"; data: ReturnType<typeof handleListProjects> }
+  | { tool: "get_articles"; data: ReturnType<typeof handleGetArticles> }
+  | { tool: "get_project"; data: ReturnType<typeof handleGetProject> };
+
+type SectionTool = Section["tool"];
+
+const TOOL_ROUTES: Record<SectionTool, (input: unknown) => Section> = {
+  get_profile: (input) => ({
+    tool: "get_profile",
+    data: handleGetProfile(GetProfileInputSchema.parse(input)),
+  }),
+  get_experience: (input) => ({
+    tool: "get_experience",
+    data: handleGetExperience(GetExperienceInputSchema.parse(input)),
+  }),
+  get_stack: (input) => ({
+    tool: "get_stack",
+    data: handleGetStack(GetStackInputSchema.parse(input)),
+  }),
+  list_projects: (input) => ({
+    tool: "list_projects",
+    data: handleListProjects(ListProjectsInputSchema.parse(input)),
+  }),
+  get_articles: (input) => ({
+    tool: "get_articles",
+    data: handleGetArticles(GetArticlesInputSchema.parse(input)),
+  }),
+  get_project: (input) => ({
+    tool: "get_project",
+    data: handleGetProject(GetProjectInputSchema.parse(input)),
+  }),
+};
+
+function isSectionTool(tool: string): tool is SectionTool {
+  return tool in TOOL_ROUTES;
+}
+
+function targetSection(
+  lang: Locale,
+  tool: string | null | undefined,
+  rawArgs: unknown,
+): Section | null {
+  if (!tool || typeof tool !== "string" || !isSectionTool(tool)) {
+    return null;
+  }
+  const args = { ...(typeof rawArgs === "object" && rawArgs !== null ? rawArgs : {}), lang };
+  const route = TOOL_ROUTES[tool];
+  try {
+    return route(args);
+  } catch {
+    return null;
+  }
+}
+
+function retrieveSections(
+  lang: Locale,
+  tool?: string | null,
+  rawArgs?: Record<string, unknown>,
+): { sections: Section[]; targetedTool: SectionTool | null } {
+  const sections: Section[] = [
+    { tool: "get_profile", data: handleGetProfile({ lang, include_story: false }) },
+    { tool: "get_experience", data: handleGetExperience({ lang, section: "all" }) },
+    { tool: "get_stack", data: handleGetStack({ lang }) },
+    { tool: "list_projects", data: handleListProjects({ lang }) },
+    { tool: "get_articles", data: handleGetArticles({ lang, limit: 3 }) },
+  ];
+  const targeted = targetSection(lang, tool, rawArgs);
+  if (targeted) {
+    return {
+      sections: [targeted, ...sections.filter((s) => s.tool !== targeted.tool)],
+      targetedTool: targeted.tool,
+    };
+  }
+  return { sections, targetedTool: null };
+}
+
+const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
+  { match: /projet|project|portfólio|portfolio/i, tool: "list_projects" },
+  { match: /experi|carreira|career|emprego|trabalh/i, tool: "get_experience" },
+  { match: /stack|tecno|tech|ferrament/i, tool: "get_stack" },
+  { match: /artigo|article|medium|texto|post/i, tool: "get_articles" },
+];
+
+type ExperienceRole = {
+  company: string;
+  role: string;
+  period: string;
+  summary: string;
+};
+
+type ExperienceEducation = {
+  institution: string;
+  degree: string;
+  period: string;
+  status: string;
+};
+
+type ExperienceCertification = {
+  title: string;
+  issuer: string;
+  date: string | null;
+};
+
+function formatStaticSection(section: Section, lang: AskLocale): string {
+  const isPt = lang === "pt-br";
+
+  if (section.tool === "get_stack") {
+    const items = section.data.data.items;
+    if (items.length === 0) {
+      return isPt
+        ? "Nenhuma tecnologia encontrada para o filtro informado."
+        : "No technologies matched the requested filter.";
+    }
+    const primary = items.filter((item) => item.focus === "primary");
+    const secondary = items.filter((item) => item.focus === "secondary");
+    const lines: string[] = [];
+    if (primary.length > 0) {
+      lines.push(isPt ? "Tecnologias principais:" : "Primary technologies:");
+      for (const item of primary) {
+        lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
+      }
+    }
+    if (secondary.length > 0) {
+      lines.push(isPt ? "Tecnologias secundárias:" : "Secondary technologies:");
+      for (const item of secondary) {
+        lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
+      }
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "list_projects") {
+    const projects = section.data.data.projects;
+    if (projects.length === 0) {
+      return isPt
+        ? "Nenhum projeto encontrado para o filtro informado."
+        : "No projects matched the requested filter.";
+    }
+    const lines: string[] = [isPt ? "Projetos:" : "Projects:"];
+    for (const project of projects) {
+      lines.push(`- ${project.title} (${project.year}, ${project.status}): ${project.summary}`);
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_experience") {
+    const data = section.data.data;
+    const primaryRoles = data["primary_roles"] as ExperienceRole[] | undefined;
+    const earlierRoles = data["earlier_roles"] as ExperienceRole[] | undefined;
+    const education = data["education"] as ExperienceEducation[] | undefined;
+    const certifications = data["certifications"] as ExperienceCertification[] | undefined;
+    const lines: string[] = [];
+    if (primaryRoles && primaryRoles.length > 0) {
+      lines.push(isPt ? "Experiência principal:" : "Primary experience:");
+      for (const role of primaryRoles) {
+        lines.push(`- ${role.role} — ${role.company} (${role.period}): ${role.summary}`);
+      }
+    }
+    if (earlierRoles && earlierRoles.length > 0) {
+      lines.push(isPt ? "Experiência anterior:" : "Earlier experience:");
+      for (const role of earlierRoles) {
+        lines.push(`- ${role.role} — ${role.company} (${role.period}): ${role.summary}`);
+      }
+    }
+    if (education && education.length > 0) {
+      lines.push(isPt ? "Formação:" : "Education:");
+      for (const edu of education) {
+        lines.push(`- ${edu.degree} — ${edu.institution} (${edu.period}, ${edu.status})`);
+      }
+    }
+    if (certifications && certifications.length > 0) {
+      lines.push(isPt ? "Certificações e cursos:" : "Certifications and courses:");
+      for (const cert of certifications) {
+        lines.push(
+          cert.date
+            ? `- ${cert.title} — ${cert.issuer} (${cert.date})`
+            : `- ${cert.title} — ${cert.issuer}`,
+        );
+      }
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_articles") {
+    const articles = section.data.data.articles;
+    const lines: string[] = [isPt ? "Artigos:" : "Articles:"];
+    for (const article of articles) {
+      lines.push(
+        `- ${article.title} (${article.published_at}): ${article.summary} — ${article.url}`,
+      );
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_project") {
+    const project = section.data.data;
+    const lines: string[] = [
+      `${project.title} (${project.year}, ${project.status})`,
+      project.summary,
+      `${isPt ? "Papel" : "Role"}: ${project.role_and_ownership}`,
+      `${isPt ? "Problema" : "Problem"}: ${project.problem}`,
+      `${isPt ? "Solução" : "Solution"}: ${project.solution}`,
+      `Stack: ${project.stack.join(", ")}`,
+      `${isPt ? "Estudo de caso" : "Case study"}: ${project.links.case_study}`,
+    ];
+    return lines.join("\n");
+  }
+
+  return "";
+}
+
+function staticAnswer(
+  question: string,
+  lang: AskLocale,
+  sections: Section[],
+  targetedTool: SectionTool | null = null,
+): { answer: string; sources: { tool: string; ref: string }[] } {
+  const targeted = targetedTool ? sections.filter((s) => s.tool === targetedTool) : [];
+  const routed = SECTION_ROUTES.filter((r) => r.match.test(question)).map((r) => r.tool);
+  const used =
+    targeted.length > 0
+      ? targeted
+      : routed.length > 0
+        ? sections.filter((s) => routed.includes(s.tool))
+        : sections.filter((s) => s.tool === "get_profile");
+  const profile = sections.find(
+    (s): s is Extract<Section, { tool: "get_profile" }> => s.tool === "get_profile",
+  );
+  const meta = getPortfolioData().meta;
+  const contact = pickLocale(meta.source_urls, lang === "pt-br" ? "pt-br" : "en");
+
+  const lines: string[] = [];
+  if (profile) {
+    const headline = profile.data.data["headline"];
+    const summary = profile.data.data["summary"];
+    const story = profile.data.data["story"];
+    if (typeof headline === "string") {
+      lines.push(headline);
+    }
+    if (typeof summary === "string") {
+      lines.push(summary);
+    }
+    if (Array.isArray(story)) {
+      for (const paragraph of story) {
+        if (typeof paragraph === "string") {
+          lines.push(paragraph);
+        }
+      }
+    }
+  }
+  for (const section of used) {
+    if (section.tool === "get_profile") {
+      continue;
+    }
+    const formatted = formatStaticSection(section, lang);
+    if (formatted) {
+      lines.push(formatted);
+    }
+  }
+  lines.push(contact);
+
+  return {
+    answer: lines.filter(Boolean).join("\n\n"),
+    sources: used.map((s) => ({ tool: s.tool, ref: s.data.meta.source_url })),
+  };
+}
+
+function contextBlock(sections: Section[]): string {
+  return sections
+    .map((s) => `### ${s.tool}\n${JSON.stringify(s.data).slice(0, 2_500)}`)
+    .join("\n\n");
+}
+
+const SYSTEM_PROMPT: Record<AskLocale, string> = {
+  "pt-br":
+    "Você responde perguntas sobre o Caio Barilli usando EXCLUSIVAMENTE o contexto JSON fornecido. Não invente informações. Se a resposta não estiver no contexto, diga que não sabe. Responda em português do Brasil, de forma direta e curta.",
+  en: "You answer questions about Caio Barilli using ONLY the provided JSON context. Never invent information. If the answer is not in the context, say you do not know. Answer in English, directly and briefly.",
+};
+
+function extractLlmText(result: unknown): string | null {
+  const message = result as {
+    response?: string;
+    choices?: { message?: { content?: string } }[];
+  };
+  if (typeof message.response === "string" && message.response.trim().length > 0) {
+    return message.response.trim();
+  }
+  const content = message.choices?.[0]?.message?.content;
+  if (typeof content === "string" && content.trim().length > 0) {
+    return content.trim();
+  }
+  return null;
+}
+
+async function llmAnswer(
+  via: AskProvider,
+  question: string,
+  lang: AskLocale,
+  sections: Section[],
+  env: AskEnv,
+): Promise<{ answer: string; provider: string } | null> {
+  const system = SYSTEM_PROMPT[lang];
+  const user = `Contexto:\n${contextBlock(sections)}\n\nPergunta: ${question}`;
+  const messages = [
+    { role: "system", content: system },
+    { role: "user", content: user },
+  ];
+  try {
+    if (via === "cloudflare") {
+      if (!env.AI) {
+        return null;
+      }
+      const result = await env.AI.run(WORKERS_AI_MODEL, { messages });
+      const answer = extractLlmText(result);
+      return answer ? { answer, provider: "cloudflare" } : null;
+    }
+    if (via === "deepseek") {
+      /* Model id stays pending: the OrcaRouter catalog and the Maintainer's
+         test response disagree, so the model is read from the environment and
+         the provider stays inert until ORCAROUTER_MODEL is configured. */
+      if (!env.ORCAROUTER_API_KEY || !env.ORCAROUTER_MODEL) {
+        return null;
+      }
+      const response = await fetch(ORCAROUTER_URL, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.ORCAROUTER_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: env.ORCAROUTER_MODEL,
+          messages,
+          temperature: 0.2,
+          max_tokens: 1_024,
+        }),
+        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        return null;
+      }
+      const answer = extractLlmText(await response.json());
+      return answer ? { answer, provider: "deepseek" } : null;
+    }
+    if (!env.GROQ_API_KEY) {
+      return null;
+    }
+    const response = await fetch(GROQ_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.GROQ_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages,
+        temperature: 0.2,
+        max_tokens: 1_024,
+      }),
+      signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      return null;
+    }
+    const answer = extractLlmText(await response.json());
+    return answer ? { answer, provider: "groq" } : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function handleAsk(request: Request, env: AskEnv): Promise<Response> {
+  const allowedOrigin = resolveAllowedOrigin(request, env);
+
+  if (request.method === "OPTIONS") {
+    return handleAskPreflight(request, env);
+  }
+  if (request.method !== "POST") {
+    return json(405, { error: "method_not_allowed" }, allowedOrigin);
+  }
+
+  const ip = clientIp(request);
+  try {
+    if (await rateLimited(request, env, ip)) {
+      emitMinimalLog({ tool: "ask", status: 429, durationMs: 0, errorCode: "QUOTA_EXCEEDED" });
+      return json(429, { error: "quota_exceeded" }, allowedOrigin);
+    }
+
+    const rawBody = await request.text();
+    if (rawBody.length > MAX_ASK_BODY_BYTES) {
+      return json(413, { error: "payload_too_large" }, allowedOrigin);
+    }
+    let parsedBody: unknown;
+    try {
+      parsedBody = JSON.parse(rawBody);
+    } catch {
+      return json(400, { error: "invalid_request" }, allowedOrigin);
+    }
+    const body = AskBodySchema.safeParse(parsedBody);
+    if (!body.success) {
+      return json(400, { error: "invalid_request" }, allowedOrigin);
+    }
+
+    const { question, locale } = body.data;
+    if (body.data.provider !== undefined && body.data.via !== undefined) {
+      const legacy = body.data.via === "workers-ai" ? "cloudflare" : body.data.via;
+      if (legacy !== body.data.provider) {
+        return json(400, { error: "ambiguous_provider" }, allowedOrigin);
+      }
+    }
+    const legacyVia = body.data.via;
+    const via: AskProvider =
+      body.data.provider ?? (legacyVia === "workers-ai" ? "cloudflare" : legacyVia) ?? "static";
+    const { sections, targetedTool } = retrieveSections(
+      locale,
+      body.data.tool,
+      body.data.args ?? undefined,
+    );
+
+    if (via === "static") {
+      const { answer, sources } = staticAnswer(question, locale, sections, targetedTool);
+      emitMinimalLog({ tool: "ask", status: 200, durationMs: 0, errorCode: null });
+      return json(
+        200,
+        { answer, provider: "static", sources, meta: { locale, model: null } },
+        allowedOrigin,
+      );
+    }
+
+    const llmEnabled = env.ASK_LLM_ENABLED === "true" || env.ASK_LLM_ENABLED === "1";
+    if (!llmEnabled) {
+      emitMinimalLog({
+        tool: "ask",
+        status: 503,
+        durationMs: 0,
+        errorCode: "PROVIDER_UNAVAILABLE",
+      });
+      return json(503, { error: "provider_unavailable" }, allowedOrigin);
+    }
+
+    const llm = await llmAnswer(via, question, locale, sections, env);
+    /* Reserve chain: a failed Workers AI call drops to the Groq reserve. */
+    const reserveDisabled = env.ASK_DISABLE_RESERVE === "true" || env.ASK_DISABLE_RESERVE === "1";
+    const reserve =
+      llm ??
+      (!reserveDisabled && via === "cloudflare"
+        ? await llmAnswer("groq", question, locale, sections, env)
+        : null);
+    if (reserve) {
+      const resolvedModel =
+        reserve.provider === "groq"
+          ? GROQ_MODEL
+          : reserve.provider === "deepseek"
+            ? (env.ORCAROUTER_MODEL ?? null)
+            : WORKERS_AI_MODEL;
+      emitMinimalLog({ tool: "ask", status: 200, durationMs: 0, errorCode: null });
+      return json(
+        200,
+        {
+          answer: reserve.answer,
+          provider: reserve.provider,
+          sources: sections.map((s) => ({ tool: s.tool, ref: s.data.meta.source_url })),
+          meta: { locale, model: resolvedModel },
+        },
+        allowedOrigin,
+      );
+    }
+
+    /* Communicated fallback: LLM providers failed -> static answer, flagged
+       at the response root per the frontend V2 contract. */
+    const { answer, sources } = staticAnswer(question, locale, sections, targetedTool);
+    emitMinimalLog({ tool: "ask", status: 200, durationMs: 0, errorCode: "LLM_FALLBACK_STATIC" });
+    return json(
+      200,
+      {
+        answer,
+        provider: "static",
+        sources,
+        fallback: { from: via, reason: "unavailable" },
+        meta: { locale, model: null },
+      },
+      allowedOrigin,
+    );
+  } catch {
+    emitMinimalLog({ tool: "ask", status: 500, durationMs: 0, errorCode: "INTERNAL_ERROR" });
+    return json(500, { error: "internal_error" }, allowedOrigin);
+  }
+}

@@ -1,0 +1,744 @@
+import { exports } from "cloudflare:workers";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { handleAsk, type AskEnv } from "../../src/http/ask.js";
+
+const ORIGIN = "https://caiobarilli.github.io";
+
+function askRequest(body: unknown, ip = "203.0.113.10"): Request {
+  return new Request("https://mcp.caiobarilli.workers.dev/ask", {
+    method: "POST",
+    headers: { Origin: ORIGIN, "CF-Connecting-IP": ip, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+const staticEnv: AskEnv = { ASK_LLM_ENABLED: "false" };
+
+describe("POST /ask — CORS", () => {
+  it("answers OPTIONS from the portfolio origin with 204 and CORS headers", async () => {
+    const response = await handleAsk(
+      new Request("https://mcp.caiobarilli.workers.dev/ask", {
+        method: "OPTIONS",
+        headers: { Origin: ORIGIN, "Access-Control-Request-Method": "POST" },
+      }),
+      staticEnv,
+    );
+    expect(response.status).toBe(204);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+  });
+
+  it("rejects OPTIONS from other origins with 403 and no CORS grant", async () => {
+    const response = await handleAsk(
+      new Request("https://mcp.caiobarilli.workers.dev/ask", {
+        method: "OPTIONS",
+        headers: { Origin: "https://evil.example" },
+      }),
+      staticEnv,
+    );
+    expect(response.status).toBe(403);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("omits CORS headers on responses without an allowed Origin", async () => {
+    const request = new Request("https://mcp.caiobarilli.workers.dev/ask", {
+      method: "POST",
+      headers: { "CF-Connecting-IP": "198.51.100.1", "Content-Type": "application/json" },
+      body: JSON.stringify({ question: "quem é o Caio?" }),
+    });
+    const response = await handleAsk(request, staticEnv);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("blocks local dev origins on OPTIONS and POST when ASK_DEV_ALLOW_LOCALHOST is unset", async () => {
+    for (const localOrigin of ["http://127.0.0.1:3000", "http://localhost:3000"]) {
+      const preflight = await handleAsk(
+        new Request("https://mcp.caiobarilli.workers.dev/ask", {
+          method: "OPTIONS",
+          headers: { Origin: localOrigin, "Access-Control-Request-Method": "POST" },
+        }),
+        staticEnv,
+      );
+      expect(preflight.status).toBe(403);
+      expect(preflight.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+      const post = await handleAsk(
+        new Request("https://mcp.caiobarilli.workers.dev/ask", {
+          method: "POST",
+          headers: {
+            Origin: localOrigin,
+            "CF-Connecting-IP": "198.51.100.2",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ question: "quem é o Caio?", provider: "static" }),
+        }),
+        staticEnv,
+      );
+      expect(post.status).toBe(200);
+      expect(post.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    }
+  });
+
+  it("allows local dev origins on OPTIONS and POST when ASK_DEV_ALLOW_LOCALHOST=true and reflects only the authorized origin", async () => {
+    const devCorsEnv: AskEnv = { ASK_LLM_ENABLED: "false", ASK_DEV_ALLOW_LOCALHOST: "true" };
+
+    for (const localOrigin of ["http://127.0.0.1:3000", "http://localhost:3000"]) {
+      const preflight = await handleAsk(
+        new Request("https://mcp.caiobarilli.workers.dev/ask", {
+          method: "OPTIONS",
+          headers: { Origin: localOrigin, "Access-Control-Request-Method": "POST" },
+        }),
+        devCorsEnv,
+      );
+      expect(preflight.status).toBe(204);
+      expect(preflight.headers.get("Access-Control-Allow-Origin")).toBe(localOrigin);
+      expect(preflight.headers.get("Vary")).toBe("Origin");
+
+      const post = await handleAsk(
+        new Request("https://mcp.caiobarilli.workers.dev/ask", {
+          method: "POST",
+          headers: {
+            Origin: localOrigin,
+            "CF-Connecting-IP": "198.51.100.3",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ question: "quem é o Caio?", provider: "static" }),
+        }),
+        devCorsEnv,
+      );
+      expect(post.status).toBe(200);
+      expect(post.headers.get("Access-Control-Allow-Origin")).toBe(localOrigin);
+      expect(post.headers.get("Vary")).toBe("Origin");
+    }
+
+    // Production origin stays authorized with dev flag on
+    const prodPreflight = await handleAsk(
+      new Request("https://mcp.caiobarilli.workers.dev/ask", {
+        method: "OPTIONS",
+        headers: { Origin: ORIGIN, "Access-Control-Request-Method": "POST" },
+      }),
+      devCorsEnv,
+    );
+    expect(prodPreflight.status).toBe(204);
+    expect(prodPreflight.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+
+    // Unknown origins stay blocked even with dev flag on
+    for (const blockedOrigin of ["https://evil.example", "http://127.0.0.1:4000"]) {
+      const blocked = await handleAsk(
+        new Request("https://mcp.caiobarilli.workers.dev/ask", {
+          method: "OPTIONS",
+          headers: { Origin: blockedOrigin, "Access-Control-Request-Method": "POST" },
+        }),
+        devCorsEnv,
+      );
+      expect(blocked.status).toBe(403);
+      expect(blocked.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    }
+  });
+});
+
+describe("POST /ask — contract", () => {
+  it("answers via=static with provider static and sources (LLM flag off)", async () => {
+    const response = await handleAsk(askRequest({ question: "quem é o Caio?" }), staticEnv);
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      answer: string;
+      provider: string;
+      sources: { tool: string; ref: string }[];
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.answer.length).toBeGreaterThan(0);
+    expect(body.sources[0]?.tool).toBe("get_profile");
+    expect(body.sources[0]?.ref).toMatch(/^https?:\/\//);
+  });
+
+  it("rejects an unknown provider with 400", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "oi", via: "gemini" }, "203.0.113.11"),
+      staticEnv,
+    );
+    expect(response.status).toBe(400);
+    const body = await response.json<{ error: string }>();
+    expect(body.error).toBe("invalid_request");
+  });
+
+  it("rejects oversized bodies with 413", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "x".repeat(3_000) }, "203.0.113.12"),
+      staticEnv,
+    );
+    expect(response.status).toBe(413);
+    expect((await response.json<{ error: string }>()).error).toBe("payload_too_large");
+  });
+
+  it("rejects invalid JSON with 400", async () => {
+    const request = new Request("https://mcp.caiobarilli.workers.dev/ask", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "CF-Connecting-IP": "203.0.113.13" },
+      body: "not-json",
+    });
+    const response = await handleAsk(request, staticEnv);
+    expect(response.status).toBe(400);
+  });
+
+  it("rejects non-POST with 405", async () => {
+    const response = await handleAsk(
+      new Request("https://mcp.caiobarilli.workers.dev/ask", { method: "GET" }),
+      staticEnv,
+    );
+    expect(response.status).toBe(405);
+  });
+});
+
+describe("POST /ask — LLM providers and fallback", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("returns 503 provider_unavailable when the flag is off", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "workers-ai" }, "203.0.113.20"),
+      staticEnv,
+    );
+    expect(response.status).toBe(503);
+    expect((await response.json<{ error: string }>()).error).toBe("provider_unavailable");
+  });
+
+  it("uses the Workers AI binding when the flag is on", async () => {
+    const env = {
+      ASK_LLM_ENABLED: "true",
+      AI: { run: vi.fn().mockResolvedValue({ response: "Resposta via Workers AI." }) },
+    };
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "workers-ai" }, "203.0.113.21"),
+      env,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{ provider: string; meta: { model: string } }>();
+    expect(body.provider).toBe("cloudflare");
+    expect(body.meta.model).toContain("@cf/");
+  });
+
+  it("falls back to Groq when Workers AI fails", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ choices: [{ message: { content: "Resposta via Groq." } }] }), {
+        status: 200,
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const env = {
+      ASK_LLM_ENABLED: "true",
+      GROQ_API_KEY: "test-key",
+      AI: { run: vi.fn().mockRejectedValue(new Error("workers ai down")) },
+    };
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "workers-ai" }, "203.0.113.22"),
+      env,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{ provider: string }>();
+    expect(body.provider).toBe("groq");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.groq.com/openai/v1/chat/completions",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+
+  it("falls back to the communicated static answer when every LLM fails", async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new Error("groq down"));
+    vi.stubGlobal("fetch", fetchMock);
+    const env = {
+      ASK_LLM_ENABLED: "true",
+      AI: { run: vi.fn().mockRejectedValue(new Error("down")) },
+    };
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "groq" }, "203.0.113.23"),
+      env,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.fallback.from).toBe("groq");
+    expect(body.fallback.reason).toBe("unavailable");
+  });
+
+  it("never reaches the LLM without an API key", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const env = { ASK_LLM_ENABLED: "true" };
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "groq" }, "203.0.113.24"),
+      env,
+    );
+    expect(response.status).toBe(200);
+    expect((await response.json<{ provider: string }>()).provider).toBe("static");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("POST /ask — rate limiting", () => {
+  it("applies the 10/minute cap via the in-isolate limiter when no binding exists", async () => {
+    const ip = "203.0.113.30";
+    for (let i = 0; i < 10; i += 1) {
+      const response = await handleAsk(
+        askRequest({ question: `pergunta ${String(i)}` }, ip),
+        staticEnv,
+      );
+      expect(response.status).toBe(200);
+    }
+    const blocked = await handleAsk(askRequest({ question: "11ª" }, ip), staticEnv);
+    expect(blocked.status).toBe(429);
+    expect((await blocked.json<{ error: string }>()).error).toBe("quota_exceeded");
+  });
+
+  it("enforces the daily cap through the KV binding when present", async () => {
+    const store = new Map<string, string>();
+    const env = {
+      ...staticEnv,
+      ASK_RATE_LIMIT_DAY: {
+        get: (key: string) => Promise.resolve(store.get(key) ?? null),
+        put: (key: string, value: string) => {
+          store.set(key, value);
+          return Promise.resolve();
+        },
+      },
+    };
+    const ip = "203.0.113.31";
+    for (let i = 0; i < 100; i += 1) {
+      await handleAsk(askRequest({ question: `pergunta ${String(i)}` }, ip), env);
+    }
+    const blocked = await handleAsk(askRequest({ question: "101ª" }, ip), env);
+    expect(blocked.status).toBe(429);
+  });
+
+  it("uses the native minute rate-limit binding when present", async () => {
+    let calls = 0;
+    const env = {
+      ...staticEnv,
+      ASK_RATE_LIMIT_MINUTE: {
+        limit: () => {
+          calls += 1;
+          return Promise.resolve({ success: calls <= 1 });
+        },
+      },
+    };
+    const ok = await handleAsk(askRequest({ question: "primeira" }, "203.0.113.32"), env);
+    expect(ok.status).toBe(200);
+    const blocked = await handleAsk(askRequest({ question: "segunda" }, "203.0.113.32"), env);
+    expect(blocked.status).toBe(429);
+  });
+});
+
+describe("POST /ask — frontend V2 contract", () => {
+  it("accepts provider and tool/args fields from the frontend", async () => {
+    const response = await handleAsk(
+      askRequest(
+        { question: "fale dos projetos", provider: "static", tool: "list_projects", args: {} },
+        "203.0.113.40",
+      ),
+      staticEnv,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      provider: string;
+      sources: { tool: string; ref: string }[];
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.sources.some((s) => s.tool === "list_projects")).toBe(true);
+    expect(body.sources[0]?.tool).toBe("list_projects");
+    expect(body.sources.every((s) => /^https?:\/\//.test(s.ref))).toBe(true);
+  });
+
+  it("keeps back-compat with the via field", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", via: "static" }, "203.0.113.41"),
+      staticEnv,
+    );
+    expect(response.status).toBe(200);
+    expect((await response.json<{ provider: string }>()).provider).toBe("static");
+  });
+
+  it("rejects ambiguous provider + via with 400", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "oi", provider: "static", via: "groq" }, "203.0.113.42"),
+      staticEnv,
+    );
+    expect(response.status).toBe(400);
+    expect((await response.json<{ error: string }>()).error).toBe("ambiguous_provider");
+  });
+
+  it("treats deepseek without key/model as unavailable and communicates the static fallback", async () => {
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", provider: "deepseek" }, "203.0.113.43"),
+      { ASK_LLM_ENABLED: "true" },
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.fallback.from).toBe("deepseek");
+    expect(body.fallback.reason).toBe("unavailable");
+  });
+
+  it("routes deepseek through OrcaRouter when key and model are set", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ choices: [{ message: { content: "Resposta DeepSeek." } }] }),
+          { status: 200 },
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    const env = {
+      ASK_LLM_ENABLED: "true",
+      ORCAROUTER_API_KEY: "test-key",
+      ORCAROUTER_MODEL: "deepseek/deepseek-chat",
+    };
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", provider: "deepseek" }, "203.0.113.44"),
+      env,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{ provider: string; meta: { model: string | null } }>();
+    expect(body.provider).toBe("deepseek");
+    expect(body.meta.model).toBe("deepseek/deepseek-chat");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.orcarouter.ai/v1/chat/completions",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+});
+
+describe("POST /ask — Static MCP formatting and tool/args regression", () => {
+  type AskResponseBody = {
+    answer: string;
+    provider: string;
+    sources: { tool: string; ref: string }[];
+    fallback?: { from: string; reason: string };
+    meta: { locale: string; model: string | null };
+  };
+
+  function assertReadableAnswer(answer: string): void {
+    expect(answer).not.toContain('{"meta"');
+    expect(answer).not.toContain('"data":');
+    expect(answer).not.toMatch(
+      /^\[(get_stack|list_projects|get_experience|get_articles|get_project)\]/m,
+    );
+  }
+
+  it("formats get_stack in pt-br without raw JSON or truncation", async () => {
+    const response = await handleAsk(
+      askRequest(
+        { question: "Quais tecnologias você utiliza?", locale: "pt-br", provider: "static" },
+        "203.0.113.50",
+      ),
+      staticEnv,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<AskResponseBody>();
+    expect(body.provider).toBe("static");
+    assertReadableAnswer(body.answer);
+    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.answer).toContain("PHP");
+    expect(body.answer).toContain("Laravel");
+    expect(body.answer).toContain("Angular");
+    expect(body.sources).toHaveLength(1);
+    expect(body.sources[0]?.tool).toBe("get_stack");
+    expect(body.sources[0]?.ref).toMatch(/^https?:\/\//);
+  });
+
+  it("formats get_stack in en without raw JSON or truncation", async () => {
+    const response = await handleAsk(
+      askRequest(
+        { question: "What tech stack do you use?", locale: "en", provider: "static" },
+        "203.0.113.51",
+      ),
+      staticEnv,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<AskResponseBody>();
+    assertReadableAnswer(body.answer);
+    expect(body.answer).toContain("Primary technologies:");
+    expect(body.answer).toContain("Secondary technologies:");
+    expect(body.answer).toContain("Terraform");
+    expect(body.sources[0]?.tool).toBe("get_stack");
+  });
+
+  it("formats list_projects, get_experience and get_articles without raw JSON", async () => {
+    const cases = [
+      {
+        question: "Quais são os projetos?",
+        tool: "list_projects",
+        expected: "Projetos:",
+        ip: "203.0.113.52",
+      },
+      {
+        question: "Qual sua experiência profissional?",
+        tool: "get_experience",
+        expected: "Experiência principal:",
+        ip: "203.0.113.53",
+      },
+      {
+        question: "Quais artigos você publicou?",
+        tool: "get_articles",
+        expected: "Artigos:",
+        ip: "203.0.113.54",
+      },
+    ];
+
+    for (const item of cases) {
+      const response = await handleAsk(
+        askRequest({ question: item.question, locale: "pt-br", provider: "static" }, item.ip),
+        staticEnv,
+      );
+      expect(response.status).toBe(200);
+      const body = await response.json<AskResponseBody>();
+      assertReadableAnswer(body.answer);
+      expect(body.answer).toContain(item.expected);
+      expect(body.sources[0]?.tool).toBe(item.tool);
+      expect(body.sources[0]?.ref).toMatch(/^https?:\/\//);
+    }
+  });
+
+  it("respects explicit tool/args including get_project and filters", async () => {
+    const projectRes = await handleAsk(
+      askRequest(
+        {
+          question: "Detalhes do Keeptask",
+          locale: "pt-br",
+          provider: "static",
+          tool: "get_project",
+          args: { slug: "keeptask" },
+        },
+        "203.0.113.55",
+      ),
+      staticEnv,
+    );
+    expect(projectRes.status).toBe(200);
+    const projectBody = await projectRes.json<AskResponseBody>();
+    assertReadableAnswer(projectBody.answer);
+    expect(projectBody.answer).toContain("Keeptask");
+    expect(projectBody.answer).toContain("Estudo de caso:");
+    expect(projectBody.sources[0]?.tool).toBe("get_project");
+    expect(projectBody.sources[0]?.ref).toContain("/projects/keeptask/");
+
+    const filteredStackRes = await handleAsk(
+      askRequest(
+        {
+          question: "Infraestrutura",
+          locale: "en",
+          provider: "static",
+          tool: "get_stack",
+          args: { domain: "devops-iac" },
+        },
+        "203.0.113.56",
+      ),
+      staticEnv,
+    );
+    expect(filteredStackRes.status).toBe(200);
+    const filteredStackBody = await filteredStackRes.json<AskResponseBody>();
+    assertReadableAnswer(filteredStackBody.answer);
+    expect(filteredStackBody.answer).toContain("Terraform");
+    expect(filteredStackBody.answer).not.toContain("- PHP:");
+    expect(filteredStackBody.sources[0]?.tool).toBe("get_stack");
+
+    const invalidArgsRes = await handleAsk(
+      askRequest(
+        {
+          question: "Detalhes",
+          locale: "pt-br",
+          provider: "static",
+          tool: "get_project",
+          args: { slug: "inexistente" },
+        },
+        "203.0.113.57",
+      ),
+      staticEnv,
+    );
+    expect(invalidArgsRes.status).toBe(200);
+    const invalidArgsBody = await invalidArgsRes.json<AskResponseBody>();
+    assertReadableAnswer(invalidArgsBody.answer);
+    expect(invalidArgsBody.sources[0]?.tool).toBe("get_profile");
+  });
+
+  it("formats readable static fallback when LLM provider fails on stack question", async () => {
+    const response = await handleAsk(
+      askRequest(
+        { question: "Quais tecnologias você utiliza?", locale: "pt-br", provider: "groq" },
+        "203.0.113.58",
+      ),
+      { ASK_LLM_ENABLED: "true" },
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<AskResponseBody>();
+    expect(body.provider).toBe("static");
+    expect(body.fallback).toEqual({ from: "groq", reason: "unavailable" });
+    assertReadableAnswer(body.answer);
+    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.sources[0]?.tool).toBe("get_stack");
+  });
+});
+
+describe("POST /ask — AI providers contract, errors and timeouts (mocked)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("returns 503 provider_unavailable for cloudflare, groq and deepseek when flag is off", async () => {
+    const providers = ["cloudflare", "groq", "deepseek"] as const;
+    for (const [index, provider] of providers.entries()) {
+      const response = await handleAsk(
+        askRequest({ question: "Stack?", provider }, `203.0.113.${String(60 + index)}`),
+        staticEnv,
+      );
+      expect(response.status).toBe(503);
+      expect((await response.json<{ error: string }>()).error).toBe("provider_unavailable");
+    }
+  });
+
+  it("falls back to static with communicated fallback on Groq timeout and HTTP 500", async () => {
+    const abortError = new DOMException("Timed out", "TimeoutError");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
+    const timeoutRes = await handleAsk(
+      askRequest({ question: "Stack?", provider: "groq" }, "203.0.113.65"),
+      { ASK_LLM_ENABLED: "true", GROQ_API_KEY: "mock-key" },
+    );
+    expect(timeoutRes.status).toBe(200);
+    const timeoutBody = await timeoutRes.json<{
+      provider: string;
+      answer: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(timeoutBody.provider).toBe("static");
+    expect(timeoutBody.fallback).toEqual({ from: "groq", reason: "unavailable" });
+    expect(timeoutBody.answer).not.toContain('{"meta"');
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("upstream error", { status: 500 })),
+    );
+    const errRes = await handleAsk(
+      askRequest({ question: "Stack?", provider: "groq" }, "203.0.113.66"),
+      { ASK_LLM_ENABLED: "true", GROQ_API_KEY: "mock-key" },
+    );
+    expect(errRes.status).toBe(200);
+    const errBody = await errRes.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(errBody.provider).toBe("static");
+    expect(errBody.fallback).toEqual({ from: "groq", reason: "unavailable" });
+  });
+
+  it("falls back to static on DeepSeek timeout and HTTP error", async () => {
+    const abortError = new DOMException("Timed out", "TimeoutError");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
+    const timeoutRes = await handleAsk(
+      askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
+      {
+        ASK_LLM_ENABLED: "true",
+        ORCAROUTER_API_KEY: "mock-key",
+        ORCAROUTER_MODEL: "deepseek/deepseek-chat",
+      },
+    );
+    expect(timeoutRes.status).toBe(200);
+    const timeoutBody = await timeoutRes.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(timeoutBody.provider).toBe("static");
+    expect(timeoutBody.fallback).toEqual({ from: "deepseek", reason: "unavailable" });
+  });
+
+  it("returns model metadata for cloudflare and groq when mocked providers succeed", async () => {
+    const aiRun = vi.fn().mockResolvedValue({ response: "Resposta Workers AI." });
+    const cfRes = await handleAsk(
+      askRequest({ question: "Stack?", provider: "cloudflare" }, "203.0.113.68"),
+      {
+        ASK_LLM_ENABLED: "true",
+        AI: { run: aiRun },
+      },
+    );
+    expect(cfRes.status).toBe(200);
+    const cfBody = await cfRes.json<{ provider: string; meta: { model: string | null } }>();
+    expect(cfBody.provider).toBe("cloudflare");
+    expect(cfBody.meta.model).toBe("@cf/meta/llama-3.3-70b-instruct-fp8-fast");
+    expect(aiRun).toHaveBeenCalledWith(
+      "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      expect.any(Object),
+    );
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ choices: [{ message: { content: "Resposta Groq." } }] }), {
+          status: 200,
+        }),
+      ),
+    );
+    const groqRes = await handleAsk(
+      askRequest({ question: "Stack?", provider: "groq" }, "203.0.113.69"),
+      { ASK_LLM_ENABLED: "true", GROQ_API_KEY: "mock-key" },
+    );
+    expect(groqRes.status).toBe(200);
+    const groqBody = await groqRes.json<{ provider: string; meta: { model: string | null } }>();
+    expect(groqBody.provider).toBe("groq");
+    expect(groqBody.meta.model).toBe("openai/gpt-oss-120b");
+  });
+
+  it("isolates cloudflare failure without calling groq when ASK_DISABLE_RESERVE is enabled", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await handleAsk(
+      askRequest({ question: "Stack?", provider: "cloudflare" }, "203.0.113.71"),
+      {
+        ASK_LLM_ENABLED: "true",
+        ASK_DISABLE_RESERVE: "true",
+        GROQ_API_KEY: "mock-key",
+        AI: { run: vi.fn().mockRejectedValue(new Error("workers ai failed")) },
+      },
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.fallback).toEqual({ from: "cloudflare", reason: "unavailable" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("handles POST /ask with provider=static through the Worker fetch entrypoint", async () => {
+    const response = await exports.default.fetch("https://mcp.caiobarilli.workers.dev/ask", {
+      method: "POST",
+      headers: {
+        Origin: ORIGIN,
+        "CF-Connecting-IP": "203.0.113.70",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        question: "Quais tecnologias você utiliza?",
+        locale: "pt-br",
+        provider: "static",
+      }),
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      answer: string;
+      provider: string;
+      sources: { tool: string; ref: string }[];
+      meta: { locale: string; model: string | null };
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.meta).toEqual({ locale: "pt-br", model: null });
+    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.answer).not.toContain('{"meta"');
+    expect(body.sources[0]?.tool).toBe("get_stack");
+  });
+});
