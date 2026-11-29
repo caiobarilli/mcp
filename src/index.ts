@@ -1,4 +1,5 @@
 import { createMcpHandler } from "agents/mcp/server";
+import { handleAsk } from "./http/ask.js";
 import { emitMinimalLog } from "./http/logger.js";
 import { buildCorsHeaders, guardMcpRequest, jsonRpcErrorResponse } from "./http/security.js";
 import { createMcpServer } from "./server.js";
@@ -12,6 +13,18 @@ const mcpHandler = createMcpHandler(createMcpServer, {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const startedAt = Date.now();
+
+    if (new URL(request.url).pathname === "/ask") {
+      const askResponse = await handleAsk(request, env);
+      emitMinimalLog({
+        tool: "ask",
+        status: askResponse.status,
+        durationMs: Date.now() - startedAt,
+        errorCode: askResponse.status >= 400 ? `HTTP_${String(askResponse.status)}` : null,
+      });
+      return askResponse;
+    }
+
     const guarded = await guardMcpRequest(request);
 
     if (!guarded.ok) {

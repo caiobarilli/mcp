@@ -8,4 +8,17 @@
   "observability": {
     "enabled": false,
   },
+  "ai": {
+    "binding": "AI",
+  },
+  "ratelimits": [
+    {
+      "name": "ASK_RATE_LIMIT_MINUTE",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+  ],
+  "vars": {
+    "ASK_LLM_ENABLED": "false",
+  },
 }
