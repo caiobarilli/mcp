@@ -385,7 +385,7 @@ describe("POST /ask — frontend V2 contract", () => {
     expect(body.fallback.reason).toBe("unavailable");
   });
 
-  it("routes deepseek through OrcaRouter when key and model are set", async () => {
+  it("routes deepseek through OrcaRouter when key and allowlisted free model are set", async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValue(
@@ -398,7 +398,7 @@ describe("POST /ask — frontend V2 contract", () => {
     const env = {
       ASK_LLM_ENABLED: "true",
       ORCAROUTER_API_KEY: "test-key",
-      ORCAROUTER_MODEL: "deepseek/deepseek-chat",
+      ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-free",
     };
     const response = await handleAsk(
       askRequest({ question: "quem é o Caio?", provider: "deepseek" }, "203.0.113.44"),
@@ -407,11 +407,63 @@ describe("POST /ask — frontend V2 contract", () => {
     expect(response.status).toBe(200);
     const body = await response.json<{ provider: string; meta: { model: string | null } }>();
     expect(body.provider).toBe("deepseek");
-    expect(body.meta.model).toBe("deepseek/deepseek-chat");
+    expect(body.meta.model).toBe("deepseek/deepseek-v4.1-flash-free");
     expect(fetchMock).toHaveBeenCalledWith(
       "https://api.orcarouter.ai/v1/chat/completions",
       expect.objectContaining({ method: "POST" }),
     );
+  });
+
+  it("rejects non-free OrcaRouter model ids without calling fetch and falls back to static", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await handleAsk(
+      askRequest({ question: "quem é o Caio?", provider: "deepseek" }, "203.0.113.45"),
+      {
+        ASK_LLM_ENABLED: "true",
+        ORCAROUTER_API_KEY: "test-key",
+        ORCAROUTER_MODEL: "deepseek/deepseek-chat",
+      },
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{
+      provider: string;
+      fallback: { from: string; reason: string };
+    }>();
+    expect(body.provider).toBe("static");
+    expect(body.fallback).toEqual({ from: "deepseek", reason: "unavailable" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("falls back to static when cloudflare AI binding or groq secret is missing", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const missingAi = await handleAsk(
+      askRequest({ question: "quem é o Caio?", provider: "cloudflare" }, "203.0.113.46"),
+      { ASK_LLM_ENABLED: "true" },
+    );
+    expect(missingAi.status).toBe(200);
+    expect(
+      await missingAi.json<{ provider: string; fallback: { from: string; reason: string } }>(),
+    ).toMatchObject({
+      provider: "static",
+      fallback: { from: "cloudflare", reason: "unavailable" },
+    });
+
+    const missingGroq = await handleAsk(
+      askRequest({ question: "quem é o Caio?", provider: "groq" }, "203.0.113.47"),
+      { ASK_LLM_ENABLED: "true" },
+    );
+    expect(missingGroq.status).toBe(200);
+    expect(
+      await missingGroq.json<{ provider: string; fallback: { from: string; reason: string } }>(),
+    ).toMatchObject({
+      provider: "static",
+      fallback: { from: "groq", reason: "unavailable" },
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 

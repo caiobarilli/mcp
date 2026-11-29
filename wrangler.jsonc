@@ -20,5 +20,6 @@
   ],
   "vars": {
     "ASK_LLM_ENABLED": "false",
+    "ORCAROUTER_MODEL": "deepseek/deepseek-v4.1-flash-free",
   },
 }

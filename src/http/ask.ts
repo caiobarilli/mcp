@@ -39,6 +39,7 @@ const WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const GROQ_MODEL = "openai/gpt-oss-120b";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const ORCAROUTER_URL = "https://api.orcarouter.ai/v1/chat/completions";
+const ORCAROUTER_ALLOWED_MODEL = "deepseek/deepseek-v4.1-flash-free";
 
 type RateLimitBinding = { limit({ key }: { key: string }): Promise<{ success: boolean }> };
 type KvBinding = {
@@ -497,10 +498,7 @@ async function llmAnswer(
       return answer ? { answer, provider: "cloudflare" } : null;
     }
     if (via === "deepseek") {
-      /* Model id stays pending: the OrcaRouter catalog and the Maintainer's
-         test response disagree, so the model is read from the environment and
-         the provider stays inert until ORCAROUTER_MODEL is configured. */
-      if (!env.ORCAROUTER_API_KEY || !env.ORCAROUTER_MODEL) {
+      if (!env.ORCAROUTER_API_KEY || env.ORCAROUTER_MODEL !== ORCAROUTER_ALLOWED_MODEL) {
         return null;
       }
       const response = await fetch(ORCAROUTER_URL, {
@@ -510,7 +508,7 @@ async function llmAnswer(
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: env.ORCAROUTER_MODEL,
+          model: ORCAROUTER_ALLOWED_MODEL,
           messages,
           temperature: 0.2,
           max_tokens: 1_024,
@@ -632,7 +630,7 @@ export async function handleAsk(request: Request, env: AskEnv): Promise<Response
         reserve.provider === "groq"
           ? GROQ_MODEL
           : reserve.provider === "deepseek"
-            ? (env.ORCAROUTER_MODEL ?? null)
+            ? ORCAROUTER_ALLOWED_MODEL
             : WORKERS_AI_MODEL;
       emitMinimalLog({ tool: "ask", status: 200, durationMs: 0, errorCode: null });
       return json(
