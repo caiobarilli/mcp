@@ -867,4 +867,79 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(broadParsed.data.total_available).toBe(17);
     expect(broadParsed.data.articles.length).toBeGreaterThanOrEqual(10);
   });
+
+  it("routes personal, interests, faq and achievements on demand in static mode without raw JSON", async () => {
+    const cases = [
+      {
+        question: "Quais idiomas e valores pessoais você tem?",
+        tool: "get_personal",
+        expected: "Português (Nativo)",
+        ip: "203.0.113.85",
+      },
+      {
+        question: "Quais esportes você pratica e quais não gosta?",
+        tool: "get_interests",
+        expected: "Esportes acompanhados: Nenhum",
+        ip: "203.0.113.86",
+      },
+      {
+        question: "Caio consegue entregar um projeto novo?",
+        tool: "get_faq",
+        expected: "Perguntas frequentes:",
+        ip: "203.0.113.87",
+      },
+      {
+        question: "Quais são suas principais conquistas e marcos?",
+        tool: "get_achievements",
+        expected: "Conquistas e marcos:",
+        ip: "203.0.113.88",
+      },
+    ];
+
+    for (const item of cases) {
+      const response = await handleAsk(
+        askRequest({ question: item.question, locale: "pt-br", provider: "static" }, item.ip),
+        staticEnv,
+      );
+      expect(response.status).toBe(200);
+      const body = await response.json<{ answer: string; sources: { tool: string }[] }>();
+      expect(body.answer).not.toContain('{"meta"');
+      expect(body.answer).toContain(item.expected);
+      expect(body.sources.map((s) => s.tool)).toContain(item.tool);
+    }
+  });
+
+  it("keeps default LLM context lean on general questions and loads personal sections only on demand", async () => {
+    const runMock = vi.fn().mockResolvedValue({ response: "Resposta de teste." });
+    const aiEnv = {
+      ASK_LLM_ENABLED: "true",
+      ASK_DISABLE_RESERVE: "true",
+      AI: { run: runMock },
+    };
+
+    const generalRes = await handleAsk(
+      askRequest(
+        { question: "Qual sua stack principal?", locale: "pt-br", provider: "cloudflare" },
+        "203.0.113.89",
+      ),
+      aiEnv,
+    );
+    expect(generalRes.status).toBe(200);
+    const generalInput = runMock.mock.calls[0]?.[1] as { messages: { content: string }[] };
+    const generalContent = generalInput.messages[1]?.content ?? "";
+    expect(generalContent).not.toContain("### get_personal");
+    expect(generalContent).not.toContain("### get_interests");
+
+    const sportsRes = await handleAsk(
+      askRequest(
+        { question: "Quais esportes você pratica?", locale: "pt-br", provider: "cloudflare" },
+        "203.0.113.90",
+      ),
+      aiEnv,
+    );
+    expect(sportsRes.status).toBe(200);
+    const sportsInput = runMock.mock.calls[1]?.[1] as { messages: { content: string }[] };
+    const sportsContent = sportsInput.messages[1]?.content ?? "";
+    expect(sportsContent).toContain("### get_interests");
+  });
 });

@@ -3,8 +3,12 @@ import { emitMinimalLog } from "./logger.js";
 import { getPortfolioData } from "../data/loader.js";
 import { pickLocale } from "../data/localize.js";
 import type { Locale } from "../data/schemas.js";
+import { GetAchievementsInputSchema, handleGetAchievements } from "../tools/get-achievements.js";
 import { GetArticlesInputSchema } from "../tools/get-articles.js";
 import { GetExperienceInputSchema } from "../tools/get-experience.js";
+import { GetFaqInputSchema, handleGetFaq } from "../tools/get-faq.js";
+import { GetInterestsInputSchema, handleGetInterests } from "../tools/get-interests.js";
+import { GetPersonalInputSchema, handleGetPersonal } from "../tools/get-personal.js";
 import { GetProfileInputSchema } from "../tools/get-profile.js";
 import { GetStackInputSchema } from "../tools/get-stack.js";
 import { handleGetProject, GetProjectInputSchema } from "../tools/get-project.js";
@@ -186,7 +190,11 @@ type Section =
   | { tool: "get_stack"; data: ReturnType<typeof handleGetStack> }
   | { tool: "list_projects"; data: ReturnType<typeof handleListProjects> }
   | { tool: "get_articles"; data: ArticlesSectionData }
-  | { tool: "get_project"; data: ReturnType<typeof handleGetProject> };
+  | { tool: "get_project"; data: ReturnType<typeof handleGetProject> }
+  | { tool: "get_personal"; data: ReturnType<typeof handleGetPersonal> }
+  | { tool: "get_interests"; data: ReturnType<typeof handleGetInterests> }
+  | { tool: "get_faq"; data: ReturnType<typeof handleGetFaq> }
+  | { tool: "get_achievements"; data: ReturnType<typeof handleGetAchievements> };
 
 type SectionTool = Section["tool"];
 
@@ -214,6 +222,22 @@ const TOOL_ROUTES: Record<SectionTool, (input: unknown) => Section> = {
   get_project: (input) => ({
     tool: "get_project",
     data: handleGetProject(GetProjectInputSchema.parse(input)),
+  }),
+  get_personal: (input) => ({
+    tool: "get_personal",
+    data: handleGetPersonal(GetPersonalInputSchema.parse(input)),
+  }),
+  get_interests: (input) => ({
+    tool: "get_interests",
+    data: handleGetInterests(GetInterestsInputSchema.parse(input)),
+  }),
+  get_faq: (input) => ({
+    tool: "get_faq",
+    data: handleGetFaq(GetFaqInputSchema.parse(input)),
+  }),
+  get_achievements: (input) => ({
+    tool: "get_achievements",
+    data: handleGetAchievements(GetAchievementsInputSchema.parse(input)),
   }),
 };
 
@@ -318,6 +342,72 @@ function selectArticlesForAsk(lang: Locale, question?: string): ArticlesSectionD
   return handleGetArticlesCompactIndex(lang);
 }
 
+function detectInterestsSection(
+  question: string,
+): "all" | "hobbies" | "sports" | "music" | "gastronomy" | "travel" | "culture" {
+  if (/esporte|sport|skate|futebol|soccer|monociclo|muscula/i.test(question)) {
+    return "sports";
+  }
+  if (/m[uú]sica|music|jazz|reggae|show|sertanejo|funk|gospel/i.test(question)) {
+    return "music";
+  }
+  if (/comida|food|bebida|drink|cozinha|cook|prato|pizza|gastron|cogumelo/i.test(question)) {
+    return "gastronomy";
+  }
+  if (/viage|travel|destino|resort|trist[aã]o/i.test(question)) {
+    return "travel";
+  }
+  if (/filme|movie|s[eé]rie|livro|book|jogo|game|criador|canal|tiktok|aposta/i.test(question)) {
+    return "culture";
+  }
+  if (/hobbi|passatempo|jardin|planta|calopsita|fim de semana/i.test(question)) {
+    return "hobbies";
+  }
+  return "all";
+}
+
+function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
+  if (!question) {
+    return [];
+  }
+  const extra: Section[] = [];
+  if (
+    /pessoal|personal|origem|origin|idioma|language|valor|value|personalidade|personality|rotina|routine|home office/i.test(
+      question,
+    )
+  ) {
+    extra.push({ tool: "get_personal", data: handleGetPersonal({ lang, section: "all" }) });
+  }
+  if (
+    /hobbi|interesse|interest|esporte|sport|skate|futebol|soccer|m[uú]sica|music|comida|food|bebida|drink|viage|travel|filme|movie|s[eé]rie|livro|book|jogo|game|gosta|desgosta|like|dislike|jardin|planta/i.test(
+      question,
+    )
+  ) {
+    extra.push({
+      tool: "get_interests",
+      data: handleGetInterests({ lang, section: detectInterestsSection(question) }),
+    });
+  }
+  if (
+    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media/i.test(
+      question,
+    )
+  ) {
+    extra.push({
+      tool: "get_faq",
+      data: handleGetFaq({ lang, category: "all", include_policy: true }),
+    });
+  }
+  if (
+    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me/i.test(
+      question,
+    )
+  ) {
+    extra.push({ tool: "get_achievements", data: handleGetAchievements({ lang }) });
+  }
+  return extra;
+}
+
 function retrieveSections(
   lang: Locale,
   tool?: string | null,
@@ -330,6 +420,7 @@ function retrieveSections(
     { tool: "get_stack", data: handleGetStack({ lang }) },
     { tool: "list_projects", data: handleListProjects({ lang }) },
     { tool: "get_articles", data: selectArticlesForAsk(lang, question) },
+    ...onDemandPersonalSections(lang, question),
   ];
   const targeted = targetSection(lang, tool, rawArgs);
   if (targeted) {
@@ -346,6 +437,26 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   { match: /experi|carreira|career|emprego|trabalh/i, tool: "get_experience" },
   { match: /stack|tecno|tech|ferrament/i, tool: "get_stack" },
   { match: /artigo|article|medium|texto|post/i, tool: "get_articles" },
+  {
+    match:
+      /pessoal|personal|origem|origin|idioma|language|valor|value|personalidade|personality|rotina|routine|home office/i,
+    tool: "get_personal",
+  },
+  {
+    match:
+      /hobbi|interesse|interest|esporte|sport|skate|futebol|soccer|m[uú]sica|music|comida|food|bebida|drink|viage|travel|filme|movie|s[eé]rie|livro|book|jogo|game|gosta|desgosta|like|dislike|jardin|planta/i,
+    tool: "get_interests",
+  },
+  {
+    match:
+      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media/i,
+    tool: "get_faq",
+  },
+  {
+    match:
+      /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me/i,
+    tool: "get_achievements",
+  },
 ];
 
 type ExperienceRole = {
@@ -486,6 +597,112 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
       `Stack: ${project.stack.join(", ")}`,
       `${isPt ? "Estudo de caso" : "Case study"}: ${project.links.case_study}`,
     ];
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_personal") {
+    const data = section.data.data;
+    const lines: string[] = [isPt ? "Perfil pessoal:" : "Personal profile:"];
+    const origin = data["origin"] as
+      { city: string; birth_year: number; city_relationship: string } | undefined;
+    if (origin) {
+      lines.push(
+        `- ${isPt ? "Origem" : "Origin"}: ${origin.city} (${isPt ? "nascido em" : "born in"} ${String(origin.birth_year)}). ${origin.city_relationship}`,
+      );
+    }
+    const languages = data["languages"] as { name: string; level: string }[] | undefined;
+    if (languages && languages.length > 0) {
+      lines.push(
+        `- ${isPt ? "Idiomas" : "Languages"}: ${languages.map((l) => `${l.name} (${l.level})`).join(", ")}`,
+      );
+    }
+    const personality = data["personality"] as
+      { core_values: string[]; described_as: string[]; communication_style: string } | undefined;
+    if (personality) {
+      lines.push(`- ${isPt ? "Valores" : "Values"}: ${personality.core_values.join(", ")}`);
+      lines.push(
+        `- ${isPt ? "Personalidade" : "Personality"}: ${personality.described_as.join(", ")}`,
+      );
+      lines.push(`- ${isPt ? "Comunicação" : "Communication"}: ${personality.communication_style}`);
+    }
+    const lifestyle = data["lifestyle"] as { daily_rhythm: string } | undefined;
+    if (lifestyle) {
+      lines.push(`- ${isPt ? "Cotidiano" : "Lifestyle"}: ${lifestyle.daily_rhythm}`);
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_interests") {
+    const data = section.data.data;
+    const lines: string[] = [
+      isPt ? "Interesses, gostos e desgostos:" : "Interests, likes & dislikes:",
+    ];
+    const sports = data["sports"] as
+      { practiced: string[]; watched: string[]; dislikes: string[] } | undefined;
+    if (sports) {
+      lines.push(
+        `- ${isPt ? "Esportes praticados" : "Practiced sports"}: ${sports.practiced.join(", ")}`,
+      );
+      lines.push(
+        `- ${isPt ? "Esportes acompanhados" : "Watched sports"}: ${sports.watched.length === 0 ? (isPt ? "Nenhum" : "None") : sports.watched.join(", ")}`,
+      );
+      lines.push(
+        `- ${isPt ? "Esportes que não gosta" : "Disliked sports"}: ${sports.dislikes.join(", ")}`,
+      );
+    }
+    const hobbies = data["hobbies"] as { favorites: string[]; dislikes: string[] } | undefined;
+    if (hobbies) {
+      lines.push(`- ${isPt ? "Hobbies" : "Hobbies"}: ${hobbies.favorites.join("; ")}`);
+      lines.push(
+        `- ${isPt ? "Evita em lazer" : "Leisure dislikes"}: ${hobbies.dislikes.join("; ")}`,
+      );
+    }
+    const music = data["music"] as { favorite_genres: string[]; dislikes: string[] } | undefined;
+    if (music) {
+      lines.push(
+        `- ${isPt ? "Música" : "Music"}: ${music.favorite_genres.join(", ")} (${isPt ? "evita" : "avoids"}: ${music.dislikes.join(", ")})`,
+      );
+    }
+    const gastronomy = data["gastronomy"] as
+      { favorite_foods: string[]; disliked_foods: string[] } | undefined;
+    if (gastronomy) {
+      lines.push(
+        `- ${isPt ? "Gastronomia (gosta)" : "Food likes"}: ${gastronomy.favorite_foods.join("; ")}`,
+      );
+      lines.push(
+        `- ${isPt ? "Gastronomia (evita)" : "Food dislikes"}: ${gastronomy.disliked_foods.join("; ")}`,
+      );
+    }
+    const travel = data["travel"] as { style_preferences: string } | undefined;
+    if (travel) {
+      lines.push(`- ${isPt ? "Viagens" : "Travel"}: ${travel.style_preferences}`);
+    }
+    const culture = data["culture"] as
+      { movies_and_series: string[]; entertainment_dislikes: string[] } | undefined;
+    if (culture) {
+      lines.push(
+        `- ${isPt ? "Cultura" : "Culture"}: ${culture.movies_and_series.join(", ")} (${isPt ? "evita" : "avoids"}: ${culture.entertainment_dislikes.join("; ")})`,
+      );
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_faq") {
+    const faqs = section.data.data.faqs;
+    const lines: string[] = [isPt ? "Perguntas frequentes:" : "FAQ:"];
+    for (const item of faqs) {
+      lines.push(`- ${item.question} ${item.answer}`);
+    }
+    return lines.join("\n");
+  }
+
+  if (section.tool === "get_achievements") {
+    const data = section.data.data;
+    const lines: string[] = [isPt ? "Conquistas e marcos:" : "Achievements & milestones:"];
+    for (const m of data.milestones) {
+      lines.push(`- ${m.title} (${m.status}): ${m.summary}`);
+    }
+    lines.push(`- ${data.turning_point.title}: ${data.turning_point.summary}`);
     return lines.join("\n");
   }
 

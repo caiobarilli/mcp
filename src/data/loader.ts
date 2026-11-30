@@ -1,19 +1,31 @@
+import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
+import rawFaq from "../../data/faq.json";
+import rawInterests from "../../data/interests.json";
 import rawMeta from "../../data/meta.json";
+import rawPersonal from "../../data/personal.json";
 import rawProfile from "../../data/profile.json";
 import rawProjects from "../../data/projects.json";
 import rawStack from "../../data/stack.json";
 import {
+  AchievementsDataSchema,
   ArticlesDataSchema,
   ExperienceDataSchema,
+  FaqDataSchema,
+  InterestsDataSchema,
   MetaDataSchema,
+  PersonalDataSchema,
   ProfileDataSchema,
   ProjectsDataSchema,
   StackDataSchema,
+  type AchievementsData,
   type ArticlesData,
   type ExperienceData,
+  type FaqData,
+  type InterestsData,
   type MetaData,
+  type PersonalData,
   type ProfileData,
   type ProjectsData,
   type StackData,
@@ -26,6 +38,10 @@ export type PortfolioData = {
   readonly projects: ProjectsData;
   readonly stack: StackData;
   readonly articles: ArticlesData;
+  readonly personal: PersonalData;
+  readonly interests: InterestsData;
+  readonly faq: FaqData;
+  readonly achievements: AchievementsData;
 };
 
 let cachedData: PortfolioData | undefined;
@@ -42,6 +58,10 @@ export function getPortfolioData(): PortfolioData {
     projects: ProjectsDataSchema.parse(rawProjects),
     stack: StackDataSchema.parse(rawStack),
     articles: ArticlesDataSchema.parse(rawArticles),
+    personal: PersonalDataSchema.parse(rawPersonal),
+    interests: InterestsDataSchema.parse(rawInterests),
+    faq: FaqDataSchema.parse(rawFaq),
+    achievements: AchievementsDataSchema.parse(rawAchievements),
   });
 
   return cachedData;

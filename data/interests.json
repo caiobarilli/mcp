@@ -1,0 +1,280 @@
+{
+  "hobbies": {
+    "favorites": [
+      { "en": "Skateboarding", "pt-br": "Skate" },
+      {
+        "en": "Hardware, electronics, and tools (enjoys taking equipment apart to understand how it works)",
+        "pt-br": "Hardware, eletrônica e ferramentas (gosta de desmontar e compreender equipamentos)"
+      },
+      { "en": "Chess against local AI", "pt-br": "Xadrez contra IA local" },
+      { "en": "Music and keyboard instruments", "pt-br": "Música e instrumentos de teclado" },
+      { "en": "Photography and drawing", "pt-br": "Fotografia e desenho" },
+      { "en": "Video games and retro emulation", "pt-br": "Jogos e emulação" },
+      { "en": "Home workouts", "pt-br": "Exercícios em casa" },
+      { "en": "Gardening", "pt-br": "Jardinagem" },
+      { "en": "Caring for his cockatiel", "pt-br": "Cuidados com sua calopsita" }
+    ],
+    "recent_discovery": {
+      "en": "Gardening: started caring for house plants despite never having been much into plants before, ended up building a greenhouse, and now maintains a small 'plant hospital' while learning with seeds, seedlings, and substrates.",
+      "pt-br": "Jardinagem: começou a cuidar das plantas de casa mesmo sem gostar muito antes, acabou montando uma estufa e hoje mantém um pequeno 'hospital das plantinhas', comprando sementes, mudas e substratos para continuar aprendendo."
+    },
+    "hands_on_favorites": [
+      { "en": "Caring for plants", "pt-br": "Cuidar das plantas" },
+      { "en": "Caring for his cockatiel", "pt-br": "Cuidar da calopsita" }
+    ],
+    "courses_and_side_creations": {
+      "en": "Took courses in programming, digital painting, and game development, and built and published a game using Cocos Creator on itch.io.",
+      "pt-br": "Fez cursos de programação, pintura digital e desenvolvimento de jogos, além de criar um jogo com Cocos Creator e publicá-lo no itch.io."
+    },
+    "ideal_weekend": {
+      "en": "Waking up, eating well, getting ready, going out for a walk and picking up some clothes, returning home to rest, ordering pizza at night, and finishing the day coding on the computer.",
+      "pt-br": "Acordar, comer bem, se arrumar, sair para passear e comprar alguma roupa, voltar para casa, descansar, pedir pizza à noite e terminar o dia programando no computador."
+    },
+    "dislikes": [
+      { "en": "Soccer", "pt-br": "Futebol" },
+      { "en": "Sertanejo, funk, and gospel music", "pt-br": "Sertanejo, funk e gospel" },
+      {
+        "en": "Movie theaters, theater, television, and new movies",
+        "pt-br": "Cinema, teatro, televisão e filmes novos"
+      },
+      {
+        "en": "Gyms (prefers home workouts and skateboarding)",
+        "pt-br": "Academia (prefere exercícios em casa e skate)"
+      },
+      {
+        "en": "Social media and digital influencers",
+        "pt-br": "Redes sociais e influenciadores digitais"
+      }
+    ]
+  },
+  "sports": {
+    "practiced": [
+      { "en": "Skateboarding", "pt-br": "Skate" },
+      {
+        "en": "Home workouts, including weight training with his own equipment",
+        "pt-br": "Exercícios em casa, incluindo musculação com equipamentos próprios"
+      }
+    ],
+    "watched": [],
+    "admired_figures": [
+      {
+        "name": "Tony Hawk",
+        "context": {
+          "en": "Discovered as a child through PlayStation 1 skateboarding games, which helped spark interest in the sport.",
+          "pt-br": "Conhecido ainda criança pelos jogos de skate do PlayStation 1, que ajudaram a despertar o interesse pelo esporte."
+        }
+      },
+      {
+        "name": "Bob Burnquist",
+        "context": {
+          "en": "Discovered as a child through PlayStation 1 skateboarding games, which helped spark interest in the sport.",
+          "pt-br": "Conhecido ainda criança pelos jogos de skate do PlayStation 1, que ajudaram a despertar o interesse pelo esporte."
+        }
+      }
+    ],
+    "memorable_experiences": [],
+    "dislikes": [
+      { "en": "Soccer", "pt-br": "Futebol" },
+      { "en": "Unicycling", "pt-br": "Andar de monociclo" }
+    ]
+  },
+  "music": {
+    "profile": {
+      "en": "Eclectic taste that shifts with different phases of life; currently prefers alternative artists and non-mainstream productions away from major commercial trends.",
+      "pt-br": "Gosto eclético que muda conforme a época; atualmente prefere músicas e artistas alternativos, fora do mainstream e distantes das grandes tendências comerciais."
+    },
+    "favorite_genres": [
+      { "en": "Jazz", "pt-br": "Jazz" },
+      { "en": "Drum and bass", "pt-br": "Drum and bass" },
+      { "en": "Reggae", "pt-br": "Reggae" },
+      { "en": "Hip-hop", "pt-br": "Hip-hop" },
+      { "en": "Swing", "pt-br": "Swing" },
+      { "en": "Electronic music", "pt-br": "Música eletrônica" }
+    ],
+    "single_favorite": null,
+    "daily_context": {
+      "en": "Music has always been part of daily life — often playing during work and at home — though silence may be preferred during rest or intense focus.",
+      "pt-br": "A música sempre esteve presente no cotidiano — tanto durante o expediente quanto em casa —, podendo preferir silêncio em momentos de descanso ou concentração intensa."
+    },
+    "notable_experiences": [
+      {
+        "en": "Has attended many concerts and events; highlights a recent DJ Marky performance as one of the best.",
+        "pt-br": "Já foi a muitos shows e eventos; destaca recentemente uma apresentação de DJ Marky entre as melhores."
+      }
+    ],
+    "dislikes": [
+      { "en": "Sertanejo", "pt-br": "Sertanejo" },
+      { "en": "Funk", "pt-br": "Funk" },
+      { "en": "Gospel", "pt-br": "Gospel" }
+    ]
+  },
+  "gastronomy": {
+    "culinary_influences": [
+      { "en": "Italian cuisine", "pt-br": "Culinária italiana" },
+      {
+        "en": "Brazilian cuisine, including Maranhense traditions",
+        "pt-br": "Culinária brasileira, incluindo a maranhense"
+      }
+    ],
+    "favorite_foods": [
+      {
+        "en": "Simple, well-prepared home cooking (rice, beans, meats, pasta)",
+        "pt-br": "Comida caseira simples e bem preparada (arroz, feijão, carnes e massas)"
+      },
+      {
+        "en": "Arabic cuisine, hummus, and pita bread",
+        "pt-br": "Culinária árabe, homus e pão sírio"
+      },
+      {
+        "en": "Parmesan, fresh cheeses, and mayonnaise",
+        "pt-br": "Parmesão, queijos frescos e maionese"
+      },
+      {
+        "en": "Pizza, artisanal burgers, and stroganoff",
+        "pt-br": "Pizza, hambúrguer artesanal e estrogonofe"
+      },
+      {
+        "en": "Classic, iconic, well-executed dishes at upscale restaurants",
+        "pt-br": "Pratos clássicos, icônicos e bem executados em restaurantes sofisticados"
+      }
+    ],
+    "favorite_drinks": [
+      {
+        "en": "Classic Coca-Cola (especially in a glass bottle)",
+        "pt-br": "Coca-Cola clássica (especialmente em garrafinha de vidro)"
+      },
+      { "en": "Beer", "pt-br": "Cerveja" },
+      { "en": "Juices", "pt-br": "Sucos" }
+    ],
+    "disliked_drinks": [{ "en": "Distilled spirits", "pt-br": "Destilados" }],
+    "cooking_and_habits": {
+      "en": "Eats light and rarely frequents restaurants. Knows how to make goulash, pasta, and homemade sauce using homegrown purple basil and Dutch tomatoes.",
+      "pt-br": "Come pouco e não costuma frequentar restaurantes. Sabe preparar goulash, massas e molho caseiro com manjericão roxo e tomates holandeses cultivados em casa."
+    },
+    "disliked_foods": [
+      {
+        "en": "Overly wet or watery dishes (such as risotto)",
+        "pt-br": "Comidas muito molhadas ou aguadas (como risoto)"
+      },
+      { "en": "Egg-based preparations", "pt-br": "Preparações com ovo" },
+      {
+        "en": "Offal, buchada de bode, and dobradinha",
+        "pt-br": "Miúdos, buchada de bode e dobradinha"
+      },
+      { "en": "Mushrooms", "pt-br": "Cogumelos" }
+    ],
+    "sensory_notes": {
+      "en": "Aroma and texture strongly influence food preferences.",
+      "pt-br": "Cheiro e textura influenciam muito as preferências alimentares."
+    }
+  },
+  "travel": {
+    "style_preferences": {
+      "en": "Dislikes conventional tourism and staying isolated in hotels or resorts. Prefers observing everyday local life and talking with people; likes beaches, though currently has little desire to travel.",
+      "pt-br": "Não gosta do turismo convencional nem de ficar limitado a hotéis e resorts. Prefere observar a vida cotidiana e conversar com as pessoas; gosta de praia, embora atualmente não tenha muita vontade de viajar."
+    },
+    "current_interest": {
+      "en": "Low current interest in traveling, feeling costs, discomforts, and concerns often do not pay off. Prefers enjoying the freedom to get around São Paulo, skateboard, and meet people in daily life.",
+      "pt-br": "Pouco interesse atual em viajar, por considerar que gastos, desconfortos e preocupações muitas vezes não compensam. Prefere aproveitar a liberdade de circular por São Paulo, andar de skate e conhecer pessoas no cotidiano."
+    },
+    "wishlist": [
+      {
+        "en": "Tristan da Cunha — for its remote landscape and atmosphere reminiscent of the series Lost",
+        "pt-br": "Tristão da Cunha — pela paisagem isolada e atmosfera que lembra a série Lost"
+      },
+      {
+        "en": "Historic, cinematic train stations in London and the United States",
+        "pt-br": "Estações ferroviárias históricas e cinematográficas de Londres e dos Estados Unidos"
+      },
+      {
+        "en": "An Art Deco hotel in Germany with historic, unusual architecture",
+        "pt-br": "Um hotel Art Déco na Alemanha com instalações antigas e inusitadas"
+      }
+    ],
+    "dislikes_and_avoided": [
+      {
+        "en": "High travel costs, discomfort, and safety concerns",
+        "pt-br": "Gastos elevados, desconfortos e preocupações com segurança"
+      },
+      { "en": "Isolation in resorts", "pt-br": "Isolamento em resorts" }
+    ]
+  },
+  "culture": {
+    "movies_and_series": [
+      { "en": "Matrix", "pt-br": "Matrix" },
+      { "en": "Lost", "pt-br": "Lost" }
+    ],
+    "books": {
+      "notable": [
+        { "en": "The Divine Comedy", "pt-br": "A Divina Comédia" },
+        { "en": "Robinson Crusoe", "pt-br": "Robinson Crusoé" },
+        { "en": "Captains of the Sands", "pt-br": "Capitães da Areia" }
+      ],
+      "recent_purchase": {
+        "en": "The Hero's Journey (purchased in 2025)",
+        "pt-br": "A Jornada do Herói (comprado em 2025)"
+      },
+      "reading_habit": {
+        "en": "Used to read 3 to 4 books per year plus technical material during school; not a frequent reader today, though familiar with many stories.",
+        "pt-br": "Durante o ensino fundamental, lia cerca de três a quatro livros por ano além de materiais técnicos; hoje não é leitor frequente, mas conhece muitas histórias."
+      }
+    },
+    "games": {
+      "history": {
+        "en": "Long history with video games — from Atari, Master System, and Mega Drive to PlayStation, PC (Steam, Epic Games, GOG), and retro emulation. Started his Steam library with Counter-Strike 1.6 and Source.",
+        "pt-br": "Longa história com videogames — de Atari, Master System e Mega Drive até PlayStation, PC (Steam, Epic Games, GOG) e emulação retrô. Começou sua coleção da Steam com Counter-Strike 1.6 e Source."
+      },
+      "highlights": [
+        { "en": "Ultima Online", "pt-br": "Ultima Online" },
+        { "en": "Clash of Clans", "pt-br": "Clash of Clans" },
+        { "en": "Chess against local AI", "pt-br": "Xadrez contra IA local" },
+        {
+          "en": "Independent game developed with Cocos Creator and published on itch.io",
+          "pt-br": "Jogo independente desenvolvido com Cocos Creator e publicado no itch.io"
+        }
+      ],
+      "future_idea": {
+        "en": "Wants to build a personal RPG experience combining AI, a VM-hosted emulator, and a custom map.",
+        "pt-br": "Quer criar uma experiência de RPG pessoal utilizando IA, um emulador hospedado em VM e um mapa personalizado."
+      },
+      "competitive_exceptions": [
+        { "en": "Clash of Clans", "pt-br": "Clash of Clans" },
+        { "en": "Chess", "pt-br": "Xadrez" }
+      ]
+    },
+    "creators_followed": [
+      { "name": "DamiLee", "topics": ["architecture"] },
+      { "name": "Fireship", "topics": ["programming"] },
+      { "name": "Spinosnack", "topics": ["entertainment"] },
+      { "name": "Nick Kratka", "topics": ["entertainment"] },
+      { "name": "LetsGoSwimmin", "topics": ["nature"] },
+      { "name": "GrowVeg", "topics": ["gardening"] },
+      { "name": "carpathia808", "topics": ["music"] },
+      { "name": "Veritasium", "topics": ["science"] },
+      { "name": "LaurieWired", "topics": ["security"] },
+      { "name": "Taylor Otwell", "topics": ["programming"] },
+      { "name": "Nuno Maduro", "topics": ["programming"] },
+      { "name": "Adam Wathan", "topics": ["programming"] },
+      { "name": "Caleb Porzio", "topics": ["programming"] },
+      { "name": "Gabriel Fróes", "topics": ["programming"] }
+    ],
+    "entertainment_dislikes": [
+      {
+        "en": "Social media as entertainment",
+        "pt-br": "Redes sociais como forma de entretenimento"
+      },
+      { "en": "TikTok and short-form videos", "pt-br": "TikTok e vídeos curtos" },
+      { "en": "Betting and gambling", "pt-br": "Apostas e jogos de azar" },
+      {
+        "en": "Competitive online multiplayer games (except Clash of Clans and chess)",
+        "pt-br": "Jogos multiplayer competitivos online (exceto Clash of Clans e xadrez)"
+      }
+    ],
+    "opinions": [
+      {
+        "en": "Holds a critical view of the association between soccer and betting/gambling.",
+        "pt-br": "Tem visão crítica da associação entre futebol e apostas."
+      }
+    ]
+  }
+}
