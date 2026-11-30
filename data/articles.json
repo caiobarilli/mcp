@@ -13,7 +13,29 @@
       "published_at": "2026-09-04",
       "url": "https://medium.com/@caiobarilli/nativephp-no-windows-um-app-laravel-no-celular-sem-herd-sem-reboot-e-com-o-powershell-no-comando-f3d7816bdbbb",
       "original_language": "pt-br",
-      "topics": ["Laravel", "NativePHP", "Windows", "WSL2", "PowerShell"]
+      "topics": ["Laravel", "NativePHP", "Windows", "WSL2", "PowerShell"],
+      "category": "web-backend",
+      "related_projects": ["keeptask"],
+      "featured": true,
+      "word_count": 4793
+    },
+    {
+      "slug": "two-machines-one-workflow-part-2",
+      "title": {
+        "en": "Two machines, one workflow — part 2",
+        "pt-br": "Duas máquinas, um fluxo — parte 2"
+      },
+      "summary": {
+        "en": "How the two-machine setup evolved after wiping WSL2, reclaiming SSD space, and moving from a single assistant to specialized AI agents across desktop and laptop.",
+        "pt-br": "Como o fluxo de duas máquinas evoluiu após zerar o WSL2, liberar espaço no SSD e migrar de um único assistente para um time de agentes de IA com papéis definidos."
+      },
+      "published_at": "2026-08-26",
+      "url": "https://medium.com/@caiobarilli/duas-m%C3%A1quinas-um-fluxo-parte-2-f327cdbac68d",
+      "original_language": "pt-br",
+      "topics": ["AI Agents", "WSL2", "Debian", "Hyper-V", "Docker", "SSH"],
+      "category": "ai-agents",
+      "series": "two-machines-one-workflow",
+      "word_count": 1445
     },
     {
       "slug": "two-machines-one-workflow",
@@ -28,7 +50,12 @@
       "published_at": "2026-08-26",
       "url": "https://medium.com/@caiobarilli/duas-m%C3%A1quinas-um-fluxo-e458c136b44c",
       "original_language": "pt-br",
-      "topics": ["Laravel", "AI Agents", "Docker", "Terraform", "WSL2"]
+      "topics": ["Laravel", "AI Agents", "Docker", "Terraform", "WSL2"],
+      "category": "ai-agents",
+      "series": "two-machines-one-workflow",
+      "related_projects": ["keeptask"],
+      "featured": true,
+      "word_count": 3484
     },
     {
       "slug": "second-dev-machine-hyperv",
@@ -43,7 +70,244 @@
       "published_at": "2026-08-18",
       "url": "https://medium.com/@caiobarilli/uma-segunda-m%C3%A1quina-de-desenvolvimento-do-zero-debian-no-hyper-v-o-projeto-laravel-em-docker-6d4cea1fd388",
       "original_language": "pt-br",
-      "topics": ["Debian", "Hyper-V", "Docker", "Terraform", "Laravel"]
+      "topics": ["Debian", "Hyper-V", "Docker", "Terraform", "Laravel"],
+      "category": "devops-iac",
+      "related_projects": ["keeptask"],
+      "featured": true,
+      "word_count": 2956
+    },
+    {
+      "slug": "ai-agent-gtx-1650-openclaw",
+      "title": {
+        "en": "An AI agent on a GTX 1650: OpenClaw in the homelab (and what it taught me about small models)",
+        "pt-br": "Um agente de IA na GTX 1650: OpenClaw no homelab (e o que ele me ensinou sobre modelo pequeno)"
+      },
+      "summary": {
+        "en": "Running an OpenClaw AI agent over the local network backed by Ollama on a 4 GB GTX 1650, exploring 3B-4B quantized models, VRAM/KV-cache ceilings and real-world trade-offs.",
+        "pt-br": "Rodando o agente OpenClaw pela rede local com Ollama em uma GTX 1650 de 4 GB, testando modelos quantizados de 3B-4B, limites de VRAM/cache KV e aprendizados práticos."
+      },
+      "published_at": "2026-07-01",
+      "url": "https://medium.com/@caiobarilli/um-agente-de-ia-na-gtx-1650-openclaw-no-homelab-e-o-que-ele-me-ensinou-sobre-modelo-pequeno-070de73ebf24",
+      "original_language": "pt-br",
+      "topics": ["Ollama", "OpenClaw", "AI Agents", "Homelab", "GPU", "Grafana"],
+      "category": "ai-agents",
+      "series": "desktop-as-brain",
+      "word_count": 2114
+    },
+    {
+      "slug": "winutil-cli",
+      "title": {
+        "en": "winutil-cli: the WinUtil Windows deserved — no window, no fuss",
+        "pt-br": "winutil-cli: o WinUtil que o Windows merecia sem janela, sem frescura"
+      },
+      "summary": {
+        "en": "A headless PowerShell CLI fork of Chris Titus Tech's WinUtil built for SSH administration of Windows homelab hosts, covering audits, debloat, DNS, memory and Hyper-V checks.",
+        "pt-br": "Um fork em PowerShell sem interface gráfica do WinUtil pensado para administração de Windows via SSH em homelab, reunindo auditoria, debloat, DNS, memória e checagem de VMs Hyper-V."
+      },
+      "published_at": "2026-06-02",
+      "url": "https://medium.com/@caiobarilli/winutil-cli-o-winutil-que-o-windows-merecia-sem-janela-sem-frescura-2337f88051d6",
+      "original_language": "pt-br",
+      "topics": ["PowerShell", "Windows", "SSH", "CLI", "Hyper-V"],
+      "category": "windows",
+      "series": "desktop-as-brain",
+      "word_count": 1383
+    },
+    {
+      "slug": "windows-as-server-ssh-tshark-prometheus-grafana",
+      "title": {
+        "en": "Windows as a server: SSH, remote auditing, TShark and observability with Prometheus and Grafana",
+        "pt-br": "Windows como servidor: SSH, auditoria remota, TShark e observabilidade com Prometheus e Grafana"
+      },
+      "summary": {
+        "en": "Treating a Windows desktop like a real server with native OpenSSH and Ed25519 keys, PowerShell 7 as default shell, WinSCP, TShark inspection and Prometheus + Grafana metrics.",
+        "pt-br": "Tratando um desktop Windows como servidor de verdade com OpenSSH nativo e chaves Ed25519, PowerShell 7 padrão, WinSCP, inspeção com TShark e métricas no Prometheus e Grafana."
+      },
+      "published_at": "2026-06-01",
+      "url": "https://medium.com/@caiobarilli/windows-como-servidor-ssh-auditoria-remota-tshark-e-observabilidade-com-prometheus-e-grafana-8d9bb79dab7e",
+      "original_language": "pt-br",
+      "topics": ["Windows", "SSH", "PowerShell", "TShark", "Prometheus", "Grafana"],
+      "category": "homelab",
+      "series": "desktop-as-brain",
+      "word_count": 2179
+    },
+    {
+      "slug": "own-your-machine-four-devices",
+      "title": {
+        "en": "Owning your own machine: from an ordinary desktop to four devices under control",
+        "pt-br": "Dono da própria máquina, de um desktop comum a quatro aparelhos sob controle."
+      },
+      "summary": {
+        "en": "Connecting the full homelab arc and applying a repeatable ADB read-only audit, debloat and DNS filtering workflow across four Android devices.",
+        "pt-br": "Costurando toda a jornada do homelab e aplicando um método repetível de auditoria via ADB, remoção de telemetria e filtragem DNS em quatro aparelhos Android."
+      },
+      "published_at": "2026-05-30",
+      "url": "https://medium.com/@caiobarilli/dono-da-pr%C3%B3pria-m%C3%A1quina-de-um-desktop-comum-a-quatro-aparelhos-sob-controle-0a199863eea2",
+      "original_language": "pt-br",
+      "topics": ["Android", "ADB", "Privacy", "AdGuard", "Homelab"],
+      "category": "homelab",
+      "series": "desktop-as-brain",
+      "word_count": 1538
+    },
+    {
+      "slug": "wordpress-hyperv-wordops-cloudflare-tunnel",
+      "title": {
+        "en": "Free WordPress with Hyper-V, WordOps and Cloudflare Tunnel",
+        "pt-br": "WordPress Grátis com Hyper-V, WordOps e Cloudflare Tunnel"
+      },
+      "summary": {
+        "en": "Hosting a modern WordPress site (WordOps, Sage, Livewire and Flux UI) on Debian VMs inside Hyper-V and publishing it securely through Cloudflare Tunnel without opening router ports.",
+        "pt-br": "Hospedando um WordPress moderno (WordOps, Sage, Livewire e Flux UI) em VMs Debian no Hyper-V e publicando via Cloudflare Tunnel sem pagar hospedagem nem abrir portas no roteador."
+      },
+      "published_at": "2026-05-30",
+      "url": "https://medium.com/@caiobarilli/wordpress-gr%C3%A1tis-com-hyper-v-wordops-e-cloudflare-tunnel-94e971fe40fe",
+      "original_language": "pt-br",
+      "topics": ["WordPress", "WordOps", "Hyper-V", "Cloudflare Tunnel", "Debian", "Livewire"],
+      "category": "devops-iac",
+      "series": "desktop-as-brain",
+      "related_projects": ["uvalab"],
+      "word_count": 2184
+    },
+    {
+      "slug": "scrcpy-adb-chinese-tablet-autopsy",
+      "title": {
+        "en": "When the ecosystem abandons you: scrcpy, adb and the autopsy of a Chinese tablet",
+        "pt-br": "Quando o ecossistema te abandona: scrcpy, adb e a autópsia de um tablet chinês"
+      },
+      "summary": {
+        "en": "How a frustrated attempt to connect a tablet to Windows turned into a ~30-command ADB forensic investigation, exposing fake hardware specs and isolating the device behind local DNS.",
+        "pt-br": "Como uma tentativa de conectar um tablet ao PC virou uma investigação técnica em ~30 comandos ADB, expondo especificações falsas e isolando o aparelho atrás do DNS local."
+      },
+      "published_at": "2026-05-21",
+      "url": "https://medium.com/@caiobarilli/quando-o-ecossistema-te-abandona-scrcpy-adb-e-a-aut%C3%B3psia-de-um-tablet-chin%C3%AAs-2fea04a33781",
+      "original_language": "pt-br",
+      "topics": ["ADB", "scrcpy", "Android", "Security", "DNS"],
+      "category": "homelab",
+      "series": "desktop-as-brain",
+      "word_count": 3696
+    },
+    {
+      "slug": "private-dns-ad-blocking-local-infra",
+      "title": {
+        "en": "The network deserves attention too: private DNS, ad blocking and local infrastructure",
+        "pt-br": "A rede também merece atenção: DNS privado, bloqueio de ads e infraestrutura local"
+      },
+      "summary": {
+        "en": "Replacing ISP DNS with a local recursive resolver (AdGuard Home + Unbound) on a Debian VM, blocking 34% of network DNS traffic across devices with zero client-side installs.",
+        "pt-br": "Substituindo o DNS da operadora por um resolver recursivo local (AdGuard Home + Unbound) em VM Debian, bloqueando 34% do tráfego DNS de anúncios e trackers em toda a rede."
+      },
+      "published_at": "2026-05-11",
+      "url": "https://medium.com/@caiobarilli/a-rede-tamb%C3%A9m-merece-aten%C3%A7%C3%A3o-dns-privado-bloqueio-de-ads-e-infraestrutura-local-12cedf4a6ff3",
+      "original_language": "pt-br",
+      "topics": ["DNS", "AdGuard", "Unbound", "Homelab", "Privacy", "Debian"],
+      "category": "homelab",
+      "series": "desktop-as-brain",
+      "word_count": 1576
+    },
+    {
+      "slug": "local-ai-proxy-litellm-claude-gpt-ollama",
+      "title": {
+        "en": "An AI proxy running in the living room: how I unified Claude, GPT and Ollama",
+        "pt-br": "Um proxy de IA rodando na sala: como unifiquei Claude, GPT e Ollama"
+      },
+      "summary": {
+        "en": "Deploying LiteLLM with Redis and PostgreSQL via Docker Compose on a Debian VM to expose a single OpenAI-compatible gateway unifying local Ollama models and cloud LLM providers.",
+        "pt-br": "Subindo LiteLLM com Redis e PostgreSQL via Docker Compose em VM Debian para unificar Ollama local, Claude e GPT atrás de uma única API compatível com OpenAI e controle de uso."
+      },
+      "published_at": "2026-05-09",
+      "url": "https://medium.com/@caiobarilli/um-proxy-de-ia-rodando-na-sala-como-unifiquei-claude-gpt-e-ollama-no-mesmo-desktop-742ec257b1f2",
+      "original_language": "pt-br",
+      "topics": ["LiteLLM", "Ollama", "Docker", "Redis", "PostgreSQL", "AI Agents"],
+      "category": "ai-agents",
+      "series": "desktop-as-brain",
+      "word_count": 870
+    },
+    {
+      "slug": "wordpress-bedrock-sage-terraform",
+      "title": {
+        "en": "WordPress with Bedrock, Sage and Terraform: the stack that changes everything",
+        "pt-br": "WordPress com Bedrock, Sage e Terraform: a stack que muda tudo"
+      },
+      "summary": {
+        "en": "Treating WordPress as a Composer-managed dependency with Roots Bedrock, Sage, Acorn, Livewire, Docker and Terraform for reproducible environments and clean version control.",
+        "pt-br": "Tratando o WordPress como dependência gerenciada via Composer com Roots Bedrock, Sage, Acorn, Livewire, Docker e Terraform para ambientes reproduzíveis e versionamento limpo."
+      },
+      "published_at": "2026-04-13",
+      "url": "https://medium.com/@caiobarilli/wordpress-com-bedrock-sage-e-terraform-a-stack-que-muda-tudo-1f6531406bff",
+      "original_language": "pt-br",
+      "topics": ["WordPress", "Bedrock", "Sage", "Terraform", "Docker", "Livewire"],
+      "category": "web-backend",
+      "related_projects": ["uvalab"],
+      "word_count": 1086
+    },
+    {
+      "slug": "homelab-local-ai-linux-desktop",
+      "title": {
+        "en": "Local AI, Linux and the Desktop as a Brain (My homelab)",
+        "pt-br": "IA Local, Linux e o Desktop como Cérebro (Meu homelab)"
+      },
+      "summary": {
+        "en": "Turning a desktop with a GTX 1650 into a local homelab running Ollama models over the LAN alongside a headless Debian 13 VM on Hyper-V accessed via SSH keys.",
+        "pt-br": "Transformando um desktop com GTX 1650 em um homelab com Ollama rodando modelos na rede local e uma VM Debian 13 sem interface gráfica no Hyper-V acessada via SSH."
+      },
+      "published_at": "2026-04-13",
+      "url": "https://medium.com/@caiobarilli/meu-homelab-ia-local-linux-e-o-desktop-como-c%C3%A9rebro-2bbb39ba5094",
+      "original_language": "pt-br",
+      "topics": ["Ollama", "Hyper-V", "Debian", "SSH", "Homelab", "GPU"],
+      "category": "homelab",
+      "series": "desktop-as-brain",
+      "word_count": 1140
+    },
+    {
+      "slug": "wordpress-wordops-devops",
+      "title": {
+        "en": "WordPress with WordOps: the power of DevOps applied to the modern web",
+        "pt-br": "WordPress com WordOps: o poder do DevOps aplicado à web moderna"
+      },
+      "summary": {
+        "en": "Why WordOps bridges automated setup and real Linux server transparency — configuring Nginx, PHP-FPM, Redis, TLS 1.3 and Let's Encrypt without hiding the stack.",
+        "pt-br": "Por que o WordOps une automação e transparência em servidores Linux, configurando Nginx, PHP-FPM, Redis, TLS 1.3 e Let's Encrypt sem esconder como a stack funciona."
+      },
+      "published_at": "2025-10-08",
+      "url": "https://medium.com/@caiobarilli/compreenda-o-wordpress-com-wordops-o-poder-do-devops-aplicado-%C3%A0-web-moderna-1647b5d5b5be",
+      "original_language": "pt-br",
+      "topics": ["WordPress", "WordOps", "Nginx", "PHP", "Redis", "DevOps"],
+      "category": "devops-iac",
+      "word_count": 1039
+    },
+    {
+      "slug": "windows-real-dev-environment",
+      "title": {
+        "en": "How to turn Windows into a real development environment",
+        "pt-br": "Como transformar o Windows em um ambiente de desenvolvimento real"
+      },
+      "summary": {
+        "en": "A practical guide to turning a fresh Windows installation into a productive native dev workstation using NVM for Windows, MSYS2, Git, SSH, VS Code and Windows Terminal.",
+        "pt-br": "Um guia prático para transformar uma instalação padrão do Windows em uma estação de desenvolvimento nativa produtiva com NVM for Windows, MSYS2, Git, SSH, VS Code e Windows Terminal."
+      },
+      "published_at": "2025-10-07",
+      "url": "https://medium.com/@caiobarilli/como-transformar-o-windows-em-um-ambiente-de-desenvolvimento-real-b848a5e89ae8",
+      "original_language": "pt-br",
+      "topics": ["Windows", "NVM", "Node.js", "MSYS2", "Git", "Terminal"],
+      "category": "windows",
+      "word_count": 1202
+    },
+    {
+      "slug": "windows-rdp-h264-udp",
+      "title": {
+        "en": "Remote Desktop Protocol with H.264 and UDP",
+        "pt-br": "Remote Desktop Protocol com H.264 e UDP"
+      },
+      "summary": {
+        "en": "Enabling GPU-accelerated H.264 encoding and hybrid TCP/UDP transport via Windows Pro Group Policy (gpedit.msc) to stream a desktop workstation smoothly to laptop and tablet.",
+        "pt-br": "Habilitando codificação H.264 acelerada por GPU e transporte híbrido TCP/UDP via Group Policy (gpedit.msc) no Windows Pro para streaming fluido do desktop para notebook e tablet."
+      },
+      "published_at": "2025-10-07",
+      "url": "https://medium.com/@caiobarilli/windows-rdp-com-h-264-e-udp-e1c04c19243c",
+      "original_language": "pt-br",
+      "topics": ["Windows", "H.264", "UDP", "Networking", "Homelab"],
+      "category": "windows",
+      "series": "desktop-as-brain",
+      "word_count": 836
     }
   ]
 }
