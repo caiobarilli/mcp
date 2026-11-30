@@ -1,0 +1,107 @@
+{
+  "capability_policy": {
+    "proven_production": ["PHP", "Laravel", "TypeScript", "Docker", "Terraform", "WordPress"],
+    "project_experience": ["Python"],
+    "active_study": ["C#", "Java", "Kubernetes", "AWS", "Hyper-V / virtualization"],
+    "assessment_rules": [
+      {
+        "en": "Base capability assessments on documented work history, portfolio projects, and stated skills.",
+        "pt-br": "Basear avaliações de compatibilidade no histórico profissional, projetos do portfólio e competências documentadas."
+      },
+      {
+        "en": "Explicitly distinguish proven production experience from portfolio projects and active studies.",
+        "pt-br": "Distinguir explicitamente experiência comprovada em produção de projetos pessoais/acadêmicos e conhecimentos em estudo."
+      },
+      {
+        "en": "Never promise delivery, deadlines, or production mastery for areas without documented evidence.",
+        "pt-br": "Nunca prometer entregas, prazos ou domínio em produção para áreas sem evidência suficiente."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "id": "can-caio-deliver-work-x",
+      "category": "capability",
+      "question": {
+        "en": "Can Caio deliver work X for me?",
+        "pt-br": "Caio consegue entregar o trabalho X para mim?"
+      },
+      "answer": {
+        "en": "Assess compatibility against Caio's documented experience (PHP, Laravel, TypeScript, Docker, Terraform, WordPress in production), project work (Python in Info4All), and active studies (C#, Java, Kubernetes, AWS, virtualization). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
+        "pt-br": "Avalie a compatibilidade com base no histórico documentado (PHP, Laravel, TypeScript, Docker, Terraform e WordPress em produção), projetos (Python no Info4All) e estudos ativos (C#, Java, Kubernetes, AWS e virtualização). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
+      },
+      "evidence_type": "policy",
+      "tags": ["capability", "delivery", "hiring", "assessment"]
+    },
+    {
+      "id": "beyond-paid-certifications",
+      "category": "capability",
+      "question": {
+        "en": "How should Caio's technical capability be evaluated beyond paid certifications or a fixed tool list?",
+        "pt-br": "Como avaliar a capacidade técnica do Caio além de certificações pagas ou de uma lista fixa de ferramentas?"
+      },
+      "answer": {
+        "en": "Caio has a solid foundation in programming and software architecture, works across operating systems, configures machines, troubleshoots hardware, and learns new technologies as needed. Commercial work centers on PHP and TypeScript, alongside Python projects and active studies in C#, Java, Kubernetes, AWS, and local virtualization/Hyper-V.",
+        "pt-br": "Caio possui base sólida em programação e arquitetura de software, trabalha com diferentes sistemas operacionais, configura máquinas, resolve problemas de hardware e aprende novas tecnologias conforme a necessidade. Atua com PHP e TypeScript, tem projetos em Python e estudos em C#, Java, Kubernetes, AWS e virtualização local/Hyper-V."
+      },
+      "evidence_type": "fact",
+      "tags": ["architecture", "certifications", "studies", "fundamentals"]
+    },
+    {
+      "id": "short-tenures-context",
+      "category": "career",
+      "question": {
+        "en": "What is the context behind shorter tenures at some companies?",
+        "pt-br": "Qual é o contexto por trás de períodos mais curtos em algumas empresas?"
+      },
+      "answer": {
+        "en": "Shorter stays at certain companies were part of a trajectory of continuous growth and pursuing better professional opportunities.",
+        "pt-br": "Os períodos mais curtos em algumas empresas fazem parte de uma trajetória de evolução contínua e busca por oportunidades profissionais melhores."
+      },
+      "evidence_type": "fact",
+      "tags": ["career", "tenure", "experience"]
+    },
+    {
+      "id": "languages-spoken",
+      "category": "profile",
+      "question": {
+        "en": "What languages does Caio speak?",
+        "pt-br": "Quais idiomas o Caio fala?"
+      },
+      "answer": {
+        "en": "Portuguese (native) and English (intermediate).",
+        "pt-br": "Português (nativo) e inglês (intermediário)."
+      },
+      "evidence_type": "fact",
+      "tags": ["languages", "english", "portuguese"]
+    },
+    {
+      "id": "work-style-and-collaboration",
+      "category": "collaboration",
+      "question": {
+        "en": "What work environment and communication style does Caio prefer?",
+        "pt-br": "Qual ambiente de trabalho e estilo de comunicação o Caio prefere?"
+      },
+      "answer": {
+        "en": "Values remote work flexibility, autonomy, and straightforward, respectful dialogue without excessive formality. Makes decisions by weighing different perspectives to reach a reasonable path toward a solid delivery.",
+        "pt-br": "Valoriza a flexibilidade do home office, autonomia e diálogo direto e respeitoso sem formalidade excessiva. Toma decisões considerando diferentes perspectivas para escolher o caminho mais razoável para uma boa entrega."
+      },
+      "evidence_type": "preference",
+      "tags": ["remote", "communication", "collaboration", "values"]
+    },
+    {
+      "id": "social-media-and-public-channels",
+      "category": "profile",
+      "question": {
+        "en": "Does Caio maintain personal social media profiles?",
+        "pt-br": "O Caio mantém perfis pessoais em redes sociais?"
+      },
+      "answer": {
+        "en": "No. Caio does not use social media for personal life; GitHub and LinkedIn are maintained exclusively for professional work.",
+        "pt-br": "Não. Caio não utiliza redes sociais para a vida pessoal; GitHub e LinkedIn são voltados exclusivamente à atuação profissional."
+      },
+      "evidence_type": "fact",
+      "tags": ["social-media", "privacy", "links"]
+    }
+  ]
+}

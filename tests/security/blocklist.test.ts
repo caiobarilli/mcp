@@ -1,13 +1,24 @@
 import { describe, expect, it } from "vitest";
+import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
+import rawFaq from "../../data/faq.json";
+import rawInterests from "../../data/interests.json";
 import rawMeta from "../../data/meta.json";
+import rawPersonal from "../../data/personal.json";
 import rawProfile from "../../data/profile.json";
 import rawProjects from "../../data/projects.json";
 import rawStack from "../../data/stack.json";
 import { ProjectSlugValues } from "../../src/data/schemas.js";
+import {
+  GetAchievementsInputSchema,
+  handleGetAchievements,
+} from "../../src/tools/get-achievements.js";
 import { GetArticlesInputSchema, handleGetArticles } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema, handleGetExperience } from "../../src/tools/get-experience.js";
+import { GetFaqInputSchema, handleGetFaq } from "../../src/tools/get-faq.js";
+import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
+import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
 import { GetProjectInputSchema, handleGetProject } from "../../src/tools/get-project.js";
 import { GetStackInputSchema, handleGetStack } from "../../src/tools/get-stack.js";
@@ -45,6 +56,10 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "projects.json", value: rawProjects, isArticles: false },
       { name: "stack.json", value: rawStack, isArticles: false },
       { name: "articles.json", value: rawArticles, isArticles: true },
+      { name: "personal.json", value: rawPersonal, isArticles: false },
+      { name: "interests.json", value: rawInterests, isArticles: false },
+      { name: "faq.json", value: rawFaq, isArticles: false },
+      { name: "achievements.json", value: rawAchievements, isArticles: false },
     ];
 
     for (const dataset of datasets) {
@@ -115,6 +130,42 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
         value: handleGetArticles(
           GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 10 }),
         ),
+      },
+      {
+        isArticles: false,
+        value: handleGetPersonal(GetPersonalInputSchema.parse({ lang: "en", section: "all" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetPersonal(GetPersonalInputSchema.parse({ lang: "pt-br", section: "all" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetInterests(GetInterestsInputSchema.parse({ lang: "en", section: "all" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetInterests(GetInterestsInputSchema.parse({ lang: "pt-br", section: "all" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetFaq(
+          GetFaqInputSchema.parse({ lang: "en", category: "all", include_policy: true }),
+        ),
+      },
+      {
+        isArticles: false,
+        value: handleGetFaq(
+          GetFaqInputSchema.parse({ lang: "pt-br", category: "all", include_policy: true }),
+        ),
+      },
+      {
+        isArticles: false,
+        value: handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "pt-br" })),
       },
       ...ProjectSlugValues.flatMap((slug) => [
         {

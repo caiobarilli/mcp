@@ -1,0 +1,149 @@
+{
+  "origin": {
+    "city": {
+      "en": "São Paulo, Brazil",
+      "pt-br": "São Paulo, Brasil"
+    },
+    "birth_year": 1988,
+    "city_relationship": {
+      "en": "Strong connection with São Paulo, its cultural diversity, parks, and freedom to move around. Appreciates both nature and urban life.",
+      "pt-br": "Relação forte com São Paulo, sua diversidade cultural, seus parques e a liberdade de circular pela cidade. Gosta de natureza e também da vida urbana."
+    }
+  },
+  "languages": [
+    {
+      "code": "pt-br",
+      "name": {
+        "en": "Portuguese",
+        "pt-br": "Português"
+      },
+      "level": {
+        "en": "Native",
+        "pt-br": "Nativo"
+      }
+    },
+    {
+      "code": "en",
+      "name": {
+        "en": "English",
+        "pt-br": "Inglês"
+      },
+      "level": {
+        "en": "Intermediate",
+        "pt-br": "Intermediário"
+      }
+    }
+  ],
+  "background": {
+    "formative_experiences": {
+      "en": "Shaped by facing challenges, interacting with diverse people, caring for animals and plants, and working with programming. Believes personal choices and attitudes directly influence what we build.",
+      "pt-br": "Aprendizado construído enfrentando desafios, convivendo com pessoas diferentes, cuidando de animais e plantas e trabalhando com programação. Acredita que escolhas e atitudes influenciam diretamente o que construímos."
+    },
+    "tech_origin_story": {
+      "en": "Grew up around electronics through his father's work, classic consoles (Atari, Master System, Mega Drive), and PCs since the 386 era. Sonic sparked an early interest in game development; studied drawing, design, and graphics tools before finding in programming a way to create concrete results.",
+      "pt-br": "Cresceu em contato com eletrônica pelo trabalho do pai, consoles clássicos (Atari, Master System, Mega Drive) e computadores desde a época do 386. O Sonic despertou o interesse por desenvolver jogos; estudou desenho, design e ferramentas gráficas antes de encontrar na programação uma forma de criar resultados concretos."
+    },
+    "public_positioning": {
+      "en": "Developer with practical interests beyond code — including design, music, photography, hardware, games, and gardening. Prefers a straightforward presentation without artificial labels.",
+      "pt-br": "Desenvolvedor com interesses práticos além do código — incluindo design, música, fotografia, hardware, jogos e jardinagem. Prefere uma apresentação simples, sem rótulos artificiais."
+    },
+    "social_media_policy": {
+      "en": "Does not use social media for personal life. GitHub and LinkedIn are dedicated to professional work.",
+      "pt-br": "Não utiliza redes sociais para a vida pessoal. GitHub e LinkedIn são voltados exclusivamente à atuação profissional."
+    }
+  },
+  "personality": {
+    "core_values": [
+      {
+        "en": "Trust",
+        "pt-br": "Confiança"
+      },
+      {
+        "en": "Honesty",
+        "pt-br": "Honestidade"
+      },
+      {
+        "en": "Openness to dialogue",
+        "pt-br": "Abertura ao diálogo"
+      },
+      {
+        "en": "Willingness to clarify questions",
+        "pt-br": "Disposição para esclarecer dúvidas"
+      },
+      {
+        "en": "Empathy",
+        "pt-br": "Empatia"
+      }
+    ],
+    "described_as": [
+      {
+        "en": "Happy",
+        "pt-br": "Feliz"
+      },
+      {
+        "en": "Cheerful",
+        "pt-br": "Alegre"
+      },
+      {
+        "en": "Easygoing and upbeat",
+        "pt-br": "De bem com a vida"
+      },
+      {
+        "en": "Calm",
+        "pt-br": "Calmo"
+      }
+    ],
+    "communication_style": {
+      "en": "Enjoys talking about technology, music, everyday life, food, and varied topics without excessive formality.",
+      "pt-br": "Gosta de conversar sobre tecnologia, música, cotidiano, comida e assuntos variados, sem formalidade excessiva."
+    },
+    "decision_making": {
+      "en": "Considers different perspectives and chooses the most reasonable path to achieve a solid delivery.",
+      "pt-br": "Procura considerar diferentes perspectivas e escolher o caminho mais razoável para alcançar uma boa entrega."
+    },
+    "behavioral_dislikes": [
+      {
+        "en": "Presumption",
+        "pt-br": "Presunção"
+      },
+      {
+        "en": "Arrogance",
+        "pt-br": "Arrogância"
+      },
+      {
+        "en": "Willful ignorance",
+        "pt-br": "Ignorância"
+      },
+      {
+        "en": "Rudeness",
+        "pt-br": "Grosseria"
+      },
+      {
+        "en": "Disrespectful behavior",
+        "pt-br": "Comportamentos desrespeitosos"
+      }
+    ]
+  },
+  "lifestyle": {
+    "daily_rhythm": {
+      "en": "Functions well at any time of day. Values the flexibility of remote work and organizing his own schedule, ideally starting with coffee and tidying the workspace before work.",
+      "pt-br": "Funciona bem em qualquer horário. Valoriza a flexibilidade do home office e poder organizar o próprio tempo, começando idealmente com café, limpeza e organização do ambiente antes de iniciar o trabalho."
+    },
+    "favorite_environment": {
+      "en": "Home office — where he works, builds personal projects, and enjoys his hobbies.",
+      "pt-br": "Escritório em casa — onde trabalha, desenvolve projetos e aproveita seus hobbies."
+    },
+    "small_pleasures": {
+      "en": "Morning routine caring for his cockatiel and plants, organizing the workspace, and having coffee; during breaks, checking on the plants, listening to music, and reading news.",
+      "pt-br": "Rotina matinal cuidando da calopsita e das plantas, organizando o ambiente e tomando café; durante as pausas, observar as plantas, ouvir música e acompanhar notícias."
+    },
+    "situational_dislikes": {
+      "en": "Dislikes situations where others apply pressure, prolong unwanted interactions, or make it hard to leave. Values autonomy, personal space, and spontaneous relationships.",
+      "pt-br": "Não gosta de situações em que outras pessoas pressionam, prolongam interações indesejadas ou dificultam sua saída. Valoriza autonomia, respeito ao espaço pessoal e relações espontâneas."
+    },
+    "rest_style": {
+      "en": "Sleep is his primary way to recharge energy.",
+      "pt-br": "Dormir é sua principal forma de recuperar as energias."
+    }
+  }
+}

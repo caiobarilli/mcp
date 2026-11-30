@@ -1,0 +1,115 @@
+{
+  "milestones": [
+    {
+      "id": "capital-midia-tech-lead",
+      "kind": "career",
+      "title": {
+        "en": "From unreferred hire to Tech Lead at Capital Mídia",
+        "pt-br": "Contratação sem indicação, efetivação e Tech Lead na Capital Mídia"
+      },
+      "summary": {
+        "en": "Earned a full-time CLT position at Capital Mídia without referrals, was confirmed in the role, and later progressed to Tech Lead.",
+        "pt-br": "Conquistou uma oportunidade CLT na Capital Mídia sem indicação, foi efetivado e posteriormente chegou ao cargo de Tech Lead."
+      },
+      "status": "completed"
+    },
+    {
+      "id": "pagarme-laravel-package",
+      "kind": "open_source",
+      "title": {
+        "en": "Contribution to keepcloud/pagarme-laravel package",
+        "pt-br": "Participação no pacote keepcloud/pagarme-laravel"
+      },
+      "summary": {
+        "en": "Participated in building and publishing the public Pagar.me Laravel package on Packagist.",
+        "pt-br": "Participação no desenvolvimento e publicação do pacote Pagar.me Laravel no Packagist."
+      },
+      "status": "published",
+      "evidence_url": "https://root.packagist.org/packages/keepcloud/pagarme-laravel"
+    },
+    {
+      "id": "hermes-agent-pr-160350",
+      "kind": "open_source",
+      "title": {
+        "en": "Open pull request contribution to NousResearch/hermes-agent",
+        "pt-br": "Contribuição por pull request aberto ao NousResearch/hermes-agent"
+      },
+      "summary": {
+        "en": "Submitted pull request #160350 to NousResearch/hermes-agent (status: open pull request, not merged).",
+        "pt-br": "Contribuição submetida via pull request #160350 ao NousResearch/hermes-agent (status: PR aberto, não integrado)."
+      },
+      "status": "open_pr",
+      "evidence_url": "https://github.com/NousResearch/hermes-agent/pull/160350"
+    },
+    {
+      "id": "info4all-mba-defense",
+      "kind": "academic",
+      "title": {
+        "en": "Info4All presented to the MBA evaluation board",
+        "pt-br": "Projeto Info4All apresentado à banca do MBA"
+      },
+      "summary": {
+        "en": "Built and presented the Info4All AI-agent analytics prototype to the MBA evaluation board.",
+        "pt-br": "Desenvolveu e apresentou o protótipo Info4All à banca do MBA."
+      },
+      "status": "completed",
+      "evidence_url": "https://caiobarilli.github.io/pt-br/projects/info4all/",
+      "related_project_slug": "info4all"
+    },
+    {
+      "id": "independent-development-and-game",
+      "kind": "independent",
+      "title": {
+        "en": "Independent software projects and published indie game",
+        "pt-br": "Trabalhos independentes de desenvolvimento e jogo publicado"
+      },
+      "summary": {
+        "en": "Delivered independent development projects and built and published an indie game with Cocos Creator on itch.io.",
+        "pt-br": "Realizou trabalhos independentes de desenvolvimento e criou e publicou um jogo com Cocos Creator no itch.io."
+      },
+      "status": "published"
+    }
+  ],
+  "turning_point": {
+    "title": {
+      "en": "Breaking into tech during a crisis through design and initiative",
+      "pt-br": "Entrada na área durante uma crise por iniciativa própria e design"
+    },
+    "summary": {
+      "en": "After graduating without prior experience and facing unsuccessful interviews during an economic crisis, Caio applied his design skills to craft a modern resume in Adobe Illustrator and landed an agency role on his own initiative without referrals — marking the start of his career growth.",
+      "pt-br": "Durante uma crise, após concluir a formação ainda sem experiência profissional e passar por entrevistas sem sucesso, usou seus conhecimentos de design para criar um currículo moderno no Adobe Illustrator e conquistou uma vaga em agência por iniciativa própria, sem indicações — marcando o início de seu crescimento profissional."
+    }
+  },
+  "non_coding_skills": [
+    {
+      "area": {
+        "en": "Design",
+        "pt-br": "Design"
+      },
+      "summary": {
+        "en": "Practical background in drawing, visual design, and graphics tools.",
+        "pt-br": "Experiência prática com desenho, design visual e ferramentas gráficas."
+      }
+    },
+    {
+      "area": {
+        "en": "Music",
+        "pt-br": "Música"
+      },
+      "summary": {
+        "en": "Strong musical interest and experience with keyboard instruments.",
+        "pt-br": "Forte interesse musical e prática com instrumentos de teclado."
+      }
+    },
+    {
+      "area": {
+        "en": "Photography",
+        "pt-br": "Fotografia"
+      },
+      "summary": {
+        "en": "Practical interest in photography beyond software engineering.",
+        "pt-br": "Interesse prático em fotografia além da engenharia de software."
+      }
+    }
+  ]
+}

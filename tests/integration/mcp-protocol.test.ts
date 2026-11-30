@@ -56,7 +56,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     expect(payload.result?.["serverInfo"]).toEqual({ name: "mcp", version: "1.0.0" });
   });
 
-  it("lists exactly 6 read-only tools", async () => {
+  it("lists exactly 10 read-only tools", async () => {
     const res = await postMcp({
       jsonrpc: "2.0",
       id: 2,
@@ -71,8 +71,12 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       annotations?: { readOnlyHint?: boolean; openWorldHint?: boolean };
     }[];
     expect(tools.map((t) => t.name).sort()).toEqual([
+      "get_achievements",
       "get_articles",
       "get_experience",
+      "get_faq",
+      "get_interests",
+      "get_personal",
       "get_profile",
       "get_project",
       "get_stack",
@@ -84,7 +88,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     }
   });
 
-  it("executes all 6 tools over Streamable HTTP", async () => {
+  it("executes all 10 tools over Streamable HTTP", async () => {
     const calls: { name: string; arguments: Record<string, unknown> }[] = [
       { name: "get_profile", arguments: {} },
       { name: "get_experience", arguments: { lang: "pt-br", section: "primary" } },
@@ -93,6 +97,10 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       { name: "get_stack", arguments: { focus: "primary" } },
       { name: "get_articles", arguments: { limit: 2 } },
       { name: "get_articles", arguments: { category: "homelab", limit: 5, offset: 0 } },
+      { name: "get_personal", arguments: { lang: "pt-br", section: "all" } },
+      { name: "get_interests", arguments: { lang: "pt-br", section: "sports" } },
+      { name: "get_faq", arguments: { lang: "pt-br", category: "capability" } },
+      { name: "get_achievements", arguments: { lang: "pt-br" } },
     ];
 
     for (const [index, call] of calls.entries()) {
@@ -111,7 +119,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     }
   });
 
-  it("lists and resolves both MCP prompts", async () => {
+  it("lists and resolves all 3 MCP prompts", async () => {
     const listRes = await postMcp({
       jsonrpc: "2.0",
       id: 30,
@@ -123,6 +131,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     const prompts = listPayload.result?.["prompts"] as { name: string }[];
     expect(prompts.map((p) => p.name).sort()).toEqual([
       "architecture_deep_dive",
+      "get_to_know_caio",
       "recruiter_brief",
     ]);
 
@@ -153,5 +162,19 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     const deepDivePayload = await parseMcpResponse(deepDiveRes);
     expect(deepDivePayload.error).toBeUndefined();
     expect(Array.isArray(deepDivePayload.result?.["messages"])).toBe(true);
+
+    const personalRes = await postMcp({
+      jsonrpc: "2.0",
+      id: 33,
+      method: "prompts/get",
+      params: {
+        name: "get_to_know_caio",
+        arguments: { lang: "pt-br" },
+      },
+    });
+    expect(personalRes.status).toBe(200);
+    const personalPayload = await parseMcpResponse(personalRes);
+    expect(personalPayload.error).toBeUndefined();
+    expect(Array.isArray(personalPayload.result?.["messages"])).toBe(true);
   });
 });

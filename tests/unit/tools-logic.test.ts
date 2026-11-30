@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { buildToolResult, MAX_RESPONSE_BYTES } from "../../src/data/localize.js";
 import { ProjectSlugValues } from "../../src/data/schemas.js";
+import {
+  GetAchievementsInputSchema,
+  handleGetAchievements,
+} from "../../src/tools/get-achievements.js";
 import { GetArticlesInputSchema, handleGetArticles } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema, handleGetExperience } from "../../src/tools/get-experience.js";
+import { GetFaqInputSchema, handleGetFaq } from "../../src/tools/get-faq.js";
+import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
+import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
 import { GetProjectInputSchema, handleGetProject } from "../../src/tools/get-project.js";
 import { GetStackInputSchema, handleGetStack } from "../../src/tools/get-stack.js";
@@ -102,6 +109,32 @@ describe("tools deterministic logic and response budgets", () => {
     expect(queried.data.total).toBe(2);
   });
 
+  it("filters get_personal, get_interests, get_faq and returns get_achievements", () => {
+    const personal = handleGetPersonal(
+      GetPersonalInputSchema.parse({ lang: "pt-br", section: "personality" }),
+    );
+    expect(personal.data["personality"]).toBeDefined();
+    expect(personal.data["origin"]).toBeUndefined();
+
+    const sports = handleGetInterests(
+      GetInterestsInputSchema.parse({ lang: "pt-br", section: "sports" }),
+    );
+    const sportsData = sports.data["sports"] as { watched: unknown[]; dislikes: string[] };
+    expect(sportsData.watched).toEqual([]);
+    expect(sportsData.dislikes).toContain("Futebol");
+    expect(sports.data["music"]).toBeUndefined();
+
+    const capabilityFaq = handleGetFaq(
+      GetFaqInputSchema.parse({ lang: "pt-br", category: "capability", include_policy: true }),
+    );
+    expect(capabilityFaq.data.total).toBeGreaterThanOrEqual(2);
+    expect(capabilityFaq.data.capability_policy).toBeDefined();
+
+    const achievements = handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" }));
+    expect(achievements.data.total_milestones).toBeGreaterThanOrEqual(5);
+    expect(achievements.data.turning_point.title.length).toBeGreaterThan(0);
+  });
+
   it("keeps every tool response under 16 KB in both locales", () => {
     const payloads = [
       handleGetProfile(GetProfileInputSchema.parse({ lang: "en", include_story: true })),
@@ -116,6 +149,16 @@ describe("tools deterministic logic and response budgets", () => {
       handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 0 })),
       handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 10, offset: 10 })),
       handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 10 })),
+      handleGetPersonal(GetPersonalInputSchema.parse({ lang: "en", section: "all" })),
+      handleGetPersonal(GetPersonalInputSchema.parse({ lang: "pt-br", section: "all" })),
+      handleGetInterests(GetInterestsInputSchema.parse({ lang: "en", section: "all" })),
+      handleGetInterests(GetInterestsInputSchema.parse({ lang: "pt-br", section: "all" })),
+      handleGetFaq(GetFaqInputSchema.parse({ lang: "en", category: "all", include_policy: true })),
+      handleGetFaq(
+        GetFaqInputSchema.parse({ lang: "pt-br", category: "all", include_policy: true }),
+      ),
+      handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" })),
+      handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "pt-br" })),
       ...ProjectSlugValues.flatMap((slug) => [
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
