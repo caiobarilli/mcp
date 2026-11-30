@@ -23,8 +23,13 @@ describe("strict Zod input validation", () => {
     expect(GetProfileInputSchema.safeParse({ lang: "es" }).success).toBe(false);
     expect(ListProjectsInputSchema.safeParse({ tech: "ruby" }).success).toBe(false);
     expect(GetArticlesInputSchema.safeParse({ limit: 0 }).success).toBe(false);
-    expect(GetArticlesInputSchema.safeParse({ limit: 10 }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ limit: 11 }).success).toBe(false);
     expect(GetArticlesInputSchema.safeParse({ limit: 1.5 }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ offset: -1 }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ category: "invalid" }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ project: "nonexistent" }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ topic: "a".repeat(41) }).success).toBe(false);
+    expect(GetArticlesInputSchema.safeParse({ query: "a".repeat(65) }).success).toBe(false);
   });
 
   it("rejects invalid tool arguments over the live workerd endpoint", async () => {

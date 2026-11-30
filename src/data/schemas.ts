@@ -239,6 +239,15 @@ export const StackDataSchema = z
   .strict();
 export type StackData = z.infer<typeof StackDataSchema>;
 
+export const ArticleCategorySchema = z.enum([
+  "homelab",
+  "devops-iac",
+  "ai-agents",
+  "windows",
+  "web-backend",
+]);
+export type ArticleCategory = z.infer<typeof ArticleCategorySchema>;
+
 const ArticleItemSchema = z
   .object({
     slug: z.string().min(1),
@@ -248,6 +257,11 @@ const ArticleItemSchema = z
     url: z.url(),
     original_language: z.literal("pt-br"),
     topics: z.array(z.string().min(1)).min(1),
+    category: ArticleCategorySchema.optional(),
+    series: z.string().min(1).optional(),
+    related_projects: z.array(ProjectSlugSchema).min(1).optional(),
+    featured: z.boolean().optional(),
+    word_count: z.number().int().positive().optional(),
   })
   .strict();
 

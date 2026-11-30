@@ -8,7 +8,33 @@ describe("data schemas and factual integrity", () => {
     expect(data.meta.default_locale).toBe("en");
     expect(data.meta.locales).toEqual(["en", "pt-br"]);
     expect(data.projects.projects).toHaveLength(10);
-    expect(data.articles.articles).toHaveLength(3);
+    expect(data.articles.articles).toHaveLength(17);
+  });
+
+  it("keeps articles unique, chronologically sorted, referentially valid, and excludes pending #18", () => {
+    const data = getPortfolioData();
+    const articles = data.articles.articles;
+    const validProjectSlugs = new Set<string>(ProjectSlugValues);
+
+    const slugs = new Set(articles.map((a) => a.slug));
+    const urls = new Set(articles.map((a) => a.url));
+    expect(slugs.size).toBe(articles.length);
+    expect(urls.size).toBe(articles.length);
+
+    for (let i = 0; i < articles.length - 1; i++) {
+      const current = articles[i];
+      const next = articles[i + 1];
+      expect(current && next && current.published_at >= next.published_at).toBe(true);
+    }
+
+    for (const article of articles) {
+      expect(article.url).not.toContain("ccd61d31d051");
+      if (article.related_projects) {
+        for (const projectSlug of article.related_projects) {
+          expect(validProjectSlugs.has(projectSlug)).toBe(true);
+        }
+      }
+    }
   });
 
   it("enforces approved portfolio facts and corrections", () => {

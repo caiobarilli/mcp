@@ -56,9 +56,50 @@ describe("tools deterministic logic and response budgets", () => {
   });
 
   it("limits get_articles cleanly and marks original_language pt-br", () => {
+    const defaultResult = handleGetArticles(GetArticlesInputSchema.parse({}));
+    expect(defaultResult.data.total).toBe(3);
+    expect(defaultResult.data.total_available).toBe(17);
+    expect(defaultResult.data.has_more).toBe(true);
+
     const result = handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 2 }));
     expect(result.data.total).toBe(2);
+    expect(result.data.offset).toBe(0);
+    expect(result.data.has_more).toBe(true);
     expect(result.data.articles.map((a) => a.original_language)).toEqual(["pt-br", "pt-br"]);
+  });
+
+  it("paginates and filters get_articles by category, topic, project, featured and query", () => {
+    const page2 = handleGetArticles(GetArticlesInputSchema.parse({ limit: 5, offset: 5 }));
+    expect(page2.data.total).toBe(5);
+    expect(page2.data.offset).toBe(5);
+    expect(page2.data.total_available).toBe(17);
+    expect(page2.data.has_more).toBe(true);
+
+    const lastPage = handleGetArticles(GetArticlesInputSchema.parse({ limit: 10, offset: 10 }));
+    expect(lastPage.data.total).toBe(7);
+    expect(lastPage.data.has_more).toBe(false);
+
+    const homelab = handleGetArticles(
+      GetArticlesInputSchema.parse({ category: "homelab", limit: 10 }),
+    );
+    expect(homelab.data.total).toBeGreaterThanOrEqual(4);
+    expect(homelab.data.articles.every((a) => a.category === "homelab")).toBe(true);
+
+    const wp = handleGetArticles(GetArticlesInputSchema.parse({ topic: "wordpress", limit: 10 }));
+    expect(wp.data.total).toBe(3);
+
+    const keeptask = handleGetArticles(
+      GetArticlesInputSchema.parse({ project: "keeptask", limit: 10 }),
+    );
+    expect(keeptask.data.total).toBe(3);
+
+    const featured = handleGetArticles(GetArticlesInputSchema.parse({ featured: true, limit: 10 }));
+    expect(featured.data.total).toBe(3);
+
+    const queried = handleGetArticles(
+      GetArticlesInputSchema.parse({ lang: "pt-br", query: "maquinas", limit: 10 }),
+    );
+    expect(queried.data.total).toBe(2);
   });
 
   it("keeps every tool response under 16 KB in both locales", () => {
@@ -71,8 +112,10 @@ describe("tools deterministic logic and response budgets", () => {
       handleListProjects(ListProjectsInputSchema.parse({ lang: "pt-br" })),
       handleGetStack(GetStackInputSchema.parse({ lang: "en" })),
       handleGetStack(GetStackInputSchema.parse({ lang: "pt-br" })),
-      handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 3 })),
-      handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 3 })),
+      handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 10, offset: 0 })),
+      handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 0 })),
+      handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 10, offset: 10 })),
+      handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 10 })),
       ...ProjectSlugValues.flatMap((slug) => [
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),

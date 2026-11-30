@@ -9,7 +9,7 @@ import { GetProfileInputSchema } from "../tools/get-profile.js";
 import { GetStackInputSchema } from "../tools/get-stack.js";
 import { handleGetProject, GetProjectInputSchema } from "../tools/get-project.js";
 import { ListProjectsInputSchema } from "../tools/list-projects.js";
-import { handleGetArticles } from "../tools/get-articles.js";
+import { handleGetArticles, handleGetArticlesCompactIndex } from "../tools/get-articles.js";
 import { handleGetExperience } from "../tools/get-experience.js";
 import { handleGetProfile } from "../tools/get-profile.js";
 import { handleGetStack } from "../tools/get-stack.js";
@@ -177,12 +177,15 @@ async function rateLimited(request: Request, env: AskEnv, ip: string): Promise<b
   return false;
 }
 
+type ArticlesSectionData =
+  ReturnType<typeof handleGetArticles> | ReturnType<typeof handleGetArticlesCompactIndex>;
+
 type Section =
   | { tool: "get_profile"; data: ReturnType<typeof handleGetProfile> }
   | { tool: "get_experience"; data: ReturnType<typeof handleGetExperience> }
   | { tool: "get_stack"; data: ReturnType<typeof handleGetStack> }
   | { tool: "list_projects"; data: ReturnType<typeof handleListProjects> }
-  | { tool: "get_articles"; data: ReturnType<typeof handleGetArticles> }
+  | { tool: "get_articles"; data: ArticlesSectionData }
   | { tool: "get_project"; data: ReturnType<typeof handleGetProject> };
 
 type SectionTool = Section["tool"];
@@ -235,17 +238,98 @@ function targetSection(
   }
 }
 
+const ARTICLE_QUERY_STOPWORDS = new Set([
+  "artigo",
+  "artigos",
+  "article",
+  "articles",
+  "medium",
+  "texto",
+  "textos",
+  "post",
+  "posts",
+  "caio",
+  "barilli",
+  "quais",
+  "qual",
+  "todos",
+  "todas",
+  "lista",
+  "listar",
+  "publicou",
+  "publicados",
+  "escreveu",
+  "sobre",
+  "voce",
+  "seus",
+  "suas",
+  "what",
+  "which",
+  "all",
+  "list",
+  "wrote",
+  "written",
+  "published",
+  "about",
+  "your",
+  "the",
+  "for",
+  "and",
+  "com",
+  "que",
+  "uma",
+  "uns",
+  "dos",
+  "das",
+  "nos",
+  "nas",
+  "como",
+  "mais",
+  "tem",
+]);
+
+function extractArticleKeywords(question: string): string[] {
+  return question
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .split(/[^a-z0-9.+-]+/)
+    .filter((token) => token.length >= 3 && !ARTICLE_QUERY_STOPWORDS.has(token));
+}
+
+function selectArticlesForAsk(lang: Locale, question?: string): ArticlesSectionData {
+  if (!question || !/artigo|article|medium|texto|post/i.test(question)) {
+    return handleGetArticles({ lang, limit: 3, offset: 0, featured: true });
+  }
+
+  const keywords = extractArticleKeywords(question);
+  for (const keyword of keywords) {
+    const matched = handleGetArticles({
+      lang,
+      limit: 4,
+      offset: 0,
+      query: keyword.slice(0, 64),
+    });
+    if (matched.data.total_available > 0 && matched.data.total_available <= 4) {
+      return matched;
+    }
+  }
+
+  return handleGetArticlesCompactIndex(lang);
+}
+
 function retrieveSections(
   lang: Locale,
   tool?: string | null,
   rawArgs?: Record<string, unknown>,
+  question?: string,
 ): { sections: Section[]; targetedTool: SectionTool | null } {
   const sections: Section[] = [
     { tool: "get_profile", data: handleGetProfile({ lang, include_story: false }) },
     { tool: "get_experience", data: handleGetExperience({ lang, section: "all" }) },
     { tool: "get_stack", data: handleGetStack({ lang }) },
     { tool: "list_projects", data: handleListProjects({ lang }) },
-    { tool: "get_articles", data: handleGetArticles({ lang, limit: 3 }) },
+    { tool: "get_articles", data: selectArticlesForAsk(lang, question) },
   ];
   const targeted = targetSection(lang, tool, rawArgs);
   if (targeted) {
@@ -366,10 +450,26 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
 
   if (section.tool === "get_articles") {
     const articles = section.data.data.articles;
+    if (articles.length === 0) {
+      return isPt
+        ? "Nenhum artigo encontrado para o filtro informado."
+        : "No articles matched the requested filter.";
+    }
     const lines: string[] = [isPt ? "Artigos:" : "Articles:"];
     for (const article of articles) {
+      const summary = "summary" in article ? article.summary : undefined;
       lines.push(
-        `- ${article.title} (${article.published_at}): ${article.summary} — ${article.url}`,
+        summary
+          ? `- ${article.title} (${article.published_at}): ${summary} — ${article.url}`
+          : `- ${article.title} (${article.published_at}) — ${article.url}`,
+      );
+    }
+    const totalAvailable = section.data.data.total_available;
+    if (totalAvailable > articles.length) {
+      lines.push(
+        isPt
+          ? `Exibindo ${String(articles.length)} de ${String(totalAvailable)} artigos publicados no Medium.`
+          : `Showing ${String(articles.length)} of ${String(totalAvailable)} published Medium articles.`,
       );
     }
     return lines.join("\n");
@@ -448,9 +548,58 @@ function staticAnswer(
   };
 }
 
+const MAX_SECTION_CONTEXT_CHARS = 2_500;
+
+function serializeArticlesContext(data: ArticlesSectionData): string {
+  const full = JSON.stringify(data);
+  if (full.length <= MAX_SECTION_CONTEXT_CHARS) {
+    return full;
+  }
+
+  const compactItems = data.data.articles.map((article) => ({
+    slug: article.slug,
+    title: article.title,
+    published_at: article.published_at,
+    ...(article.category !== undefined ? { category: article.category } : {}),
+  }));
+
+  const kept: typeof compactItems = [];
+  for (const item of compactItems) {
+    const candidate = JSON.stringify({
+      meta: data.meta,
+      data: {
+        total: kept.length + 1,
+        total_available: data.data.total_available,
+        compact_index: true,
+        articles: [...kept, item],
+      },
+    });
+    if (candidate.length > MAX_SECTION_CONTEXT_CHARS) {
+      break;
+    }
+    kept.push(item);
+  }
+
+  return JSON.stringify({
+    meta: data.meta,
+    data: {
+      total: kept.length,
+      total_available: data.data.total_available,
+      compact_index: true,
+      articles: kept,
+    },
+  });
+}
+
 function contextBlock(sections: Section[]): string {
   return sections
-    .map((s) => `### ${s.tool}\n${JSON.stringify(s.data).slice(0, 2_500)}`)
+    .map((s) => {
+      const body =
+        s.tool === "get_articles"
+          ? serializeArticlesContext(s.data)
+          : JSON.stringify(s.data).slice(0, MAX_SECTION_CONTEXT_CHARS);
+      return `### ${s.tool}\n${body}`;
+    })
     .join("\n\n");
 }
 
@@ -594,6 +743,7 @@ export async function handleAsk(request: Request, env: AskEnv): Promise<Response
       locale,
       body.data.tool,
       body.data.args ?? undefined,
+      question,
     );
 
     if (via === "static") {

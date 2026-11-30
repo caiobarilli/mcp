@@ -793,4 +793,78 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(body.answer).not.toContain('{"meta"');
     expect(body.sources[0]?.tool).toBe("get_stack");
   });
+
+  it("retrieves filtered articles on demand in static mode without dumping all 17", async () => {
+    const response = await handleAsk(
+      askRequest(
+        {
+          question: "Quais artigos sobre WordPress você publicou?",
+          locale: "pt-br",
+          provider: "static",
+        },
+        "203.0.113.80",
+      ),
+      staticEnv,
+    );
+    expect(response.status).toBe(200);
+    const body = await response.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(body.sources[0]?.tool).toBe("get_articles");
+    expect(body.answer).toContain("WordOps");
+    expect(body.answer).toContain("Bedrock");
+    expect(body.answer).not.toContain("WinUtil");
+  });
+
+  it("sends valid non-truncated JSON for get_articles in LLM context (default 3 and compact index)", async () => {
+    const runMock = vi.fn().mockResolvedValue({ response: "Resposta de teste." });
+    const aiEnv = {
+      ASK_LLM_ENABLED: "true",
+      ASK_DISABLE_RESERVE: "true",
+      AI: { run: runMock },
+    };
+
+    const sectionPattern = /### get_articles\n([\s\S]*?)(?:\n\n### |\n\nPergunta:)/;
+
+    // 1. General question: keeps default 3 featured articles (not all 17)
+    const generalRes = await handleAsk(
+      askRequest(
+        { question: "Qual sua stack principal?", locale: "pt-br", provider: "cloudflare" },
+        "203.0.113.81",
+      ),
+      aiEnv,
+    );
+    expect(generalRes.status).toBe(200);
+    const generalInput = runMock.mock.calls[0]?.[1] as { messages: { content: string }[] };
+    const generalUserContent = generalInput.messages[1]?.content ?? "";
+    const generalArticlesJson = sectionPattern.exec(generalUserContent)?.[1];
+    expect(generalArticlesJson).toBeDefined();
+    const generalParsed = JSON.parse(generalArticlesJson ?? "{}") as {
+      data: { total: number; articles: unknown[] };
+    };
+    expect(generalParsed.data.total).toBe(3);
+
+    // 2. Broad articles listing: uses compact index with valid JSON <= 2,500 chars
+    const broadRes = await handleAsk(
+      askRequest(
+        {
+          question: "Quais artigos você publicou no Medium?",
+          locale: "pt-br",
+          provider: "cloudflare",
+        },
+        "203.0.113.82",
+      ),
+      aiEnv,
+    );
+    expect(broadRes.status).toBe(200);
+    const broadInput = runMock.mock.calls[1]?.[1] as { messages: { content: string }[] };
+    const broadUserContent = broadInput.messages[1]?.content ?? "";
+    const broadArticlesJson = sectionPattern.exec(broadUserContent)?.[1];
+    expect(broadArticlesJson).toBeDefined();
+    expect((broadArticlesJson ?? "").length).toBeLessThanOrEqual(2_500);
+    const broadParsed = JSON.parse(broadArticlesJson ?? "{}") as {
+      data: { compact_index?: boolean; total_available: number; articles: unknown[] };
+    };
+    expect(broadParsed.data.compact_index).toBe(true);
+    expect(broadParsed.data.total_available).toBe(17);
+    expect(broadParsed.data.articles.length).toBeGreaterThanOrEqual(10);
+  });
 });

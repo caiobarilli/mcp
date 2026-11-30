@@ -92,6 +92,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       { name: "get_project", arguments: { slug: "phporto", lang: "en" } },
       { name: "get_stack", arguments: { focus: "primary" } },
       { name: "get_articles", arguments: { limit: 2 } },
+      { name: "get_articles", arguments: { category: "homelab", limit: 5, offset: 0 } },
     ];
 
     for (const [index, call] of calls.entries()) {

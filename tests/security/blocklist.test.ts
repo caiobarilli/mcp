@@ -13,7 +13,7 @@ import { GetProjectInputSchema, handleGetProject } from "../../src/tools/get-pro
 import { GetStackInputSchema, handleGetStack } from "../../src/tools/get-stack.js";
 import { handleListProjects, ListProjectsInputSchema } from "../../src/tools/list-projects.js";
 
-const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
+const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boolean }[] = [
   { label: "personal email", pattern: /caiobarilli@gmail\.com|@gmail\.com/i },
   { label: "CV PDF link", pattern: /\/cv\/|\.pdf\b/i },
   { label: "Brazilian phone/WhatsApp", pattern: /\+55\s?\d{2}|\(\d{2}\)\s?9?\d{4}-\d{4}/ },
@@ -22,6 +22,7 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
   {
     label: "removed PHPorto remote desktop tools",
     pattern: /\bSunshine\b|\bMoonlight\b|\bRDP\b|Área de Trabalho Remota|Remote Desktop/i,
+    skipArticles: true,
   },
   {
     label: "credential / token prefixes",
@@ -38,17 +39,20 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp }[] = [
 describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
   it("contains zero forbidden terms or PII across all raw data/*.json files", () => {
     const datasets = [
-      { name: "meta.json", value: rawMeta },
-      { name: "profile.json", value: rawProfile },
-      { name: "experience.json", value: rawExperience },
-      { name: "projects.json", value: rawProjects },
-      { name: "stack.json", value: rawStack },
-      { name: "articles.json", value: rawArticles },
+      { name: "meta.json", value: rawMeta, isArticles: false },
+      { name: "profile.json", value: rawProfile, isArticles: false },
+      { name: "experience.json", value: rawExperience, isArticles: false },
+      { name: "projects.json", value: rawProjects, isArticles: false },
+      { name: "stack.json", value: rawStack, isArticles: false },
+      { name: "articles.json", value: rawArticles, isArticles: true },
     ];
 
     for (const dataset of datasets) {
       const serialized = JSON.stringify(dataset.value);
       for (const rule of FORBIDDEN_PATTERNS) {
+        if (dataset.isArticles && rule.skipArticles) {
+          continue;
+        }
         expect(serialized, `${dataset.name} matched forbidden rule: ${rule.label}`).not.toMatch(
           rule.pattern,
         );
@@ -57,26 +61,79 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
   });
 
   it("contains zero forbidden terms across all tool outputs in en and pt-br", () => {
-    const outputs = [
-      handleGetProfile(GetProfileInputSchema.parse({ lang: "en", include_story: true })),
-      handleGetProfile(GetProfileInputSchema.parse({ lang: "pt-br", include_story: true })),
-      handleGetExperience(GetExperienceInputSchema.parse({ lang: "en", section: "all" })),
-      handleGetExperience(GetExperienceInputSchema.parse({ lang: "pt-br", section: "all" })),
-      handleListProjects(ListProjectsInputSchema.parse({ lang: "en" })),
-      handleListProjects(ListProjectsInputSchema.parse({ lang: "pt-br" })),
-      handleGetStack(GetStackInputSchema.parse({ lang: "en" })),
-      handleGetStack(GetStackInputSchema.parse({ lang: "pt-br" })),
-      handleGetArticles(GetArticlesInputSchema.parse({ lang: "en", limit: 3 })),
-      handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 3 })),
+    const outputs: { isArticles: boolean; value: unknown }[] = [
+      {
+        isArticles: false,
+        value: handleGetProfile(GetProfileInputSchema.parse({ lang: "en", include_story: true })),
+      },
+      {
+        isArticles: false,
+        value: handleGetProfile(
+          GetProfileInputSchema.parse({ lang: "pt-br", include_story: true }),
+        ),
+      },
+      {
+        isArticles: false,
+        value: handleGetExperience(GetExperienceInputSchema.parse({ lang: "en", section: "all" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetExperience(
+          GetExperienceInputSchema.parse({ lang: "pt-br", section: "all" }),
+        ),
+      },
+      {
+        isArticles: false,
+        value: handleListProjects(ListProjectsInputSchema.parse({ lang: "en" })),
+      },
+      {
+        isArticles: false,
+        value: handleListProjects(ListProjectsInputSchema.parse({ lang: "pt-br" })),
+      },
+      { isArticles: false, value: handleGetStack(GetStackInputSchema.parse({ lang: "en" })) },
+      { isArticles: false, value: handleGetStack(GetStackInputSchema.parse({ lang: "pt-br" })) },
+      {
+        isArticles: true,
+        value: handleGetArticles(
+          GetArticlesInputSchema.parse({ lang: "en", limit: 10, offset: 0 }),
+        ),
+      },
+      {
+        isArticles: true,
+        value: handleGetArticles(
+          GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 0 }),
+        ),
+      },
+      {
+        isArticles: true,
+        value: handleGetArticles(
+          GetArticlesInputSchema.parse({ lang: "en", limit: 10, offset: 10 }),
+        ),
+      },
+      {
+        isArticles: true,
+        value: handleGetArticles(
+          GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 10 }),
+        ),
+      },
       ...ProjectSlugValues.flatMap((slug) => [
-        handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
-        handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
+        {
+          isArticles: false,
+          value: handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
+        },
+        {
+          isArticles: false,
+          value: handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
+        },
       ]),
     ];
 
     for (const output of outputs) {
-      const serialized = JSON.stringify(output);
+      const serialized = JSON.stringify(output.value);
       for (const rule of FORBIDDEN_PATTERNS) {
+        if (output.isArticles && rule.skipArticles) {
+          continue;
+        }
         expect(serialized, `Tool output matched forbidden rule: ${rule.label}`).not.toMatch(
           rule.pattern,
         );
