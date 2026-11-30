@@ -2,7 +2,7 @@
 
 > **Idioma:** [English](./README.md) | Português (pt-BR)
 
-Servidor **Model Context Protocol (MCP)** público, stateless e somente leitura para o [portfólio de Caio Barilli](https://caiobarilli.github.io/pt-br/), rodando em **Cloudflare Workers**.
+Servidor **Model Context Protocol (MCP)** público, stateless e somente leitura — e endpoint **`/ask`** — para o [portfólio de Caio Barilli](https://caiobarilli.github.io/pt-br/), rodando em **Cloudflare Workers**.
 
 Construído com **TypeScript (strict)**, o **SDK oficial MCP v2 (`@modelcontextprotocol/server`)** e o **Cloudflare Agents SDK (`agents/mcp/server`)** via **Streamable HTTP**.
 
@@ -10,13 +10,13 @@ Construído com **TypeScript (strict)**, o **SDK oficial MCP v2 (`@modelcontextp
 
 ## Por que TypeScript + Cloudflare Workers para um dev PHP/Laravel sênior?
 
-O foco principal do Caio Barilli é **PHP / Laravel**, **DevOps / IaC (Docker, Terraform, AWS)** e **fluxos de engenharia com agentes** (10+ anos de experiência). A escolha de **Cloudflare Workers + TypeScript** aqui é intencional: um endpoint público de borda, stateless e gratuito, usando o SDK oficial MCP Streamable HTTP, sem banco de dados, sem `fetch` externo e com validação estrita em compilação e runtime.
+O foco principal do Caio Barilli é **PHP / Laravel**, **DevOps / IaC (Docker, Terraform, AWS)** e **fluxos de engenharia com agentes** (10+ anos de experiência). A escolha de **Cloudflare Workers + TypeScript** aqui é intencional: um endpoint público de borda, stateless e gratuito, usando o SDK oficial MCP Streamable HTTP, sem banco de dados, com datasets JSON versionados e validação estrita em compilação e runtime.
 
 ---
 
 ## Conexão Rápida (< 60 segundos)
 
-Substitua `<ENDPOINT_URL>` pela URL do Worker publicado (destino planejado: `https://mcp.caiobarilli.workers.dev/mcp`).
+Endpoint MCP público ativo: `https://mcp.caiobarilli.workers.dev/mcp`
 
 ### Cursor (`~/.cursor/mcp.json` ou `.cursor/mcp.json`)
 
@@ -24,7 +24,7 @@ Substitua `<ENDPOINT_URL>` pela URL do Worker publicado (destino planejado: `htt
 {
   "mcpServers": {
     "caio-barilli": {
-      "url": "<ENDPOINT_URL>"
+      "url": "https://mcp.caiobarilli.workers.dev/mcp"
     }
   }
 }
@@ -33,17 +33,17 @@ Substitua `<ENDPOINT_URL>` pela URL do Worker publicado (destino planejado: `htt
 ### Claude Code (CLI)
 
 ```bash
-claude mcp add --transport http caio-barilli <ENDPOINT_URL>
+claude mcp add --transport http caio-barilli https://mcp.caiobarilli.workers.dev/mcp
 ```
 
 ### Claude Desktop / Hermes
 
-Adicione um servidor MCP remoto **Streamable HTTP** apontando para `<ENDPOINT_URL>` (sem autenticação, `POST` JSON-RPC).
+Adicione um servidor MCP remoto **Streamable HTTP** apontando para `https://mcp.caiobarilli.workers.dev/mcp` (sem autenticação, `POST` JSON-RPC).
 
 ### Smoke Test Independente (`curl`)
 
 ```bash
-curl -sS -X POST "<ENDPOINT_URL>" \
+curl -sS -X POST "https://mcp.caiobarilli.workers.dev/mcp" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
@@ -51,23 +51,40 @@ curl -sS -X POST "<ENDPOINT_URL>" \
 
 ---
 
-## Ferramentas e Prompts
+## Ferramentas e Prompts (10 Tools, 3 Prompts)
 
-Todas as 6 ferramentas são **somente leitura** (`readOnlyHint: true`, `openWorldHint: false`), aceitam `lang?: "en" | "pt-br"` (padrão `"en"`), validam entradas com **Zod `.strict()`** e enums fechados, e devolvem `{ meta, data }` respeitando o teto de 16 KB por resposta.
+Todas as **10 ferramentas** são **somente leitura** (`readOnlyHint: true`, `openWorldHint: false`), aceitam `lang?: "en" | "pt-br"` (padrão `"en"`), validam entradas com **Zod `.strict()`** e enums fechados, e devolvem `{ meta, data }` respeitando o teto de 16 KB por resposta.
 
-| Tool             | Parâmetros                                                               | O que entrega                                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_profile`    | `lang?`, `include_story?`                                                | Identidade, resumo executivo de 30s, fuso horário (`UTC-3`), foco atual, disponibilidade e links públicos (portfólio, página de contato, GitHub, LinkedIn, Medium). |
-| `get_experience` | `lang?`, `section?` (`all\|primary\|earlier\|education\|certifications`) | Trajetória (KeepCloud `2024–2026`, AgroNegociar `2022–2025`, 9 experiências anteriores com 3 cargos de Tech Lead), MBA FIAP, Senac e certificados.                  |
-| `list_projects`  | `lang?`, `category?`, `status?`, `tier?`, `tech?`                        | Lista os 10 projetos do portfólio com `tier` (`flagship` vs `archive`) e `status` (`active`, `paused`, `completed`).                                                |
-| `get_project`    | `slug` (enum fechado dos 10 slugs), `lang?`                              | Estudo de caso estruturado: problema, solução, escopo de ownership, métricas públicas, destaques, ADRs, stack e links.                                              |
-| `get_stack`      | `lang?`, `domain?`, `focus?` (`primary\|secondary`)                      | Matriz de tecnologias separando stack principal em produção do histórico, vinculada aos `project_slugs`.                                                            |
-| `get_articles`   | `lang?`, `limit?` (`1..3`)                                               | Artigos selecionados no Medium com data ISO e campo explícito `original_language: "pt-br"`.                                                                         |
+| Tool               | Parâmetros                                                                                                                        | O que entrega                                                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_profile`      | `lang?`, `include_story?`                                                                                                         | Identidade, resumo executivo de 30s, fuso horário (`UTC-3`), foco atual, disponibilidade, links públicos (portfólio, página de contato, GitHub, LinkedIn, Medium) e história. |
+| `get_experience`   | `lang?`, `section?` (`all\|primary\|earlier\|education\|certifications`)                                                          | Trajetória (KeepCloud `2024–2026`, AgroNegociar `2022–2025`, 9 experiências anteriores com 3 cargos de Tech Lead), MBA FIAP, Senac e certificados.                            |
+| `list_projects`    | `lang?`, `category?`, `status?`, `tier?`, `tech?`                                                                                 | Lista os 10 projetos do portfólio com `tier` (`flagship` vs `archive`) e `status` (`active`, `paused`, `completed`).                                                          |
+| `get_project`      | `slug` (enum fechado dos 10 slugs), `lang?`                                                                                       | Estudo de caso estruturado: problema, solução, escopo de ownership, métricas públicas, destaques, ADRs, stack e links.                                                        |
+| `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary`)                                                                               | Matriz de tecnologias separando stack principal em produção do histórico, vinculada aos `project_slugs`.                                                                      |
+| `get_articles`     | `lang?`, `limit?` (`1..10`, padrão `3`), `offset?` (`>= 0`, padrão `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Catálogo consolidado de **17 artigos no Medium** (`original_language: "pt-br"`) com paginação (`total`, `total_available`, `has_more`) e filtros combináveis.                 |
+| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality\|lifestyle`, padrão `all`)                                                         | Contexto pessoal público aprovado: origem (São Paulo, ano de nascimento `1988`), idiomas, base formativa, valores, traços de personalidade e rotina/estilo de vida.           |
+| `get_interests`    | `lang?`, `section?` (`all\|hobbies\|sports\|music\|gastronomy\|travel\|culture`, padrão `all`)                                    | Hobbies, esportes (praticados vs. acompanhados), música, gastronomia, viagens e cultura/entretenimento (separando explicitamente gostos e desgostos).                         |
+| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, padrão `all`), `include_policy?` (padrão `true`)         | 6 FAQs curadas e `capability_policy` baseada em evidências separando `proven_production`, `project_experience` e `active_study`.                                              |
+| `get_achievements` | `lang?`                                                                                                                           | Marcos profissionais verificáveis (preservando status reais, como PRs abertos), ponto de virada na carreira e habilidades práticas fora de código.                            |
 
-### MCP Prompts nativos
+### Paginação e Filtros de `get_articles`
+
+O catálogo do Medium consolida **17 artigos técnicos publicados** sobre homelab, DevOps/IaC, agentes de IA, Windows, Laravel e WordPress:
+
+- **Paginação:** `limit` (`1..10`, padrão `3`) e `offset` (`>= 0`, padrão `0`). Cada resposta traz `total` (itens na página), `total_available` (total compatível com os filtros), `offset`, `limit` e `has_more`.
+- **Filtros:**
+  - `category`: enum fechado (`homelab`, `devops-iac`, `ai-agents`, `windows`, `web-backend`)
+  - `topic`: busca parcial sem distinção de maiúsculas/acentos em `topics` (`1..40` caracteres)
+  - `project`: enum fechado dos 10 slugs de projeto, filtrando por `related_projects`
+  - `featured`: `boolean` para filtrar artigos em destaque
+  - `query`: busca textual sem distinção de maiúsculas/acentos (`1..64` caracteres) em `slug`, `title`/`summary` bilíngues, `series` e `topics`
+
+### MCP Prompts nativos (3)
 
 - **`recruiter_brief`** (`lang?`, `role_focus?`): resumo objetivo de triagem em 30s baseado apenas nos dados retornados pelas tools.
 - **`architecture_deep_dive`** (`project_slug`, `lang?`): análise técnica de nível sênior cobrindo ADRs, fronteira de ownership e trade-offs.
+- **`get_to_know_caio`** (`lang?`): apresentação natural e humana combinando `get_profile`, `get_personal`, `get_interests`, `get_achievements` e `get_faq`, respeitando privacidade e separando experiência comprovada em produção de projetos e estudos ativos.
 
 ### Exemplos de perguntas para testar
 
@@ -75,16 +92,85 @@ Todas as 6 ferramentas são **somente leitura** (`readOnlyHint: true`, `openWorl
 2. _"Onde o Caio já atuou como Tech Lead e o que ele construiu na KeepCloud?"_
 3. _"Liste os projetos flagship do Caio com Laravel ou Terraform e informe quais estão ativos ou pausados."_
 4. _"Explique as decisões de arquitetura (ADRs) e o escopo de responsabilidade no Keeptask e no PHParrot."_
-5. _"Qual é a stack principal do Caio em produção hoje comparada aos projetos anteriores em JS/TS?"_
+5. _"Liste os artigos do Caio no Medium na categoria `devops-iac` ou ligados ao `phporto`, usando paginação para percorrer os 17 posts."_
+6. _"Apresente o Caio além do currículo: origem (São Paulo, nascido em 1988), valores pessoais, hobbies, esportes e o que ele não gosta."_
+7. _"Com base na FAQ e na política de capacidades do Caio, o que é experiência comprovada em produção versus estudo ativo, e quais são seus principais marcos?"_
+
+---
+
+## Datasets Versionados (`data/`)
+
+Todos os dados são empacotados estaticamente a partir de **10 arquivos JSON bilíngues validados com Zod** (`en` e `pt-br`, sincronizados via `data/meta.json`):
+
+| Arquivo                  | Conteúdo                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/meta.json`         | `schema_version`, `data_version`, `last_verified_at`, URLs de origem, idiomas e aviso público da fronteira de privacidade.                            |
+| `data/profile.json`      | Resumo executivo, headline, fuso horário, foco atual, disponibilidade, links públicos e história profissional.                                        |
+| `data/experience.json`   | Experiências principais, anteriores (incluindo cargos de Tech Lead), formação acadêmica e certificações/cursos.                                       |
+| `data/projects.json`     | 10 projetos documentados do portfólio com tier, status, métricas públicas, ADRs, escopo de ownership e links.                                         |
+| `data/stack.json`        | Matriz tecnológica por domínio e foco de produção (`primary` vs `secondary`).                                                                         |
+| `data/articles.json`     | 17 artigos consolidados do Medium (`original_language: "pt-br"`) com categorias, tópicos, séries, projetos relacionados e marcação `featured`.        |
+| `data/personal.json`     | Origem pública aprovada (São Paulo, `birth_year: 1988`), idiomas, base formativa, valores centrais, traços de personalidade e preferências de rotina. |
+| `data/interests.json`    | Hobbies, esportes, música, gastronomia, viagens e cultura/entretenimento estruturados (separando explicitamente gostos e desgostos).                  |
+| `data/faq.json`          | 6 FAQs curadas e `capability_policy` baseada em evidências (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).           |
+| `data/achievements.json` | Marcos verificáveis (preservando status reais, como pull requests abertos), ponto de virada na carreira e habilidades práticas fora de código.        |
+
+---
+
+## Endpoint `POST /ask`
+
+Além de `/mcp`, o Worker expõe **`POST https://mcp.caiobarilli.workers.dev/ask`** para o recurso "Pergunte sobre mim" do portfólio (`Origin: https://caiobarilli.github.io`, `POST` + `OPTIONS`, limite de 2 KB no body, 500 caracteres por pergunta, rate limit de 10 req/min via binding de Rate Limiting do Cloudflare Workers).
+
+### Contrato de Requisição
+
+```json
+{
+  "question": "Quais são os hobbies e valores pessoais do Caio?",
+  "locale": "pt-br",
+  "provider": "static",
+  "tool": null,
+  "args": null
+}
+```
+
+- `locale`: `"pt-br"` (padrão) ou `"en"`.
+- `provider` (ou legado `via`, em que `"workers-ai"` é alias de `"cloudflare"`):
+  - **`static`** (padrão): resposta determinística montada diretamente sobre os dados empacotados do MCP — zero chamadas a LLM.
+  - **`cloudflare`**: Cloudflare Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), com reserva automática para Groq quando habilitada.
+  - **`groq`**: Groq (`openai/gpt-oss-120b`, zero retenção).
+  - **`deepseek`**: DeepSeek via OrcaRouter (`deepseek/deepseek-v4.1-flash-free`, zero retenção).
+- Provedores de IA exigem `ASK_LLM_ENABLED=true` no ambiente do Worker (caso contrário `/ask` responde `503 provider_unavailable`).
+- **Fallback explícito:** se um provedor de IA falhar, `/ask` devolve resposta `static` sinalizando `"fallback": { "from": "<provider>", "reason": "unavailable" }` — nunca troca silenciosa.
+
+### Roteamento de Contexto Sob Demanda
+
+Para manter o orçamento de tokens e latência enxuto, `/ask` carrega o contexto central do portfólio (`get_profile`, `get_experience`, `get_stack`, `list_projects`, além de `get_articles` em destaque — ou resultados filtrados por palavra-chave / índice compacto dos 17 posts quando a pergunta envolve artigos) e injeta os datasets pessoais sob demanda:
+
+- `get_personal` (origem, ano de nascimento, idiomas, valores, personalidade, rotina)
+- `get_interests` (filtrado automaticamente para `hobbies`, `sports`, `music`, `gastronomy`, `travel`, `culture` ou `all`)
+- `get_faq` (FAQs e política de capacidades)
+- `get_achievements` (marcos, ponto de virada e habilidades fora de código)
+
+Os campos opcionais `tool` e `args` também permitem direcionar qualquer uma das 10 tools explicitamente.
+
+### Exemplo de Requisição `/ask` (`curl`)
+
+```bash
+curl -sS -X POST "https://mcp.caiobarilli.workers.dev/ask" \
+  -H "Content-Type: application/json" \
+  -H "Origin: https://caiobarilli.github.io" \
+  -d '{"question":"Quais são os hobbies e valores pessoais do Caio?","locale":"pt-br","provider":"cloudflare"}'
+```
 
 ---
 
 ## Segurança e Fronteira de Privacidade
 
-- **Stateless e zero `fetch` externo:** todos os dados vêm dos JSONs versionados em `data/`; `globalThis.fetch` nunca é chamado (garantido por teste automatizado).
-- **Hardening HTTP:** aceita apenas `POST` (`405` + `Allow: POST`), rejeita `Origin: null` e origens cross-site não autorizadas (`403`), exige `application/json` (`415`), limita o body a 16 KB (`413`), rejeita batch JSON-RPC (`400`) e nunca expõe stack traces.
+- **Stateless e fronteira estrita de I/O:** todos os dados das tools MCP vêm dos JSONs versionados em `data/`; a rota `/mcp` nunca chama `globalThis.fetch` (garantido por teste automatizado). Chamadas externas ocorrem exclusivamente em `/ask` quando um provedor LLM (`groq` ou `deepseek`, ambos zero retenção) é solicitado explicitamente e `ASK_LLM_ENABLED=true`.
+- **Hardening HTTP (`/mcp`):** aceita apenas `POST` e preflight `OPTIONS` (`405` + `Allow: POST`), rejeita `Origin: null` e origens cross-site não autorizadas (`403`), exige `application/json` (`415`), limita o body a 16 KB (`413`), rejeita batch JSON-RPC (`400`) e nunca expõe stack traces.
+- **Hardening HTTP (`/ask`):** allowlist estrita de CORS (`https://caiobarilli.github.io`), limite de 2 KB no body (`413`), limite de 500 caracteres na pergunta e rate limiting por IP (`10 req/min`, além de limite diário opcional em KV).
 - **Logs mínimos:** emite apenas `{ tool, status, durationMs, errorCode }` — nunca headers, cookies, IP ou body bruto.
-- **Fronteira `"NUNCA ENTRA"`:** suíte de segurança bloqueia e-mail pessoal, PDFs de CV, telefone, endereço, salário, credenciais, vínculos não divulgados, marcadores `A CONFIRMAR` e padrões de prompt injection tanto em `data/*.json` quanto nas saídas das 6 tools.
+- **Fronteira `"NUNCA ENTRA"`:** suíte de segurança bloqueia e-mail pessoal, PDFs de CV, telefone, endereço, salário, credenciais, vínculos não divulgados, marcadores `A CONFIRMAR` e padrões de prompt injection tanto em todos os `data/*.json` quanto nas saídas das **10 tools**.
 
 ---
 
