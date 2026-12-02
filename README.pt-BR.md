@@ -55,18 +55,18 @@ curl -sS -X POST "https://mcp.caiobarilli.workers.dev/mcp" \
 
 Todas as **10 ferramentas** são **somente leitura** (`readOnlyHint: true`, `openWorldHint: false`), aceitam `lang?: "en" | "pt-br"` (padrão `"en"`), validam entradas com **Zod `.strict()`** e enums fechados, e devolvem `{ meta, data }` respeitando o teto de 16 KB por resposta.
 
-| Tool               | Parâmetros                                                                                                                        | O que entrega                                                                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_profile`      | `lang?`, `include_story?`                                                                                                         | Identidade, resumo executivo de 30s, fuso horário (`UTC-3`), foco atual, disponibilidade, links públicos (portfólio, página de contato, GitHub, LinkedIn, Medium) e história. |
-| `get_experience`   | `lang?`, `section?` (`all\|primary\|earlier\|education\|certifications`)                                                          | Trajetória (KeepCloud `2024–2026`, AgroNegociar `2022–2025`, 9 experiências anteriores com 3 cargos de Tech Lead), MBA FIAP, Senac e certificados.                            |
-| `list_projects`    | `lang?`, `category?`, `status?`, `tier?`, `tech?`                                                                                 | Lista os 10 projetos do portfólio com `tier` (`flagship` vs `archive`) e `status` (`active`, `paused`, `completed`).                                                          |
-| `get_project`      | `slug` (enum fechado dos 10 slugs), `lang?`                                                                                       | Estudo de caso estruturado: problema, solução, escopo de ownership, métricas públicas, destaques, ADRs, stack e links.                                                        |
-| `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary`)                                                                               | Matriz de tecnologias separando stack principal em produção do histórico, vinculada aos `project_slugs`.                                                                      |
-| `get_articles`     | `lang?`, `limit?` (`1..10`, padrão `3`), `offset?` (`>= 0`, padrão `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Catálogo consolidado de **17 artigos no Medium** (`original_language: "pt-br"`) com paginação (`total`, `total_available`, `has_more`) e filtros combináveis.                 |
-| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality\|lifestyle`, padrão `all`)                                                         | Contexto pessoal público aprovado: origem (São Paulo, ano de nascimento `1988`), idiomas, base formativa, valores, traços de personalidade e rotina/estilo de vida.           |
-| `get_interests`    | `lang?`, `section?` (`all\|hobbies\|sports\|music\|gastronomy\|travel\|culture`, padrão `all`)                                    | Hobbies, esportes (praticados vs. acompanhados), música, gastronomia, viagens e cultura/entretenimento (separando explicitamente gostos e desgostos).                         |
-| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, padrão `all`), `include_policy?` (padrão `true`)         | 6 FAQs curadas e `capability_policy` baseada em evidências separando `proven_production`, `project_experience` e `active_study`.                                              |
-| `get_achievements` | `lang?`                                                                                                                           | Marcos profissionais verificáveis (preservando status reais, como PRs abertos), ponto de virada na carreira e habilidades práticas fora de código.                            |
+| Tool               | Parâmetros                                                                                                                        | O que entrega                                                                                                                                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_profile`      | `lang?`, `include_story?`                                                                                                         | Identidade técnica, resumo executivo, fuso horário (`UTC-3`), foco atual, disponibilidade factual, links oficiais (portfólio, página Experiência, currículos PDF, contato, GitHub, LinkedIn, Medium) e história. |
+| `get_experience`   | `lang?`, `section?` (`all\|primary\|earlier\|education\|certifications`)                                                          | Resumo técnico de experiência (responsabilidades, stack, resultados e 3 cargos de Tech Lead — sem nomes de empregadores/clientes), MBA FIAP, Senac, certificados e links oficiais para histórico completo.       |
+| `list_projects`    | `lang?`, `category?`, `status?`, `tier?`, `tech?`                                                                                 | Lista os 10 projetos do portfólio com `tier` (`flagship` vs `archive`) e `status` (`active`, `paused`, `completed`).                                                                                             |
+| `get_project`      | `slug` (enum fechado dos 10 slugs), `lang?`                                                                                       | Estudo de caso estruturado: problema, solução, escopo de ownership, métricas públicas, destaques, ADRs, stack e links.                                                                                           |
+| `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary\|exploring`)                                                                    | Matriz de tecnologias separando stack principal em produção, secundária/anterior e estudo ativo / exploração recente (ex.: Rust), vinculada aos `project_slugs`.                                                 |
+| `get_articles`     | `lang?`, `limit?` (`1..10`, padrão `3`), `offset?` (`>= 0`, padrão `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Catálogo consolidado de **17 artigos no Medium** (`original_language: "pt-br"`) com paginação (`total`, `total_available`, `has_more`) e filtros combináveis.                                                    |
+| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality\|lifestyle`, padrão `all`)                                                         | Contexto pessoal público aprovado: origem (São Paulo, ano de nascimento `1988`), idiomas, base formativa, valores, traços de personalidade e rotina/estilo de vida.                                              |
+| `get_interests`    | `lang?`, `section?` (`all\|hobbies\|sports\|music\|gastronomy\|travel\|culture`, padrão `all`)                                    | Hobbies, esportes (praticados vs. acompanhados), música, gastronomia, viagens e cultura/entretenimento (separando explicitamente gostos e desgostos).                                                            |
+| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, padrão `all`), `include_policy?` (padrão `true`)         | 6 FAQs curadas e `capability_policy` baseada em evidências separando `proven_production`, `project_experience` e `active_study`.                                                                                 |
+| `get_achievements` | `lang?`                                                                                                                           | Marcos profissionais verificáveis (preservando status reais, como PRs abertos), ponto de virada na carreira e habilidades práticas fora de código.                                                               |
 
 ### Paginação e Filtros de `get_articles`
 
@@ -88,8 +88,8 @@ O catálogo do Medium consolida **17 artigos técnicos publicados** sobre homela
 
 ### Exemplos de perguntas para testar
 
-1. _"Resuma em 30 segundos o perfil do Caio Barilli para uma vaga Sênior PHP/Laravel + DevOps e informe os links públicos de contato."_
-2. _"Onde o Caio já atuou como Tech Lead e o que ele construiu na KeepCloud?"_
+1. _"Resuma em 30 segundos o perfil técnico do Caio Barilli para atuação com PHP/Laravel + DevOps e informe os links oficiais."_
+2. _"Que tipo de sistemas o Caio construiu como engenheiro Full Stack e Tech Lead, e onde posso consultar seu histórico empregatício completo?"_
 3. _"Liste os projetos flagship do Caio com Laravel ou Terraform e informe quais estão ativos ou pausados."_
 4. _"Explique as decisões de arquitetura (ADRs) e o escopo de responsabilidade no Keeptask e no PHParrot."_
 5. _"Liste os artigos do Caio no Medium na categoria `devops-iac` ou ligados ao `phporto`, usando paginação para percorrer os 17 posts."_
@@ -102,18 +102,18 @@ O catálogo do Medium consolida **17 artigos técnicos publicados** sobre homela
 
 Todos os dados são empacotados estaticamente a partir de **10 arquivos JSON bilíngues validados com Zod** (`en` e `pt-br`, sincronizados via `data/meta.json`):
 
-| Arquivo                  | Conteúdo                                                                                                                                              |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data/meta.json`         | `schema_version`, `data_version`, `last_verified_at`, URLs de origem, idiomas e aviso público da fronteira de privacidade.                            |
-| `data/profile.json`      | Resumo executivo, headline, fuso horário, foco atual, disponibilidade, links públicos e história profissional.                                        |
-| `data/experience.json`   | Experiências principais, anteriores (incluindo cargos de Tech Lead), formação acadêmica e certificações/cursos.                                       |
-| `data/projects.json`     | 10 projetos documentados do portfólio com tier, status, métricas públicas, ADRs, escopo de ownership e links.                                         |
-| `data/stack.json`        | Matriz tecnológica por domínio e foco de produção (`primary` vs `secondary`).                                                                         |
-| `data/articles.json`     | 17 artigos consolidados do Medium (`original_language: "pt-br"`) com categorias, tópicos, séries, projetos relacionados e marcação `featured`.        |
-| `data/personal.json`     | Origem pública aprovada (São Paulo, `birth_year: 1988`), idiomas, base formativa, valores centrais, traços de personalidade e preferências de rotina. |
-| `data/interests.json`    | Hobbies, esportes, música, gastronomia, viagens e cultura/entretenimento estruturados (separando explicitamente gostos e desgostos).                  |
-| `data/faq.json`          | 6 FAQs curadas e `capability_policy` baseada em evidências (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).           |
-| `data/achievements.json` | Marcos verificáveis (preservando status reais, como pull requests abertos), ponto de virada na carreira e habilidades práticas fora de código.        |
+| Arquivo                  | Conteúdo                                                                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/meta.json`         | `schema_version`, `data_version`, `last_verified_at`, URLs de origem, idiomas e aviso público da fronteira de privacidade.                                                                            |
+| `data/profile.json`      | Identidade técnica, headline, fuso horário, foco atual, disponibilidade factual, links oficiais (portfólio, página Experiência, currículos PDF, GitHub, LinkedIn, Medium) e história profissional.    |
+| `data/experience.json`   | Resumo técnico de experiência (responsabilidades, resultados e cargos de Tech Lead — sem nomes de empregadores/clientes), formação acadêmica, certificações e links oficiais para histórico completo. |
+| `data/projects.json`     | 10 projetos documentados do portfólio com tier, status, métricas públicas, ADRs, escopo de ownership e links.                                                                                         |
+| `data/stack.json`        | Matriz tecnológica por domínio e foco (`primary`, `secondary`, `exploring`).                                                                                                                          |
+| `data/articles.json`     | 17 artigos consolidados do Medium (`original_language: "pt-br"`) com categorias, tópicos, séries, projetos relacionados e marcação `featured`.                                                        |
+| `data/personal.json`     | Origem pública aprovada (São Paulo, `birth_year: 1988`), idiomas, base formativa, valores centrais, traços de personalidade e preferências de rotina.                                                 |
+| `data/interests.json`    | Hobbies, esportes, música, gastronomia, viagens e cultura/entretenimento estruturados (separando explicitamente gostos e desgostos).                                                                  |
+| `data/faq.json`          | 6 FAQs curadas e `capability_policy` baseada em evidências (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).                                                           |
+| `data/achievements.json` | Marcos verificáveis (preservando status reais, como pull requests abertos), ponto de virada na carreira e habilidades práticas fora de código.                                                        |
 
 ---
 
@@ -144,8 +144,9 @@ Além de `/mcp`, o Worker expõe **`POST https://mcp.caiobarilli.workers.dev/ask
 
 ### Roteamento de Contexto Sob Demanda
 
-Para manter o orçamento de tokens e latência enxuto, `/ask` carrega o contexto central do portfólio (`get_profile`, `get_experience`, `get_stack`, `list_projects`, além de `get_articles` em destaque — ou resultados filtrados por palavra-chave / índice compacto dos 17 posts quando a pergunta envolve artigos) e injeta os datasets pessoais sob demanda:
+Para manter o orçamento de tokens enxuto e evitar injetar histórico empregatício completo em perguntas genéricas, `/ask` carrega o contexto central do perfil técnico (`get_profile`, `get_stack`, `list_projects`, além de `get_articles` em destaque — ou resultados filtrados por palavra-chave / índice compacto dos 17 posts quando a pergunta envolve artigos) e injeta datasets adicionais sob demanda:
 
+- `get_experience` (filtrado para `primary`, `earlier`, `education` ou `certifications` — resumindo entregas técnicas e apontando para a página Experiência e currículos oficiais em PDF para histórico detalhado de empregadores/cargos)
 - `get_personal` (origem, ano de nascimento, idiomas, valores, personalidade, rotina)
 - `get_interests` (filtrado automaticamente para `hobbies`, `sports`, `music`, `gastronomy`, `travel`, `culture` ou `all`)
 - `get_faq` (FAQs e política de capacidades)

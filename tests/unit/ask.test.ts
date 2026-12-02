@@ -942,4 +942,68 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     const sportsContent = sportsInput.messages[1]?.content ?? "";
     expect(sportsContent).toContain("### get_interests");
   });
+
+  it("omits employment history from generic LLM context and loads experience on demand without employer names", async () => {
+    const runMock = vi.fn().mockResolvedValue({ response: "Resposta de teste." });
+    const aiEnv = {
+      ASK_LLM_ENABLED: "true",
+      ASK_DISABLE_RESERVE: "true",
+      AI: { run: runMock },
+    };
+
+    // 1. Generic profile/projects question must NOT inject get_experience
+    const genericRes = await handleAsk(
+      askRequest(
+        {
+          question: "Quem é o Caio e quais projetos ele construiu?",
+          locale: "pt-br",
+          provider: "cloudflare",
+        },
+        "203.0.113.91",
+      ),
+      aiEnv,
+    );
+    expect(genericRes.status).toBe(200);
+    const genericInput = runMock.mock.calls[0]?.[1] as { messages: { content: string }[] };
+    const genericContext = genericInput.messages[1]?.content ?? "";
+    expect(genericContext).not.toContain("### get_experience");
+    expect(genericContext).not.toMatch(/keepcloud|agronegociar|contabilizei|capital m[ií]dia/i);
+
+    // 2. Experience/employer question loads get_experience on demand with official Experience/CV links and zero employer names
+    const expRes = await handleAsk(
+      askRequest(
+        {
+          question: "Em quais empresas o Caio trabalhou e onde vejo o currículo?",
+          locale: "pt-br",
+          provider: "static",
+        },
+        "203.0.113.92",
+      ),
+      staticEnv,
+    );
+    expect(expRes.status).toBe(200);
+    const expBody = await expRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(expBody.sources.map((s) => s.tool)).toContain("get_experience");
+    expect(expBody.answer).toContain("https://caiobarilli.github.io/pt-br/experience/");
+    expect(expBody.answer).toContain("https://caiobarilli.github.io/cv/caio-barilli-cv-pt-br.pdf");
+    expect(expBody.answer).not.toMatch(/keepcloud|agronegociar|contabilizei|capital m[ií]dia/i);
+
+    // 3. Language question includes Rust explicitly under exploration, not primary production
+    const langRes = await handleAsk(
+      askRequest(
+        {
+          question: "Quais linguagens de programação o Caio usa, incluindo Rust?",
+          locale: "pt-br",
+          provider: "static",
+        },
+        "203.0.113.93",
+      ),
+      staticEnv,
+    );
+    expect(langRes.status).toBe(200);
+    const langBody = await langRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(langBody.sources.map((s) => s.tool)).toContain("get_stack");
+    expect(langBody.answer).toContain("Em estudo / exploração:");
+    expect(langBody.answer).toContain("Rust: Em exploração recente");
+  });
 });

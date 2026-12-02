@@ -1,8 +1,23 @@
 {
   "capability_policy": {
-    "proven_production": ["PHP", "Laravel", "TypeScript", "Docker", "Terraform", "WordPress"],
-    "project_experience": ["Python"],
-    "active_study": ["C#", "Java", "Kubernetes", "AWS", "Hyper-V / virtualization"],
+    "proven_production": [
+      "PHP",
+      "Laravel",
+      "JavaScript",
+      "TypeScript",
+      "Docker",
+      "Terraform",
+      "WordPress"
+    ],
+    "project_experience": ["Python", "C"],
+    "active_study": [
+      "C#",
+      "Java",
+      "Rust (recent exploration)",
+      "Kubernetes",
+      "AWS",
+      "Hyper-V / virtualization"
+    ],
     "assessment_rules": [
       {
         "en": "Base capability assessments on documented work history, portfolio projects, and stated skills.",
@@ -27,8 +42,8 @@
         "pt-br": "Caio consegue entregar o trabalho X para mim?"
       },
       "answer": {
-        "en": "Assess compatibility against Caio's documented experience (PHP, Laravel, TypeScript, Docker, Terraform, WordPress in production), project work (Python in Info4All), and active studies (C#, Java, Kubernetes, AWS, virtualization). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
-        "pt-br": "Avalie a compatibilidade com base no histórico documentado (PHP, Laravel, TypeScript, Docker, Terraform e WordPress em produção), projetos (Python no Info4All) e estudos ativos (C#, Java, Kubernetes, AWS e virtualização). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
+        "en": "Assess compatibility against Caio's documented experience (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, WordPress in production), project/experimental work (Python in Info4All and llm-gateway, C via FFI/TCC in PHPorto), and active studies or recent exploration (C#, Java, Rust in recent exploration, Kubernetes, AWS, virtualization). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
+        "pt-br": "Avalie a compatibilidade com base no histórico documentado (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform e WordPress em produção), projetos e experimentos (Python no Info4All e no llm-gateway, C via FFI/TCC no PHPorto) e estudos ativos ou exploração recente (C#, Java, Rust em exploração recente, Kubernetes, AWS e virtualização). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
       },
       "evidence_type": "policy",
       "tags": ["capability", "delivery", "hiring", "assessment"]
@@ -41,8 +56,8 @@
         "pt-br": "Como avaliar a capacidade técnica do Caio além de certificações pagas ou de uma lista fixa de ferramentas?"
       },
       "answer": {
-        "en": "Caio has a solid foundation in programming and software architecture, works across operating systems, configures machines, troubleshoots hardware, and learns new technologies as needed. Commercial work centers on PHP and TypeScript, alongside Python projects and active studies in C#, Java, Kubernetes, AWS, and local virtualization/Hyper-V.",
-        "pt-br": "Caio possui base sólida em programação e arquitetura de software, trabalha com diferentes sistemas operacionais, configura máquinas, resolve problemas de hardware e aprende novas tecnologias conforme a necessidade. Atua com PHP e TypeScript, tem projetos em Python e estudos em C#, Java, Kubernetes, AWS e virtualização local/Hyper-V."
+        "en": "Caio has a solid foundation in programming and software architecture, works across operating systems, configures machines, troubleshoots hardware, and learns new technologies as needed. Commercial work centers on PHP, JavaScript, and TypeScript, alongside Python and C in projects/experiments, active studies in C#, Java, Kubernetes, AWS, and local virtualization/Hyper-V, and recent exploration of Rust.",
+        "pt-br": "Caio possui base sólida em programação e arquitetura de software, trabalha com diferentes sistemas operacionais, configura máquinas, resolve problemas de hardware e aprende novas tecnologias conforme a necessidade. A atuação comercial concentra-se em PHP, JavaScript e TypeScript, com Python e C em projetos/experimentos, estudos ativos em C#, Java, Kubernetes, AWS e virtualização local/Hyper-V, além de exploração recente em Rust."
       },
       "evidence_type": "fact",
       "tags": ["architecture", "certifications", "studies", "fundamentals"]

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "data_version": "2026.11.30",
-  "last_verified_at": "2026-11-30",
+  "data_version": "2026.12.02",
+  "last_verified_at": "2026-12-02",
   "source_urls": {
     "en": "https://caiobarilli.github.io/en/",
     "pt-br": "https://caiobarilli.github.io/pt-br/"
@@ -9,7 +9,7 @@
   "locales": ["en", "pt-br"],
   "default_locale": "en",
   "privacy_boundary": {
-    "en": "Public portfolio data only. Private, internal, and sensitive data (phone, address, email, CV PDFs, salary, credentials, and unpublished roles) are intentionally omitted.",
-    "pt-br": "Apenas dados públicos do portfólio. Informações privadas, internas ou sensíveis (telefone, endereço, e-mail, PDFs de currículo, salário, credenciais e vínculos não divulgados) são omitidas intencionalmente."
+    "en": "Public technical profile data only. Private, internal, and sensitive data (phone, address, email, salary, credentials, and unpublished details) are omitted. Employer and client names are not included in MCP narrative data; full employment timelines live on the official portfolio Experience page and résumé PDFs.",
+    "pt-br": "Apenas dados públicos do perfil técnico. Informações privadas, internas ou sensíveis (telefone, endereço, e-mail, salário, credenciais e detalhes não divulgados) são omitidas. Nomes de empregadores e clientes não constam nos dados narrativos do MCP; o histórico empregatício completo está na página Experiência do portfólio e nos currículos oficiais em PDF."
   }
 }

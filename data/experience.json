@@ -1,9 +1,25 @@
 {
+  "official_sources": {
+    "experience_page": {
+      "en": "https://caiobarilli.github.io/en/experience/",
+      "pt-br": "https://caiobarilli.github.io/pt-br/experience/"
+    },
+    "cv": {
+      "en": "https://caiobarilli.github.io/cv/caio-barilli-cv-en.pdf",
+      "pt-br": "https://caiobarilli.github.io/cv/caio-barilli-cv-pt-br.pdf"
+    },
+    "note": {
+      "en": "This MCP summarizes technical competencies, responsibilities, and outcomes without listing employer or client names. For employers, specific job titles, and full employment timelines, consult the official portfolio Experience page or résumé PDF.",
+      "pt-br": "Este MCP resume competências técnicas, responsabilidades e resultados sem listar nomes de empregadores ou clientes. Para empregadores, cargos específicos e histórico profissional completo, consulte a página Experiência do portfólio ou o currículo oficial em PDF."
+    }
+  },
   "primary_roles": [
     {
-      "id": "keepcloud",
-      "company": "KeepCloud",
-      "company_url": "https://www.linkedin.com/company/keepcloud/",
+      "id": "saas-b2b-fullstack-2024-2026",
+      "context": {
+        "en": "B2B SaaS product engineering",
+        "pt-br": "Engenharia de produto SaaS B2B"
+      },
       "role": {
         "en": "Full Stack Developer (PHP / Laravel)",
         "pt-br": "Desenvolvedor Full Stack (PHP / Laravel)"
@@ -21,9 +37,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "agronegociar",
-      "company": "AgroNegociar",
-      "company_url": "https://www.linkedin.com/company/agronegociar/",
+      "id": "agribusiness-portal-devops-2022-2025",
+      "context": {
+        "en": "Agribusiness digital portal & cloud infrastructure (freelance)",
+        "pt-br": "Portal digital e infraestrutura em nuvem para o agronegócio (freelance)"
+      },
       "role": {
         "en": "Full Stack & DevOps (freelance, recurring projects)",
         "pt-br": "Full Stack & DevOps (freelance, projetos recorrentes)"
@@ -34,7 +52,7 @@
         "pt-br": "Remoto"
       },
       "summary": {
-        "en": "Developed the institutional site and news portal on WordPress (child theme over a community theme, plus custom plugins); AWS environments with Terraform (production and staging); DNS and SSL via Cloudflare; WordOps provisioning; Docker; technical SEO and performance; direct client communication and coordination with the design team.",
+        "en": "Developed the institutional site and news portal on WordPress (child theme over a community theme, plus custom plugins); AWS environments with Terraform (production and staging); DNS and SSL via Cloudflare; WordOps provisioning; Docker; technical SEO and performance; direct stakeholder communication and coordination with the design team.",
         "pt-br": "Realizou o desenvolvimento do site institucional e do portal de notícias em WordPress (child theme sobre um tema de comunidade e plugins próprios); ambientes AWS com Terraform (produção e staging); DNS e SSL via Cloudflare; provisionamento com WordOps; Docker; SEO técnico e performance; contato direto com o cliente e coordenação do time de design."
       },
       "stack": ["WordPress", "PHP", "Terraform", "AWS", "Cloudflare", "Docker", "WordOps"],
@@ -43,8 +61,11 @@
   ],
   "earlier_roles": [
     {
-      "id": "freelance-2021-2022",
-      "company": "Layer Up, Zebra Deluxe, Meeta Solutions, QuikDev",
+      "id": "short-contracts-2021-2022",
+      "context": {
+        "en": "Short contracts and freelance engagements",
+        "pt-br": "Contratos curtos e projetos freelance"
+      },
       "role": {
         "en": "Short contracts and freelance work",
         "pt-br": "Contratos curtos e freelances"
@@ -57,8 +78,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "ctc-2020",
-      "company": "CTC (formerly Interaktiv)",
+      "id": "fullstack-laravel-vue-2020",
+      "context": {
+        "en": "Web software engineering",
+        "pt-br": "Engenharia de software web"
+      },
       "role": {
         "en": "Full Stack Developer",
         "pt-br": "Desenvolvedor Full Stack"
@@ -71,8 +95,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "zebra-deluxe-2019-2020",
-      "company": "Zebra Deluxe Comunicação",
+      "id": "frontend-tech-lead-agency-2019-2020",
+      "context": {
+        "en": "Digital communication agency",
+        "pt-br": "Agência de comunicação digital"
+      },
       "role": {
         "en": "Front-end developer and front-end tech lead",
         "pt-br": "Desenvolvedor front-end e líder técnico do front"
@@ -85,8 +112,11 @@
       "is_tech_lead": true
     },
     {
-      "id": "3xceler-2019",
-      "company": "3xceler",
+      "id": "wordpress-fullstack-2019",
+      "context": {
+        "en": "Web development studio",
+        "pt-br": "Estúdio de desenvolvimento web"
+      },
       "role": {
         "en": "Full Stack WordPress Developer",
         "pt-br": "Desenvolvedor Full Stack WordPress"
@@ -99,8 +129,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "shape-web-2018",
-      "company": "Shape Web",
+      "id": "php-fullstack-ecommerce-2018",
+      "context": {
+        "en": "Web & e-commerce agency",
+        "pt-br": "Agência web e e-commerce"
+      },
       "role": {
         "en": "Full Stack Developer",
         "pt-br": "Desenvolvedor Full Stack"
@@ -113,8 +146,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "123carros-2018",
-      "company": "123Carros",
+      "id": "marketplace-frontend-tech-lead-2018",
+      "context": {
+        "en": "Automotive marketplace platform",
+        "pt-br": "Plataforma de marketplace automotivo"
+      },
       "role": {
         "en": "Front-end developer and front-end tech lead",
         "pt-br": "Desenvolvedor front-end e líder técnico do front"
@@ -127,8 +163,11 @@
       "is_tech_lead": true
     },
     {
-      "id": "webside-2017-2018",
-      "company": "WebSide",
+      "id": "frontend-freelance-2017-2018",
+      "context": {
+        "en": "Freelance web projects",
+        "pt-br": "Projetos web freelance"
+      },
       "role": {
         "en": "Front-end developer (freelance)",
         "pt-br": "Desenvolvedor front-end (freelance)"
@@ -141,8 +180,11 @@
       "is_tech_lead": false
     },
     {
-      "id": "capital-midia-2016-2017",
-      "company": "Capital Mídia",
+      "id": "dev-tech-lead-agency-2016-2017",
+      "context": {
+        "en": "Digital agency",
+        "pt-br": "Agência digital"
+      },
       "role": {
         "en": "Developer and tech lead",
         "pt-br": "Programador e líder técnico"
@@ -155,8 +197,11 @@
       "is_tech_lead": true
     },
     {
-      "id": "vad-2013",
-      "company": "VAD Estúdio Multimídia",
+      "id": "web-internship-2013",
+      "context": {
+        "en": "Multimedia studio",
+        "pt-br": "Estúdio multimídia"
+      },
       "role": {
         "en": "Internship",
         "pt-br": "Estágio"

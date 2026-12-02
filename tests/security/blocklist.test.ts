@@ -26,7 +26,6 @@ import { handleListProjects, ListProjectsInputSchema } from "../../src/tools/lis
 
 const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boolean }[] = [
   { label: "personal email", pattern: /caiobarilli@gmail\.com|@gmail\.com/i },
-  { label: "CV PDF link", pattern: /\/cv\/|\.pdf\b/i },
   { label: "Brazilian phone/WhatsApp", pattern: /\+55\s?\d{2}|\(\d{2}\)\s?9?\d{4}-\d{4}/ },
   { label: "CPF pattern", pattern: /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/ },
   { label: "unconfirmed marker", pattern: /A CONFIRMAR|\bTODO\b|\bFIXME\b/ },
@@ -190,5 +189,62 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
         );
       }
     }
+  });
+
+  it("excludes real employer and client names from all narrative data and tool outputs (preserving canonical package URL exception)", () => {
+    const EMPLOYER_OR_CLIENT_PATTERN =
+      /\b(keepcloud|agronegociar|contabilizei|layer up|zebra deluxe|meeta solutions|quikdev|interaktiv|3xceler|shape web|123carros|webside|capital m[ií]dia|vad est[uú]dio)\b|\bCTC\b/i;
+
+    // Canonical public Packagist URL exception explicitly documented per Maintainer policy
+    const CANONICAL_PACKAGE_URL = "https://root.packagist.org/packages/keepcloud/pagarme-laravel";
+
+    const stripAllowedCanonicalUrls = (text: string): string =>
+      text.replaceAll(CANONICAL_PACKAGE_URL, "<canonical-packagist-url>");
+
+    const rawDatasets = [
+      { name: "meta.json", value: rawMeta },
+      { name: "profile.json", value: rawProfile },
+      { name: "experience.json", value: rawExperience },
+      { name: "projects.json", value: rawProjects },
+      { name: "stack.json", value: rawStack },
+      { name: "articles.json", value: rawArticles },
+      { name: "personal.json", value: rawPersonal },
+      { name: "interests.json", value: rawInterests },
+      { name: "faq.json", value: rawFaq },
+      { name: "achievements.json", value: rawAchievements },
+    ];
+
+    for (const dataset of rawDatasets) {
+      const sanitized = stripAllowedCanonicalUrls(JSON.stringify(dataset.value));
+      expect(
+        sanitized,
+        `${dataset.name} leaked an employer/client name outside canonical URLs`,
+      ).not.toMatch(EMPLOYER_OR_CLIENT_PATTERN);
+    }
+
+    const toolOutputs = [
+      handleGetProfile(GetProfileInputSchema.parse({ lang: "en", include_story: true })),
+      handleGetProfile(GetProfileInputSchema.parse({ lang: "pt-br", include_story: true })),
+      handleGetExperience(GetExperienceInputSchema.parse({ lang: "en", section: "all" })),
+      handleGetExperience(GetExperienceInputSchema.parse({ lang: "pt-br", section: "all" })),
+      handleListProjects(ListProjectsInputSchema.parse({ lang: "en" })),
+      handleListProjects(ListProjectsInputSchema.parse({ lang: "pt-br" })),
+      handleGetStack(GetStackInputSchema.parse({ lang: "en" })),
+      handleGetStack(GetStackInputSchema.parse({ lang: "pt-br" })),
+      handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" })),
+      handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "pt-br" })),
+      ...ProjectSlugValues.flatMap((slug) => [
+        handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
+        handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
+      ]),
+    ];
+
+    for (const output of toolOutputs) {
+      const sanitized = stripAllowedCanonicalUrls(JSON.stringify(output));
+      expect(sanitized).not.toMatch(EMPLOYER_OR_CLIENT_PATTERN);
+    }
+
+    // Confirm the canonical Packagist URL itself is preserved intact
+    expect(JSON.stringify(rawAchievements)).toContain(CANONICAL_PACKAGE_URL);
   });
 });

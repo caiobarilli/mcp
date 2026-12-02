@@ -166,6 +166,28 @@
       "project_slugs": ["nextjs-tailwind-store", "mean", "nestauth"]
     },
     {
+      "id": "javascript",
+      "name": "JavaScript",
+      "domain": "frontend-legacy",
+      "focus": "secondary",
+      "notes": {
+        "en": "Used across web applications, Node.js APIs and front-end interfaces.",
+        "pt-br": "Usado em aplicações web, APIs Node.js e interfaces front-end."
+      },
+      "project_slugs": ["mern", "nextjs-tailwind-store"]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "domain": "ai-agents",
+      "focus": "secondary",
+      "notes": {
+        "en": "Used in the Info4All AI-agent analytics prototype and llm-gateway (FastAPI).",
+        "pt-br": "Usado no protótipo analítico com agentes Info4All e no llm-gateway (FastAPI)."
+      },
+      "project_slugs": ["info4all", "phparrot"]
+    },
+    {
       "id": "nodejs",
       "name": "Node.js",
       "domain": "frontend-legacy",
@@ -192,6 +214,50 @@
       "domain": "frontend-legacy",
       "focus": "secondary",
       "project_slugs": ["mean"]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "domain": "backend",
+      "focus": "exploring",
+      "notes": {
+        "en": "Used in experimental work such as in-memory compilation via PHP FFI and Tiny C Compiler in PHPorto.",
+        "pt-br": "Usado em experimentos como compilação em memória via PHP FFI e Tiny C Compiler no PHPorto."
+      },
+      "project_slugs": ["phporto"]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "domain": "backend",
+      "focus": "exploring",
+      "notes": {
+        "en": "Active study — not commercial production specialization.",
+        "pt-br": "Em estudo ativo — não é especialização comercial em produção."
+      },
+      "project_slugs": []
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "domain": "backend",
+      "focus": "exploring",
+      "notes": {
+        "en": "Active study — not commercial production specialization.",
+        "pt-br": "Em estudo ativo — não é especialização comercial em produção."
+      },
+      "project_slugs": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "domain": "backend",
+      "focus": "exploring",
+      "notes": {
+        "en": "Recent exploration — not a consolidated specialization.",
+        "pt-br": "Em exploração recente — não é especialização consolidada."
+      },
+      "project_slugs": []
     }
   ]
 }
