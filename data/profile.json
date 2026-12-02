@@ -55,6 +55,14 @@
       "en": "https://caiobarilli.github.io/en/",
       "pt-br": "https://caiobarilli.github.io/pt-br/"
     },
+    "experience_page": {
+      "en": "https://caiobarilli.github.io/en/experience/",
+      "pt-br": "https://caiobarilli.github.io/pt-br/experience/"
+    },
+    "cv": {
+      "en": "https://caiobarilli.github.io/cv/caio-barilli-cv-en.pdf",
+      "pt-br": "https://caiobarilli.github.io/cv/caio-barilli-cv-pt-br.pdf"
+    },
     "contact_page": {
       "en": "https://caiobarilli.github.io/en/contact/",
       "pt-br": "https://caiobarilli.github.io/pt-br/contact/"

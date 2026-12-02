@@ -1,15 +1,15 @@
 {
   "milestones": [
     {
-      "id": "capital-midia-tech-lead",
+      "id": "unreferred-hire-to-tech-lead",
       "kind": "career",
       "title": {
-        "en": "From unreferred hire to Tech Lead at Capital Mídia",
-        "pt-br": "Contratação sem indicação, efetivação e Tech Lead na Capital Mídia"
+        "en": "From unreferred hire to Tech Lead at a digital agency",
+        "pt-br": "Contratação sem indicação, efetivação e Tech Lead em agência digital"
       },
       "summary": {
-        "en": "Earned a full-time CLT position at Capital Mídia without referrals, was confirmed in the role, and later progressed to Tech Lead.",
-        "pt-br": "Conquistou uma oportunidade CLT na Capital Mídia sem indicação, foi efetivado e posteriormente chegou ao cargo de Tech Lead."
+        "en": "Earned a full-time position at a digital agency without referrals, was confirmed in the role, and later progressed to Tech Lead.",
+        "pt-br": "Conquistou uma oportunidade CLT em uma agência digital sem indicação, foi efetivado e posteriormente chegou ao cargo de Tech Lead."
       },
       "status": "completed"
     },
@@ -17,8 +17,8 @@
       "id": "pagarme-laravel-package",
       "kind": "open_source",
       "title": {
-        "en": "Contribution to keepcloud/pagarme-laravel package",
-        "pt-br": "Participação no pacote keepcloud/pagarme-laravel"
+        "en": "Contribution to public Pagar.me Laravel Composer package",
+        "pt-br": "Participação em pacote Composer público para Pagar.me em Laravel"
       },
       "summary": {
         "en": "Participated in building and publishing the public Pagar.me Laravel package on Packagist.",

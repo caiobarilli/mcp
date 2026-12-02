@@ -27,6 +27,8 @@ export function handleGetProfile(input: GetProfileInput) {
     availability: pickLocale(profile.availability, lang),
     links: {
       portfolio: pickLocale(profile.links.portfolio, lang),
+      experience_page: pickLocale(profile.links.experience_page, lang),
+      cv: pickLocale(profile.links.cv, lang),
       contact_page: pickLocale(profile.links.contact_page, lang),
       github: profile.links.github,
       linkedin: profile.links.linkedin,
@@ -47,7 +49,7 @@ export function registerGetProfileTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Profile",
       description:
-        "Returns Caio Barilli's identity, 30-second executive summary, timezone (UTC-3), current focus, availability, public links (portfolio, contact page, GitHub, LinkedIn, Medium), and optionally the full career story.",
+        "Returns Caio Barilli's technical identity, executive summary, timezone (UTC-3), current focus, factual availability, official public links (portfolio, Experience page, résumé PDFs, contact page, GitHub, LinkedIn, Medium), and optionally the career story.",
       inputSchema: GetProfileInputSchema,
       annotations: {
         readOnlyHint: true,

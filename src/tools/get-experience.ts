@@ -17,13 +17,18 @@ export function handleGetExperience(input: GetExperienceInput) {
   const { meta, experience } = getPortfolioData();
   const { lang, section } = input;
 
-  const data: Record<string, unknown> = {};
+  const data: Record<string, unknown> = {
+    official_sources: {
+      experience_page: pickLocale(experience.official_sources.experience_page, lang),
+      cv: pickLocale(experience.official_sources.cv, lang),
+      note: pickLocale(experience.official_sources.note, lang),
+    },
+  };
 
   if (section === "all" || section === "primary") {
     data["primary_roles"] = experience.primary_roles.map((role) => ({
       id: role.id,
-      company: role.company,
-      company_url: role.company_url,
+      context: pickLocale(role.context, lang),
       role: pickLocale(role.role, lang),
       period: role.period,
       location: pickLocale(role.location, lang),
@@ -36,7 +41,7 @@ export function handleGetExperience(input: GetExperienceInput) {
   if (section === "all" || section === "earlier") {
     data["earlier_roles"] = experience.earlier_roles.map((role) => ({
       id: role.id,
-      company: role.company,
+      context: pickLocale(role.context, lang),
       role: pickLocale(role.role, lang),
       period: role.period,
       summary: pickLocale(role.summary, lang),
@@ -73,7 +78,7 @@ export function registerGetExperienceTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Experience",
       description:
-        "Returns Caio Barilli's work history (primary roles at KeepCloud and AgroNegociar, earlier roles including 3 Tech Lead positions), formal education (FIAP MBA, Senac), and certifications/courses.",
+        "Returns Caio Barilli's technical experience summary (responsibilities, stack, outcomes, and 3 Tech Lead positions without employer or client names), formal education (FIAP MBA, Senac), certifications/courses, and official links to the portfolio Experience page and résumé PDFs for detailed employment history.",
       inputSchema: GetExperienceInputSchema,
       annotations: {
         readOnlyHint: true,

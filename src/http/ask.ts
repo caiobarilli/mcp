@@ -408,6 +408,31 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
   return extra;
 }
 
+function onDemandExperienceSection(lang: Locale, question?: string): Section[] {
+  if (!question) {
+    return [];
+  }
+  if (/\b(mba|fiap|senac|forma[cç][aã]o|gradua[cç][aã]o|education|degree|academ)/i.test(question)) {
+    return [{ tool: "get_experience", data: handleGetExperience({ lang, section: "education" }) }];
+  }
+  if (/certifica[cç]|certificado|certification|curso|course/i.test(question)) {
+    return [
+      { tool: "get_experience", data: handleGetExperience({ lang, section: "certifications" }) },
+    ];
+  }
+  if (/tech lead|l[ií]der t[eé]cnic|anterior|earlier/i.test(question)) {
+    return [{ tool: "get_experience", data: handleGetExperience({ lang, section: "earlier" }) }];
+  }
+  if (
+    /experi[eê]ncia|experience|carreira|career|trajet[oó]ria|trajectory|empreg|trabalh|empresa|company|companies|employer|cliente|client|cargo|curr[ií]culo|\bcv\b|r[eé]sum[eé]|hist[oó]rico|history/i.test(
+      question,
+    )
+  ) {
+    return [{ tool: "get_experience", data: handleGetExperience({ lang, section: "primary" }) }];
+  }
+  return [];
+}
+
 function retrieveSections(
   lang: Locale,
   tool?: string | null,
@@ -416,10 +441,10 @@ function retrieveSections(
 ): { sections: Section[]; targetedTool: SectionTool | null } {
   const sections: Section[] = [
     { tool: "get_profile", data: handleGetProfile({ lang, include_story: false }) },
-    { tool: "get_experience", data: handleGetExperience({ lang, section: "all" }) },
     { tool: "get_stack", data: handleGetStack({ lang }) },
     { tool: "list_projects", data: handleListProjects({ lang }) },
     { tool: "get_articles", data: selectArticlesForAsk(lang, question) },
+    ...onDemandExperienceSection(lang, question),
     ...onDemandPersonalSections(lang, question),
   ];
   const targeted = targetSection(lang, tool, rawArgs);
@@ -434,12 +459,20 @@ function retrieveSections(
 
 const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   { match: /projet|project|portfólio|portfolio/i, tool: "list_projects" },
-  { match: /experi|carreira|career|emprego|trabalh/i, tool: "get_experience" },
-  { match: /stack|tecno|tech|ferrament/i, tool: "get_stack" },
+  {
+    match:
+      /experi|carreira|career|trajet[oó]ria|trajectory|empreg|trabalh|empresa|company|companies|employer|cliente|client|cargo|curr[ií]culo|\bcv\b|r[eé]sum[eé]|hist[oó]rico|history|tech lead|l[ií]der t[eé]cnic|forma[cç][aã]o|\bmba\b|fiap|senac/i,
+    tool: "get_experience",
+  },
+  {
+    match:
+      /stack|tecno|tech|ferrament|linguage|programming language|\bphp\b|\bpython\b|\bjavascript\b|\btypescript\b|\bjava\b|c#|\brust\b/i,
+    tool: "get_stack",
+  },
   { match: /artigo|article|medium|texto|post/i, tool: "get_articles" },
   {
     match:
-      /pessoal|personal|origem|origin|idioma|language|valor|value|personalidade|personality|rotina|routine|home office/i,
+      /pessoal|personal|origem|origin|idioma|spoken language|valor|value|personalidade|personality|rotina|routine|home office/i,
     tool: "get_personal",
   },
   {
@@ -460,10 +493,16 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
 ];
 
 type ExperienceRole = {
-  company: string;
+  context?: string;
   role: string;
   period: string;
   summary: string;
+};
+
+type ExperienceOfficialSources = {
+  experience_page: string;
+  cv: string;
+  note: string;
 };
 
 type ExperienceEducation = {
@@ -491,6 +530,7 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
     }
     const primary = items.filter((item) => item.focus === "primary");
     const secondary = items.filter((item) => item.focus === "secondary");
+    const exploring = items.filter((item) => item.focus === "exploring");
     const lines: string[] = [];
     if (primary.length > 0) {
       lines.push(isPt ? "Tecnologias principais:" : "Primary technologies:");
@@ -501,6 +541,12 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
     if (secondary.length > 0) {
       lines.push(isPt ? "Tecnologias secundárias:" : "Secondary technologies:");
       for (const item of secondary) {
+        lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
+      }
+    }
+    if (exploring.length > 0) {
+      lines.push(isPt ? "Em estudo / exploração:" : "Active study / exploration:");
+      for (const item of exploring) {
         lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
       }
     }
@@ -527,17 +573,20 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
     const earlierRoles = data["earlier_roles"] as ExperienceRole[] | undefined;
     const education = data["education"] as ExperienceEducation[] | undefined;
     const certifications = data["certifications"] as ExperienceCertification[] | undefined;
+    const officialSources = data["official_sources"] as ExperienceOfficialSources | undefined;
     const lines: string[] = [];
     if (primaryRoles && primaryRoles.length > 0) {
       lines.push(isPt ? "Experiência principal:" : "Primary experience:");
       for (const role of primaryRoles) {
-        lines.push(`- ${role.role} — ${role.company} (${role.period}): ${role.summary}`);
+        const heading = role.context ? `${role.role} — ${role.context}` : role.role;
+        lines.push(`- ${heading} (${role.period}): ${role.summary}`);
       }
     }
     if (earlierRoles && earlierRoles.length > 0) {
       lines.push(isPt ? "Experiência anterior:" : "Earlier experience:");
       for (const role of earlierRoles) {
-        lines.push(`- ${role.role} — ${role.company} (${role.period}): ${role.summary}`);
+        const heading = role.context ? `${role.role} — ${role.context}` : role.role;
+        lines.push(`- ${heading} (${role.period}): ${role.summary}`);
       }
     }
     if (education && education.length > 0) {
@@ -555,6 +604,13 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
             : `- ${cert.title} — ${cert.issuer}`,
         );
       }
+    }
+    if (officialSources) {
+      lines.push(
+        isPt
+          ? `Histórico completo de empregadores, cargos e períodos: ${officialSources.experience_page} | Currículo oficial (PDF): ${officialSources.cv}`
+          : `Full employment history (employers, roles, and dates): ${officialSources.experience_page} | Official résumé (PDF): ${officialSources.cv}`,
+      );
     }
     return lines.join("\n");
   }
@@ -822,8 +878,8 @@ function contextBlock(sections: Section[]): string {
 
 const SYSTEM_PROMPT: Record<AskLocale, string> = {
   "pt-br":
-    "Você responde perguntas sobre o Caio Barilli usando EXCLUSIVAMENTE o contexto JSON fornecido. Não invente informações. Se a resposta não estiver no contexto, diga que não sabe. Responda em português do Brasil, de forma direta e curta.",
-  en: "You answer questions about Caio Barilli using ONLY the provided JSON context. Never invent information. If the answer is not in the context, say you do not know. Answer in English, directly and briefly.",
+    "Você responde perguntas sobre o Caio Barilli usando EXCLUSIVAMENTE o contexto JSON fornecido. Não invente informações, níveis de proficiência ou nomes de empregadores e clientes. Não afirme que consultou links externos em tempo real quando apenas fornecer o endereço. Foque em competências, tecnologias, projetos e resultados técnicos. Para perguntas sobre empregadores, cargos específicos ou histórico empregatício detalhado, oriente o visitante à página Experiência ou ao currículo oficial (links no contexto). Mencione disponibilidade profissional apenas de forma factual quando perguntado. Se a resposta não estiver no contexto, diga que não sabe. Responda em português do Brasil, de forma direta e curta.",
+  en: "You answer questions about Caio Barilli using ONLY the provided JSON context. Never invent facts, proficiency levels, or employer/client names. Never claim you accessed external URLs in real time when only sharing their link. Focus on competencies, technologies, projects, and technical outcomes. For questions about specific employers, job titles, or detailed employment history, direct the visitor to the official Experience page or résumé PDF links in the context. Keep professional availability factual only when relevant or asked. If the answer is not in the context, say you do not know. Answer in English, directly and briefly.",
 };
 
 function extractLlmText(result: unknown): string | null {

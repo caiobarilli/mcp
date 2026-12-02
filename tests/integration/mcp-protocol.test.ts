@@ -68,6 +68,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     const payload = await parseMcpResponse(res);
     const tools = payload.result?.["tools"] as {
       name: string;
+      description?: string;
       annotations?: { readOnlyHint?: boolean; openWorldHint?: boolean };
     }[];
     expect(tools.map((t) => t.name).sort()).toEqual([
@@ -85,6 +86,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true);
       expect(tool.annotations?.openWorldHint).toBe(false);
+      expect(tool.description ?? "").not.toMatch(/keepcloud|agronegociar|contabilizei/i);
     }
   });
 

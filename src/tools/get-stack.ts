@@ -49,7 +49,7 @@ export function registerGetStackTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Tech Stack",
       description:
-        "Returns Caio Barilli's technology matrix grouped by domain (backend, devops-iac, ai-agents, frontend-legacy) and focus (primary current production vs secondary/earlier), linked to supporting project_slugs.",
+        "Returns Caio Barilli's technology matrix grouped by domain (backend, devops-iac, ai-agents, frontend-legacy) and focus (primary current production, secondary/earlier, and exploring/active study), linked to supporting project_slugs where applicable.",
       inputSchema: GetStackInputSchema,
       annotations: {
         readOnlyHint: true,

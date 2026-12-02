@@ -11,12 +11,12 @@
       "category": ["php", "devops-iac", "ai-agents"],
       "year": "2026",
       "type": {
-        "en": "Product at KeepCloud",
-        "pt-br": "Produto na KeepCloud"
+        "en": "B2B SaaS Product",
+        "pt-br": "Produto SaaS B2B"
       },
       "summary": {
-        "en": "B2B task, project and workflow platform by KeepCloud: a Laravel web app, a native iOS and Android app and a public documentation site, built end to end with an agentic workflow.",
-        "pt-br": "Plataforma B2B de gestão de tarefas, projetos e fluxos de trabalho da KeepCloud: web em Laravel, app nativo para iOS e Android e site público de documentação, construída de ponta a ponta com um fluxo agêntico."
+        "en": "B2B task, project and workflow platform: a Laravel web app, a native iOS and Android app and a public documentation site, built end to end with an agentic workflow.",
+        "pt-br": "Plataforma B2B de gestão de tarefas, projetos e fluxos de trabalho: web em Laravel, app nativo para iOS e Android e site público de documentação, construída de ponta a ponta com um fluxo agêntico."
       },
       "role_and_ownership": {
         "en": "Design, architecture, web and mobile development, agentic workflow, security rounds and optimizations. Deployment and production operations were handled by the team.",
@@ -147,8 +147,8 @@
         "pt-br": "IA · Dados · TCC (MBA FIAP)"
       },
       "summary": {
-        "en": "Prototype AI agent platform for a challenge set by Contabilizei, a Brazilian accounting startup: ask in Portuguese, get a table, a chart and an explanation, straight from an open-source data lakehouse.",
-        "pt-br": "Protótipo de uma plataforma de agentes de IA para um desafio proposto pela Contabilizei: pergunte em português e receba tabela, gráfico e explicação, direto de um data lakehouse open source."
+        "en": "Prototype AI agent platform for an MBA challenge in the accounting domain: ask in Portuguese, get a table, a chart and an explanation, straight from an open-source data lakehouse.",
+        "pt-br": "Protótipo de uma plataforma de agentes de IA para um desafio acadêmico do MBA no setor contábil: pergunte em português e receba tabela, gráfico e explicação, direto de um data lakehouse open source."
       },
       "role_and_ownership": {
         "en": "Built as MBA capstone prototype integrating AI agents over an open-source lakehouse stack.",
@@ -506,20 +506,20 @@
       "category": ["devops-iac", "php"],
       "year": "2022–2025",
       "type": {
-        "en": "Client project · AgroNegociar",
-        "pt-br": "Projeto de cliente · AgroNegociar"
+        "en": "Client project · Agribusiness portal",
+        "pt-br": "Projeto de cliente · Portal de agronegócio"
       },
       "summary": {
-        "en": "AWS infrastructure for AgroNegociar's news portal, in production and staging, built from scratch with Terraform.",
-        "pt-br": "Infraestrutura AWS do portal de notícias da AgroNegociar, em produção e homologação, criada do zero com Terraform."
+        "en": "AWS infrastructure for an agribusiness news and community portal, in production and staging, built from scratch with Terraform.",
+        "pt-br": "Infraestrutura AWS para um portal de notícias e comunidade do agronegócio, em produção e homologação, criada do zero com Terraform."
       },
       "role_and_ownership": {
         "en": "Full Stack & DevOps freelance ownership: WordPress community portal, custom plugins, Terraform IaC on AWS, Cloudflare DNS/SSL and WordOps operations.",
         "pt-br": "Atuação freelance Full Stack & DevOps: portal comunitário em WordPress, plugins próprios, IaC em Terraform na AWS, DNS/SSL na Cloudflare e operação com WordOps."
       },
       "problem": {
-        "en": "AgroNegociar needed a fast, manageable news portal and agribusiness community as a gateway to its app, backed by reliable infrastructure with zero risk of content loss.",
-        "pt-br": "A AgroNegociar precisava de um portal de notícias e comunidade ágil como porta de entrada para seu app, com infraestrutura confiável e sem risco de perda de conteúdo."
+        "en": "An agribusiness platform needed a fast, manageable news portal and community as a gateway to its app, backed by reliable infrastructure with zero risk of content loss.",
+        "pt-br": "Uma plataforma do agronegócio precisava de um portal de notícias e comunidade ágil como porta de entrada para seu app, com infraestrutura confiável e sem risco de perda de conteúdo."
       },
       "solution": {
         "en": "WordPress community portal (child theme, BuddyPress, bbPress, Elementor and custom plugins) backed by Terraform-provisioned AWS EC2 Ubuntu 24.04, persistent EBS disk, encrypted remote state in S3, identical production/staging environments, weekly automated backups to S3, Cloudflare DNS/SSL and WordOps.",

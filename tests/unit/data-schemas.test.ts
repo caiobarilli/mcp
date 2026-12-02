@@ -89,25 +89,51 @@ describe("data schemas and factual integrity", () => {
   it("enforces approved portfolio facts and corrections", () => {
     const data = getPortfolioData();
 
-    // KeepCloud period corrected to 2024–2026
-    const keepcloud = data.experience.primary_roles.find((role) => role.id === "keepcloud");
-    expect(keepcloud).toBeDefined();
-    expect(keepcloud?.period).toBe("2024–2026");
+    // Primary B2B SaaS role period verified as 2024–2026 (without employer name)
+    const primarySaasRole = data.experience.primary_roles.find(
+      (role) => role.id === "saas-b2b-fullstack-2024-2026",
+    );
+    expect(primarySaasRole).toBeDefined();
+    expect(primarySaasRole?.period).toBe("2024–2026");
 
     // PHPorto status corrected to paused
     const phporto = data.projects.projects.find((project) => project.slug === "phporto");
     expect(phporto).toBeDefined();
     expect(phporto?.status).toBe("paused");
 
-    // Timezone included, no email or CV PDF links
+    // Timezone and official public links (including Experience page and real CV PDF URLs)
     expect(data.profile.timezone).toBe("UTC-3");
     expect(Object.keys(data.profile.links).sort()).toEqual([
       "contact_page",
+      "cv",
+      "experience_page",
       "github",
       "linkedin",
       "medium",
       "portfolio",
     ]);
+    expect(data.profile.links.experience_page.en).toBe(
+      "https://caiobarilli.github.io/en/experience/",
+    );
+    expect(data.profile.links.experience_page["pt-br"]).toBe(
+      "https://caiobarilli.github.io/pt-br/experience/",
+    );
+    expect(data.profile.links.cv.en).toBe(
+      "https://caiobarilli.github.io/cv/caio-barilli-cv-en.pdf",
+    );
+    expect(data.profile.links.cv["pt-br"]).toBe(
+      "https://caiobarilli.github.io/cv/caio-barilli-cv-pt-br.pdf",
+    );
+
+    // Languages inventory: PHP, Python, JavaScript, TypeScript, Java, C#, C, Rust
+    const stackById = new Map(data.stack.items.map((item) => [item.id, item]));
+    for (const id of ["php", "python", "javascript", "typescript", "java", "csharp", "c", "rust"]) {
+      expect(stackById.has(id), `Missing language in stack.json: ${id}`).toBe(true);
+    }
+    // Rust must stay recent exploration, never primary/proven production
+    expect(stackById.get("rust")?.focus).toBe("exploring");
+    expect(data.faq.capability_policy.proven_production).not.toContain("Rust");
+    expect(data.faq.capability_policy.active_study.some((entry) => /rust/i.test(entry))).toBe(true);
 
     // Tech Lead count (3 roles)
     const techLeadCount = data.experience.earlier_roles.filter((role) => role.is_tech_lead).length;

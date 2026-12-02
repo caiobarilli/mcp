@@ -60,7 +60,7 @@ export const TechTagSchema = z.enum([
 ]);
 
 export const StackDomainSchema = z.enum(["backend", "devops-iac", "ai-agents", "frontend-legacy"]);
-export const StackFocusSchema = z.enum(["primary", "secondary"]);
+export const StackFocusSchema = z.enum(["primary", "secondary", "exploring"]);
 export const ExperienceSectionSchema = z.enum([
   "all",
   "primary",
@@ -101,6 +101,8 @@ export const ProfileDataSchema = z
     links: z
       .object({
         portfolio: LocalizedStringSchema,
+        experience_page: LocalizedStringSchema,
+        cv: LocalizedStringSchema,
         contact_page: LocalizedStringSchema,
         github: z.url(),
         linkedin: z.url(),
@@ -114,8 +116,7 @@ export type ProfileData = z.infer<typeof ProfileDataSchema>;
 const PrimaryRoleSchema = z
   .object({
     id: z.string().min(1),
-    company: z.string().min(1),
-    company_url: z.url(),
+    context: LocalizedStringSchema,
     role: LocalizedStringSchema,
     period: z.string().min(1),
     location: LocalizedStringSchema,
@@ -128,7 +129,7 @@ const PrimaryRoleSchema = z
 const EarlierRoleSchema = z
   .object({
     id: z.string().min(1),
-    company: z.string().min(1),
+    context: LocalizedStringSchema,
     role: LocalizedStringSchema,
     period: z.string().min(1),
     summary: LocalizedStringSchema,
@@ -161,6 +162,13 @@ const CertificationItemSchema = z
 
 export const ExperienceDataSchema = z
   .object({
+    official_sources: z
+      .object({
+        experience_page: LocalizedStringSchema,
+        cv: LocalizedStringSchema,
+        note: LocalizedStringSchema,
+      })
+      .strict(),
     primary_roles: z.array(PrimaryRoleSchema).min(1),
     earlier_roles: z.array(EarlierRoleSchema).min(1),
     education: z.array(EducationItemSchema).min(1),
@@ -228,7 +236,7 @@ const StackItemSchema = z
     domain: StackDomainSchema,
     focus: StackFocusSchema,
     notes: LocalizedStringSchema.optional(),
-    project_slugs: z.array(ProjectSlugSchema).min(1),
+    project_slugs: z.array(ProjectSlugSchema),
   })
   .strict();
 
