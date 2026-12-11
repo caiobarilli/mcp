@@ -1,6 +1,33 @@
 {
   "milestones": [
     {
+      "id": "portfolio-garden-production",
+      "kind": "independent",
+      "title": {
+        "en": "Portfolio Garden delivered to production with structured agentic workflow",
+        "pt-br": "Portfolio Garden entregue em produção com workflow agêntico estruturado"
+      },
+      "summary": {
+        "en": "Designed and shipped the bilingual Portfolio Garden (Next.js 16, TypeScript, Tailwind CSS) using OpenDesign, Hermes Agent, Google Antigravity, multi-agent orchestration (Swarm with Neon and Hydrogen), human supervision, Vitest, Playwright E2E, axe WCAG 2.2 A/AA, WebP asset optimization, and CI/CD on GitHub Pages.",
+        "pt-br": "Projetou e publicou o Portfolio Garden bilíngue (Next.js 16, TypeScript, Tailwind CSS) usando OpenDesign, Hermes Agent, Google Antigravity, orquestração multiagente (Swarm com Neon e Hydrogen), supervisão humana, Vitest, Playwright E2E, axe WCAG 2.2 A/AA, otimização de assets WebP e CI/CD no GitHub Pages."
+      },
+      "status": "completed",
+      "evidence_url": "https://caiobarilli.github.io/en/"
+    },
+    {
+      "id": "larust-piano-ongoing",
+      "kind": "independent",
+      "title": {
+        "en": "LaRust Piano (in-progress Laravel Rust project)",
+        "pt-br": "LaRust Piano (projeto autoral em andamento com Laravel Rust)"
+      },
+      "summary": {
+        "en": "Personal project in active development exploring Laravel Rust (Dec 2026), music/MIDI processing, sound synthesis, visual rendering, and DevSecOps practices.",
+        "pt-br": "Projeto autoral em desenvolvimento explorando Laravel Rust (dez/2026), processamento musical e MIDI, síntese sonora, renderização visual e práticas de DevSecOps."
+      },
+      "status": "ongoing"
+    },
+    {
       "id": "unreferred-hire-to-tech-lead",
       "kind": "career",
       "title": {
@@ -68,6 +95,32 @@
         "pt-br": "Realizou trabalhos independentes de desenvolvimento e criou e publicou um jogo com Cocos Creator no itch.io."
       },
       "status": "published"
+    },
+    {
+      "id": "hermes-one-dark",
+      "kind": "open_source",
+      "title": {
+        "en": "Hermes One Dark open-source contribution",
+        "pt-br": "Hermes One Dark (contribuição open source)"
+      },
+      "summary": {
+        "en": "Developed Hermes One Dark alongside the open-source pull request contribution (#160350) to NousResearch/hermes-agent.",
+        "pt-br": "Desenvolveu o Hermes One Dark em paralelo à contribuição via pull request (#160350) ao repositório oficial NousResearch/hermes-agent."
+      },
+      "status": "published"
+    },
+    {
+      "id": "tech-community-events",
+      "kind": "career",
+      "title": {
+        "en": "Active participation in PHP, Laravel, and WordPress community events",
+        "pt-br": "Participação ativa na comunidade técnica (WordCamp, PHP Day e Laravel Day)"
+      },
+      "summary": {
+        "en": "Attended WordCamp Brasil 2025 (UERJ), PHP Day São Paulo 2026, and Laravel Day SP (meeting Nuno Maduro and following Taylor Otwell's keynote message).",
+        "pt-br": "Participou do WordCamp Brasil 2025 (UERJ), PHP Day São Paulo 2026 e Laravel Day SP (encontro com Nuno Maduro e mensagem especial de Taylor Otwell)."
+      },
+      "status": "completed"
     }
   ],
   "turning_point": {

@@ -8,9 +8,9 @@ Built with **TypeScript (strict)**, the official **MCP Server SDK v2 (`@modelcon
 
 ---
 
-## Why TypeScript + Cloudflare Workers for a Senior PHP/Laravel Engineer?
+## Why TypeScript + Cloudflare Workers?
 
-Caio Barilli's primary stack is **PHP / Laravel**, **DevOps / IaC (Docker, Terraform, AWS)**, and **agentic engineering workflows** (10+ years of experience). This repository uses **Cloudflare Workers + TypeScript** intentionally: a public, zero-cost, stateless edge endpoint with official MCP Streamable HTTP SDK support, zero database, versioned JSON datasets, and strict compile-time + runtime validation.
+Caio Barilli is a **Full Stack Engineer · DevOps · Agentic AI** (10+ years of experience, MBA from FIAP), with core specialties in **PHP, Laravel, JavaScript, and TypeScript**, alongside **DevOps, Cloud, Infrastructure as Code (Docker, Terraform, AWS)**, and **Agentic AI engineering**. This repository uses **Cloudflare Workers + TypeScript** intentionally: a public, zero-cost, stateless edge endpoint with official MCP Streamable HTTP SDK support, zero database, versioned JSON datasets, and strict compile-time + runtime validation.
 
 ---
 
@@ -82,13 +82,13 @@ The Medium catalog consolidates **17 published technical articles** covering hom
 
 ### Native MCP Prompts (3)
 
-- **`recruiter_brief`** (`lang?`, `role_focus?`): 30-second recruiting brief grounded strictly in tool outputs.
+- **`recruiter_brief`** (`lang?`, `role_focus?`, default `"fullstack"`): 30-second recruiting brief grounded strictly in tool outputs.
 - **`architecture_deep_dive`** (`project_slug`, `lang?`): senior interview deep dive covering ADRs, ownership boundaries, and trade-offs.
 - **`get_to_know_caio`** (`lang?`): natural, human introduction combining `get_profile`, `get_personal`, `get_interests`, `get_achievements`, and `get_faq` while respecting privacy and distinguishing proven production experience from projects and active studies.
 
 ### Example Prompts to Try
 
-1. _"Give me a 30-second summary of Caio Barilli's technical profile for PHP/Laravel + DevOps work and share his official links."_
+1. _"Give me a 30-second summary of Caio Barilli's technical profile for Full Stack, DevOps, and Agentic AI work and share his official links."_
 2. _"What kind of systems has Caio built as a Full Stack engineer and Tech Lead, and where can I check his full employment history?"_
 3. _"List Caio's flagship projects using Laravel or Terraform and tell me which ones are active vs. paused."_
 4. _"Walk me through the architecture decisions (ADRs) and ownership scope on Keeptask and PHParrot."_
@@ -153,6 +153,8 @@ To stay within token and latency budgets and avoid injecting full employment tim
 - `get_achievements` (milestones, turning point, non-coding skills)
 
 Explicit `tool` and `args` fields can also target any of the 10 tools directly.
+
+> **Context budget note:** Each section serialized into the `/ask` LLM context is capped at `2,500` characters (`MAX_SECTION_CONTEXT_CHARS`). Essential profile, primary stack, Agentic AI, and key milestone entries are ordered first to avoid losing core positioning details; `static` mode and `/mcp` tools are not subject to this 2,500-character slice (they follow the 16 KB tool budget).
 
 ### Example `/ask` Request (`curl`)
 

@@ -178,5 +178,21 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     const personalPayload = await parseMcpResponse(personalRes);
     expect(personalPayload.error).toBeUndefined();
     expect(Array.isArray(personalPayload.result?.["messages"])).toBe(true);
+    const defaultBriefRes = await postMcp({
+      jsonrpc: "2.0",
+      id: 34,
+      method: "prompts/get",
+      params: {
+        name: "recruiter_brief",
+        arguments: { lang: "en" },
+      },
+    });
+    expect(defaultBriefRes.status).toBe(200);
+    const defaultBriefPayload = await parseMcpResponse(defaultBriefRes);
+    expect(defaultBriefPayload.error).toBeUndefined();
+    const defaultMessages = defaultBriefPayload.result?.["messages"] as {
+      content?: { text?: string };
+    }[];
+    expect(defaultMessages[0]?.content?.text).toContain('"fullstack"');
   });
 });

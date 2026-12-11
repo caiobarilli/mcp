@@ -8,9 +8,9 @@ Construído com **TypeScript (strict)**, o **SDK oficial MCP v2 (`@modelcontextp
 
 ---
 
-## Por que TypeScript + Cloudflare Workers para um dev PHP/Laravel sênior?
+## Por que TypeScript + Cloudflare Workers?
 
-O foco principal do Caio Barilli é **PHP / Laravel**, **DevOps / IaC (Docker, Terraform, AWS)** e **fluxos de engenharia com agentes** (10+ anos de experiência). A escolha de **Cloudflare Workers + TypeScript** aqui é intencional: um endpoint público de borda, stateless e gratuito, usando o SDK oficial MCP Streamable HTTP, sem banco de dados, com datasets JSON versionados e validação estrita em compilação e runtime.
+Caio Barilli é **Full Stack Engineer · DevOps · Agentic AI** (10+ anos de experiência, MBA pela FIAP), com especialidades primárias em **PHP, Laravel, JavaScript e TypeScript**, atuando em **DevOps, Cloud, Infraestrutura como Código (Docker, Terraform, AWS)** e **engenharia com Agentic AI**. A escolha de **Cloudflare Workers + TypeScript** aqui é intencional: um endpoint público de borda, stateless e gratuito, usando o SDK oficial MCP Streamable HTTP, sem banco de dados, com datasets JSON versionados e validação estrita em compilação e runtime.
 
 ---
 
@@ -82,13 +82,13 @@ O catálogo do Medium consolida **17 artigos técnicos publicados** sobre homela
 
 ### MCP Prompts nativos (3)
 
-- **`recruiter_brief`** (`lang?`, `role_focus?`): resumo objetivo de triagem em 30s baseado apenas nos dados retornados pelas tools.
+- **`recruiter_brief`** (`lang?`, `role_focus?`, padrão `"fullstack"`): resumo objetivo de triagem em 30s baseado apenas nos dados retornados pelas tools.
 - **`architecture_deep_dive`** (`project_slug`, `lang?`): análise técnica de nível sênior cobrindo ADRs, fronteira de ownership e trade-offs.
 - **`get_to_know_caio`** (`lang?`): apresentação natural e humana combinando `get_profile`, `get_personal`, `get_interests`, `get_achievements` e `get_faq`, respeitando privacidade e separando experiência comprovada em produção de projetos e estudos ativos.
 
 ### Exemplos de perguntas para testar
 
-1. _"Resuma em 30 segundos o perfil técnico do Caio Barilli para atuação com PHP/Laravel + DevOps e informe os links oficiais."_
+1. _"Resuma em 30 segundos o perfil técnico do Caio Barilli para atuação em Full Stack, DevOps e Agentic AI e informe os links oficiais."_
 2. _"Que tipo de sistemas o Caio construiu como engenheiro Full Stack e Tech Lead, e onde posso consultar seu histórico empregatício completo?"_
 3. _"Liste os projetos flagship do Caio com Laravel ou Terraform e informe quais estão ativos ou pausados."_
 4. _"Explique as decisões de arquitetura (ADRs) e o escopo de responsabilidade no Keeptask e no PHParrot."_
@@ -153,6 +153,8 @@ Para manter o orçamento de tokens enxuto e evitar injetar histórico empregatí
 - `get_achievements` (marcos, ponto de virada e habilidades fora de código)
 
 Os campos opcionais `tool` e `args` também permitem direcionar qualquer uma das 10 tools explicitamente.
+
+> **Nota sobre orçamento de contexto:** Cada seção serializada no contexto LLM do `/ask` possui limite de `2.500` caracteres (`MAX_SECTION_CONTEXT_CHARS`). Itens essenciais de perfil, stack primária, Agentic AI e marcos principais são priorizados no início para preservar o posicionamento central; o modo `static` e as tools em `/mcp` não sofrem esse recorte de 2.500 caracteres (respeitam o teto de 16 KB por tool).
 
 ### Exemplo de Requisição `/ask` (`curl`)
 

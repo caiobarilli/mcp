@@ -1005,5 +1005,41 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(langBody.sources.map((s) => s.tool)).toContain("get_stack");
     expect(langBody.answer).toContain("Em estudo / exploração:");
     expect(langBody.answer).toContain("Rust: Em exploração recente");
+
+    const agenticRes = await handleAsk(
+      askRequest(
+        {
+          question: "Como funciona o workflow com Swarm, Neon, Hydrogen, Antigravity e OpenDesign?",
+          locale: "pt-br",
+          provider: "static",
+        },
+        "203.0.113.94",
+      ),
+      staticEnv,
+    );
+    expect(agenticRes.status).toBe(200);
+    const agenticBody = await agenticRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(agenticBody.sources.map((s) => s.tool)).toContain("get_faq");
+    expect(agenticBody.answer).toContain("Maintainer, Orquestrador e Executor");
+    expect(agenticBody.answer).toContain("Swarm com Neon e Hydrogen");
+
+    const gardenRes = await handleAsk(
+      askRequest(
+        {
+          question:
+            "Tell me about Portfolio Garden, LaRust Piano, and WordCamp community milestones",
+          locale: "en",
+          provider: "static",
+        },
+        "203.0.113.95",
+      ),
+      staticEnv,
+    );
+    expect(gardenRes.status).toBe(200);
+    const gardenBody = await gardenRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(gardenBody.sources.map((s) => s.tool)).toContain("get_achievements");
+    expect(gardenBody.answer).toContain("Portfolio Garden");
+    expect(gardenBody.answer).toContain("LaRust Piano");
+    expect(gardenBody.answer).toContain("WordCamp Brasil 2025");
   });
 });

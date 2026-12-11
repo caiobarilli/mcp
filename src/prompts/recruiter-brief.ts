@@ -5,7 +5,7 @@ import { LocaleSchema, RoleFocusSchema } from "../data/schemas.js";
 export const RecruiterBriefArgsSchema = z
   .object({
     lang: LocaleSchema.default("en"),
-    role_focus: RoleFocusSchema.default("php-laravel"),
+    role_focus: RoleFocusSchema.default("fullstack"),
   })
   .strict();
 
