@@ -17,10 +17,43 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Main framework today (Laravel 13, APIs, queues, Horizon, Reverb, Acorn).",
-        "pt-br": "Framework principal hoje (Laravel 13, APIs, filas, Horizon, Reverb, Acorn)."
+        "en": "Core specialty (Laravel 13, REST APIs, Sanctum, queues, Horizon, Reverb, Acorn).",
+        "pt-br": "Especialidade primária (Laravel 13, APIs REST, Sanctum, filas, Horizon, Reverb, Acorn)."
       },
       "project_slugs": ["keeptask", "phparrot", "uvalab"]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "domain": "frontend-legacy",
+      "focus": "primary",
+      "notes": {
+        "en": "Core specialty used in production across Portfolio Garden (Next.js 16), this Cloudflare Workers MCP server, and full-stack web apps.",
+        "pt-br": "Especialidade primária usada em produção no Portfolio Garden (Next.js 16), neste servidor MCP em Cloudflare Workers e em apps full-stack."
+      },
+      "project_slugs": ["nextjs-tailwind-store", "mean", "nestauth"]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "domain": "frontend-legacy",
+      "focus": "primary",
+      "notes": {
+        "en": "Core specialty across frontend interfaces, Node.js APIs, full-stack applications, and automated testing.",
+        "pt-br": "Especialidade primária em interfaces frontend, APIs Node.js, aplicações full-stack e testes automatizados."
+      },
+      "project_slugs": ["mern", "nextjs-tailwind-store"]
+    },
+    {
+      "id": "claude-code-agents",
+      "name": "Agentic AI / Harnesses & MCP",
+      "domain": "ai-agents",
+      "focus": "primary",
+      "notes": {
+        "en": "Structured multi-agent workflows (Maintainer/Orchestrator/Executor), Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, LiteLLM (FinOps), Swarm (Neon & Hydrogen).",
+        "pt-br": "Workflows multiagente estruturados (Maintainer/Orquestrador/Executor), Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, LiteLLM (FinOps), Swarm (Neon e Hydrogen)."
+      },
+      "project_slugs": ["keeptask", "info4all"]
     },
     {
       "id": "livewire",
@@ -39,8 +72,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Automated testing and static analysis (~2,000 Pest tests on Keeptask).",
-        "pt-br": "Testes automatizados e análise estática (~2.000 testes Pest no Keeptask)."
+        "en": "Automated testing & quality: Pest (~2,000 tests on Keeptask, 610 on PHParrot), Larastan, PHPUnit, Playwright, Vitest, Jest, WCAG 2.2 (axe).",
+        "pt-br": "Testes automatizados e qualidade: Pest (~2.000 testes no Keeptask, 610 no PHParrot), Larastan, PHPUnit, Playwright, Vitest, Jest, WCAG 2.2 (axe)."
       },
       "project_slugs": ["keeptask", "phporto", "phparrot", "uvalab"]
     },
@@ -61,8 +94,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Relational persistence, Horizon queues and full-text search.",
-        "pt-br": "Persistência relacional, filas com Horizon e busca full-text."
+        "en": "MySQL, MariaDB, PostgreSQL, SQLite, MongoDB, Redis/Horizon queues, Meilisearch, plus Data Lakehouse project work (dbt, Trino, MinIO, Prefect).",
+        "pt-br": "MySQL, MariaDB, PostgreSQL, SQLite, MongoDB, filas Redis/Horizon, Meilisearch e experiência em Data Lakehouse (dbt, Trino, MinIO, Prefect)."
       },
       "project_slugs": ["keeptask"]
     },
@@ -105,8 +138,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "EC2, EBS, S3 (encrypted remote Terraform state and automated backups).",
-        "pt-br": "EC2, EBS, S3 (state remoto criptografado do Terraform e backups automáticos)."
+        "en": "Practical infrastructure on EC2, EBS, S3 (encrypted Terraform remote state, automated backups), plus Linux on DigitalOcean/Azure and AWS certification studies.",
+        "pt-br": "Infraestrutura prática em EC2, EBS, S3 (state remoto criptografado Terraform, backups automáticos), Linux em DigitalOcean/Azure e estudos para certificações AWS."
       },
       "project_slugs": ["aws-terraform"]
     },
@@ -116,8 +149,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "CI/CD pipelines with static analysis, automated tests, Trivy, Hadolint and SBOM.",
-        "pt-br": "Pipelines de CI/CD com análise estática, testes automatizados, Trivy, Hadolint e SBOM."
+        "en": "CI/CD (GitHub Actions with pinned SHAs, GitLab CI/CD, Jenkins, Azure Web App MBA pipeline) and DevSecOps (Trivy, Hadolint, SBOM, digest pinning).",
+        "pt-br": "CI/CD (GitHub Actions com SHAs pinados, GitLab CI/CD, Jenkins, pipeline Azure Web App no MBA) e DevSecOps (Trivy, Hadolint, SBOM, imagens por digest)."
       },
       "project_slugs": ["phparrot"]
     },
@@ -127,21 +160,10 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "Windows workstation automation, WSL2 workflows and local Linux VMs on Hyper-V.",
-        "pt-br": "Automação no Windows, fluxos com WSL2 e VMs Linux locais no Hyper-V."
+        "en": "Windows automation, WSL2, Hyper-V Debian homelab with virtual networks and local GPU AI, plus VMware virtualization studies.",
+        "pt-br": "Automação no Windows, WSL2, homelab Debian no Hyper-V com redes virtuais e IA local em GPU, além de estudos em VMware."
       },
       "project_slugs": ["phporto"]
-    },
-    {
-      "id": "claude-code-agents",
-      "name": "Claude Code / AI agents",
-      "domain": "ai-agents",
-      "focus": "primary",
-      "notes": {
-        "en": "Structured multi-agent engineering workflows with plans, ADRs, skills and MCP.",
-        "pt-br": "Fluxos estruturados com agentes de IA usando planos, ADRs, skills e MCP."
-      },
-      "project_slugs": ["keeptask", "info4all"]
     },
     {
       "id": "ollama-whisper",
@@ -153,28 +175,6 @@
         "pt-br": "LLMs locais e transcrição de voz local sem enviar dados para APIs de terceiros."
       },
       "project_slugs": ["phporto", "phparrot"]
-    },
-    {
-      "id": "typescript",
-      "name": "TypeScript",
-      "domain": "frontend-legacy",
-      "focus": "secondary",
-      "notes": {
-        "en": "Used in portfolio (Next.js), earlier full-stack projects and this MCP server.",
-        "pt-br": "Usado no portfólio (Next.js), projetos full-stack anteriores e neste servidor MCP."
-      },
-      "project_slugs": ["nextjs-tailwind-store", "mean", "nestauth"]
-    },
-    {
-      "id": "javascript",
-      "name": "JavaScript",
-      "domain": "frontend-legacy",
-      "focus": "secondary",
-      "notes": {
-        "en": "Used across web applications, Node.js APIs and front-end interfaces.",
-        "pt-br": "Usado em aplicações web, APIs Node.js e interfaces front-end."
-      },
-      "project_slugs": ["mern", "nextjs-tailwind-store"]
     },
     {
       "id": "python",
@@ -199,6 +199,10 @@
       "name": "React / Next.js",
       "domain": "frontend-legacy",
       "focus": "secondary",
+      "notes": {
+        "en": "Next.js 16 static export (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit, and React Native.",
+        "pt-br": "Next.js 16 static export (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit e React Native."
+      },
       "project_slugs": ["nextjs-tailwind-store"]
     },
     {
@@ -254,8 +258,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Recent exploration — not a consolidated specialization.",
-        "pt-br": "Em exploração recente — não é especialização consolidada."
+        "en": "Recent exploration including Laravel Rust (Dec 2026) and the in-progress personal project LaRust Piano — not a consolidated specialization.",
+        "pt-br": "Em exploração recente incluindo Laravel Rust (dez/2026) e o projeto autoral em andamento LaRust Piano — não é especialização consolidada."
       },
       "project_slugs": []
     }

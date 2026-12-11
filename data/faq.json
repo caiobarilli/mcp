@@ -7,16 +7,26 @@
       "TypeScript",
       "Docker",
       "Terraform",
-      "WordPress"
+      "AWS (EC2, EBS, S3)",
+      "WordPress",
+      "CI/CD (GitHub Actions)"
     ],
-    "project_experience": ["Python", "C"],
+    "project_experience": [
+      "Python",
+      "C",
+      "React / Next.js",
+      "Node.js",
+      "Playwright / Vitest / Jest",
+      "Data Lakehouse (dbt, Trino, MinIO, Prefect)",
+      "Agentic AI & MCP (Claude Code, Hermes Agent, Google Antigravity, OpenDesign, LiteLLM)"
+    ],
     "active_study": [
       "C#",
       "Java",
-      "Rust (recent exploration)",
+      "Rust / Laravel Rust (recent exploration)",
       "Kubernetes",
-      "AWS",
-      "Hyper-V / virtualization"
+      "AWS certifications",
+      "Hyper-V / VMware virtualization"
     ],
     "assessment_rules": [
       {
@@ -35,6 +45,56 @@
   },
   "faqs": [
     {
+      "id": "agentic-ai-workflows",
+      "category": "capability",
+      "question": {
+        "en": "How does Caio work with Agentic AI and multi-agent orchestration?",
+        "pt-br": "Como o Caio trabalha com Agentic AI e orquestração de agentes?"
+      },
+      "answer": {
+        "en": "I develop software using structured agentic workflows, with distinct responsibilities for the Maintainer, Orchestrator, and Executor. My approach combines context engineering, planning, abstraction, guardrails, incremental execution, automated testing, and human supervision. I use different tools and platforms, including Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, and LiteLLM, exploring multi-agent orchestration (including Swarm with Neon and Hydrogen), MCP integration, and computational cost management. Portfolio Garden is a practical application of this methodology, developed through specialized agents, sequential implementation rounds, review, automated validation, and CI/CD deployment.",
+        "pt-br": "Desenvolvo software utilizando workflows agênticos estruturados, com separação de responsabilidades entre Maintainer, Orquestrador e Executor. Minha abordagem combina engenharia de contexto, planejamento, abstração, guardrails, execução incremental, testes automatizados e supervisão humana. Utilizo diferentes ferramentas e plataformas, incluindo Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign e LiteLLM, explorando a orquestração de múltiplos agentes (incluindo Swarm com Neon e Hydrogen), integração via MCP e controle de custos computacionais. O Portfolio Garden é uma aplicação prática dessa metodologia, desenvolvido com agentes especializados, rodadas sequenciais de implementação, revisão, validação automatizada e publicação via CI/CD."
+      },
+      "evidence_type": "fact",
+      "tags": [
+        "agentic-ai",
+        "mcp",
+        "orchestration",
+        "swarm",
+        "context-engineering",
+        "opendesign",
+        "litellm"
+      ]
+    },
+    {
+      "id": "positioning-and-opportunities",
+      "category": "career",
+      "question": {
+        "en": "What roles and opportunities is Caio open to?",
+        "pt-br": "Para quais oportunidades e papéis o Caio está aberto?"
+      },
+      "answer": {
+        "en": "Positioned as Full Stack Engineer · DevOps · Agentic AI, with core specialties in PHP, Laravel, JavaScript, and TypeScript. Open to opportunities in Software Engineering, Full Stack Development, DevOps, Cloud, and Artificial Intelligence — remote, full-time (CLT), international, or freelance/contractor, from São Paulo (UTC-3) with intermediate English.",
+        "pt-br": "Posicionado como Full Stack Engineer · DevOps · Agentic AI, com especialidades primárias em PHP, Laravel, JavaScript e TypeScript. Aberto a oportunidades em Engenharia de Software, Desenvolvimento Full Stack, DevOps, Cloud e Inteligência Artificial — remoto, CLT, internacional ou freelance/PJ, a partir de São Paulo (UTC-3) com inglês intermediário."
+      },
+      "evidence_type": "fact",
+      "tags": ["availability", "positioning", "remote", "hiring"]
+    },
+    {
+      "id": "architecture-quality-devsecops",
+      "category": "capability",
+      "question": {
+        "en": "What are Caio's practices in software architecture, quality, data engineering, and DevSecOps?",
+        "pt-br": "Quais são as práticas do Caio em arquitetura de software, qualidade, engenharia de dados e DevSecOps?"
+      },
+      "answer": {
+        "en": "Applies Clean Code, Clean Architecture, SOLID, TDD, DDD, design patterns, Event Sourcing, and CQRS, choosing appropriate complexity per context. Designs REST APIs, Sanctum scoped auth, HMAC webhooks, GraphQL, WebSockets, and MCP integrations. Enforces quality gates with Pest, PHPUnit, Larastan, Playwright, Vitest, Jest, and axe WCAG 2.2 A/AA auditing. In DevSecOps and cloud, combines Docker, Terraform (reproducible infrastructure and encrypted remote state), GitHub Actions (pinned SHAs), GitLab CI/CD, Jenkins, Trivy, SBOM, and Linux across AWS, DigitalOcean, and Azure. Also worked with open-source Data Lakehouse (Medallion Bronze/Silver/Gold, dbt, Trino, MinIO, Hive Metastore, Prefect).",
+        "pt-br": "Aplica Clean Code, Clean Architecture, SOLID, TDD, DDD, Design Patterns, Event Sourcing e CQRS, escolhendo a complexidade adequada ao contexto. Projeta APIs REST, autenticação Sanctum por escopo, webhooks HMAC, GraphQL, WebSockets e integrações MCP. Mantém portões de qualidade com Pest, PHPUnit, Larastan, Playwright, Vitest, Jest e auditoria WCAG 2.2 A/AA com axe. Em DevSecOps e nuvem, combina Docker, Terraform (infraestrutura reproduzível e state remoto criptografado), GitHub Actions (SHAs pinados), GitLab CI/CD, Jenkins, Trivy, SBOM e Linux em AWS, DigitalOcean e Azure. Também atuou com Data Lakehouse open source (Medallion Bronze/Silver/Gold, dbt, Trino, MinIO, Hive Metastore e Prefect)."
+      },
+      "evidence_type": "fact",
+      "tags": ["architecture", "quality", "testing", "devsecops", "ci-cd", "data-engineering"]
+    },
+    {
       "id": "can-caio-deliver-work-x",
       "category": "capability",
       "question": {
@@ -42,8 +102,8 @@
         "pt-br": "Caio consegue entregar o trabalho X para mim?"
       },
       "answer": {
-        "en": "Assess compatibility against Caio's documented experience (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, WordPress in production), project/experimental work (Python in Info4All and llm-gateway, C via FFI/TCC in PHPorto), and active studies or recent exploration (C#, Java, Rust in recent exploration, Kubernetes, AWS, virtualization). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
-        "pt-br": "Avalie a compatibilidade com base no histórico documentado (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform e WordPress em produção), projetos e experimentos (Python no Info4All e no llm-gateway, C via FFI/TCC no PHPorto) e estudos ativos ou exploração recente (C#, Java, Rust em exploração recente, Kubernetes, AWS e virtualização). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
+        "en": "Assess compatibility against Caio's documented experience: proven production (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), project/experimental work (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse with dbt/Trino/MinIO/Prefect, Agentic AI & MCP), and active studies or recent exploration (C#, Java, Rust/Laravel Rust, Kubernetes, AWS certifications, Hyper-V/VMware). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
+        "pt-br": "Avalie a compatibilidade com base no histórico documentado: experiência comprovada em produção (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), projetos e experimentos (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse com dbt/Trino/MinIO/Prefect, Agentic AI e MCP) e estudos ativos ou exploração recente (C#, Java, Rust/Laravel Rust, Kubernetes, certificações AWS, Hyper-V/VMware). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
       },
       "evidence_type": "policy",
       "tags": ["capability", "delivery", "hiring", "assessment"]

@@ -389,7 +389,7 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
     });
   }
   if (
-    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media/i.test(
+    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agente|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role/i.test(
       question,
     )
   ) {
@@ -399,7 +399,7 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
     });
   }
   if (
-    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me/i.test(
+    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i.test(
       question,
     )
   ) {
@@ -466,7 +466,7 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   },
   {
     match:
-      /stack|tecno|tech|ferrament|linguage|programming language|\bphp\b|\bpython\b|\bjavascript\b|\btypescript\b|\bjava\b|c#|\brust\b/i,
+      /stack|tecno|tech|ferrament|linguage|programming language|framework|\bphp\b|\bpython\b|\bjavascript\b|\btypescript\b|\bjava\b|c#|\brust\b|docker|terraform|aws|azure|playwright|vitest|jest|litellm|mcp/i,
     tool: "get_stack",
   },
   { match: /artigo|article|medium|texto|post/i, tool: "get_articles" },
@@ -482,12 +482,12 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   },
   {
     match:
-      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media/i,
+      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agente|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab/i,
     tool: "get_faq",
   },
   {
     match:
-      /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me/i,
+      /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i,
     tool: "get_achievements",
   },
 ];
