@@ -2,11 +2,12 @@ import { z } from "zod";
 import { emitMinimalLog } from "./logger.js";
 import { getPortfolioData } from "../data/loader.js";
 import { pickLocale } from "../data/localize.js";
-import type { Locale } from "../data/schemas.js";
+import type { GardenTopicId, Locale } from "../data/schemas.js";
 import { GetAchievementsInputSchema, handleGetAchievements } from "../tools/get-achievements.js";
 import { GetArticlesInputSchema } from "../tools/get-articles.js";
 import { GetExperienceInputSchema } from "../tools/get-experience.js";
 import { GetFaqInputSchema, handleGetFaq } from "../tools/get-faq.js";
+import { GetGardenTopicInputSchema, handleGetGardenTopic } from "../tools/get-garden-topic.js";
 import { GetInterestsInputSchema, handleGetInterests } from "../tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../tools/get-personal.js";
 import { GetProfileInputSchema } from "../tools/get-profile.js";
@@ -194,6 +195,7 @@ type Section =
   | { tool: "get_personal"; data: ReturnType<typeof handleGetPersonal> }
   | { tool: "get_interests"; data: ReturnType<typeof handleGetInterests> }
   | { tool: "get_faq"; data: ReturnType<typeof handleGetFaq> }
+  | { tool: "get_garden_topic"; data: ReturnType<typeof handleGetGardenTopic> }
   | { tool: "get_achievements"; data: ReturnType<typeof handleGetAchievements> };
 
 type SectionTool = Section["tool"];
@@ -234,6 +236,10 @@ const TOOL_ROUTES: Record<SectionTool, (input: unknown) => Section> = {
   get_faq: (input) => ({
     tool: "get_faq",
     data: handleGetFaq(GetFaqInputSchema.parse(input)),
+  }),
+  get_garden_topic: (input) => ({
+    tool: "get_garden_topic",
+    data: handleGetGardenTopic(GetGardenTopicInputSchema.parse(input)),
   }),
   get_achievements: (input) => ({
     tool: "get_achievements",
@@ -433,6 +439,106 @@ function onDemandExperienceSection(lang: Locale, question?: string): Section[] {
   return [];
 }
 
+const GARDEN_TOPIC_MATCHERS: { id: GardenTopicId; match: RegExp }[] = [
+  {
+    id: "jiboia",
+    match:
+      /\bjiboia\b|\bpothos\b|litellm|finops|context engineering|engenharia de contexto|agent harness|orquestrador|executor|maintainer|workflow[s]? ag[eê]ntic|agentic workflow/i,
+  },
+  {
+    id: "bromelia",
+    match:
+      /\bbrom[eé]lia\b|\bbromeliad\b|terraform|\bhcl\b|infraestrutura como c[oó]digo|infrastructure as code|\biac\b|estado remoto|remote state/i,
+  },
+  {
+    id: "morango",
+    match:
+      /\bmorango\b|\bmorangueiro\b|strawberry|laravel rust|larust|taylor otwell|nuno maduro|laravel day|\blaravel\b|eloquent/i,
+  },
+  {
+    id: "bordo",
+    match:
+      /\bbord[oô]\b|burgundy coleus|banco[s]? de dados|database[s]?|caching|\bcache\b|mariadb|postgresql|mongodb|sqlite|sql server|\bredis\b|horizon|lakehouse|medallion|\bdbt\b|trino|minio|prefect|c\.?\s*j\.?\s*date|impacta/i,
+  },
+  {
+    id: "monstera",
+    match:
+      /\bmonstera\b|costela-de-ad[aã]o|arquitetura de software|software architecture|clean code|clean architecture|rodrigo branas|\bsolid\b|\bddd\b|\bcqrs\b|event sourcing|design pattern|\bsoap\b/i,
+  },
+  {
+    id: "oregano",
+    match:
+      /\bor[eé]gano\b|\bapi[s]?\b|webhook|websocket|graphql|sanctum|\bhmac\b|zapier|google calendar|reverb|pagar\.?me|integra[cç][oõa][eã]?s?/i,
+  },
+  {
+    id: "salvia",
+    match:
+      /\bs[aá]lvia\b|\bsage\b|qualidade de software|software quality|phpunit|\bpest\b|phpstan|larastan|php-cs-fixer|plopjs|husky|lint-staged|testing library|boilerplate|testes? automatizad/i,
+  },
+  {
+    id: "espada",
+    match:
+      /\bespada\b|snake plant|ci\/cd|\bcicd\b|devsecops|observabil|jenkins|gitlab|github actions|azure web app|trivy|\bsbom\b/i,
+  },
+  {
+    id: "coleus",
+    match:
+      /\bcoleus\b|container|conteiner|docker|orquestra[cç][aã]o|orchestration|hyper-v|whisper|digest/i,
+  },
+  {
+    id: "tomate",
+    match:
+      /\btomate\b|cherry tomato|cloud computing|virtualiza[cç][aã]o|virtualization|vmware|hypervisor|nuvem|\baws\b/i,
+  },
+  {
+    id: "orquidea",
+    match:
+      /\borqu[ií]dea\b|\borchid\b|frontend|front-end|\bcss3?\b|\bhtml5?\b|geocities|msn pages|kit\.net|blogger|\bsass\b|\bgulp\b|\bbem\b|storybook|styled components|tailwind|react native|opendesign/i,
+  },
+  {
+    id: "rosa",
+    match: /\brosa do deserto\b|desert rose|\blinux\b|\bdebian\b|digitalocean/i,
+  },
+  {
+    id: "girassol",
+    match:
+      /\bgirassol\b|\bsunflower\b|javascript|typescript|jquery|chatbot|express\.js|next\.js|nestjs/i,
+  },
+  {
+    id: "lavanda",
+    match: /\blavanda\b|\blavender\b|\bphp\b|wordcamp|php day|codeigniter|maujor/i,
+  },
+];
+
+function detectGardenTopicId(question: string): GardenTopicId | null {
+  for (const matcher of GARDEN_TOPIC_MATCHERS) {
+    if (matcher.match.test(question)) {
+      return matcher.id;
+    }
+  }
+  return null;
+}
+
+function isGardenIndexQuery(question: string): boolean {
+  return /portfolio garden|jardim digital|modais do jardim|plantas do jardim|garden topic|garden modal/i.test(
+    question,
+  );
+}
+
+function onDemandGardenSection(lang: Locale, question?: string): Section[] {
+  if (!question) {
+    return [];
+  }
+  const topicId = detectGardenTopicId(question);
+  if (topicId !== null) {
+    return [{ tool: "get_garden_topic", data: handleGetGardenTopic({ lang, id: topicId }) }];
+  }
+  if (isGardenIndexQuery(question)) {
+    return [{ tool: "get_garden_topic", data: handleGetGardenTopic({ lang }) }];
+  }
+  return [];
+}
+
 function retrieveSections(
   lang: Locale,
   tool?: string | null,
@@ -446,6 +552,7 @@ function retrieveSections(
     { tool: "get_articles", data: selectArticlesForAsk(lang, question) },
     ...onDemandExperienceSection(lang, question),
     ...onDemandPersonalSections(lang, question),
+    ...onDemandGardenSection(lang, question),
   ];
   const targeted = targetSection(lang, tool, rawArgs);
   if (targeted) {
@@ -752,6 +859,25 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
     return lines.join("\n");
   }
 
+  if (section.tool === "get_garden_topic") {
+    const data = section.data.data;
+    if (data.mode === "topic") {
+      return [`${data.plant_name} — ${data.competency}`, ...data.paragraphs].join("\n\n");
+    }
+    if (data.mode === "index") {
+      const lines: string[] = [
+        isPt ? "Competências do Portfolio Garden:" : "Portfolio Garden competencies:",
+      ];
+      for (const topic of data.topics) {
+        lines.push(`- ${topic.order}. ${topic.plant_name} (${topic.competency})`);
+      }
+      return lines.join("\n");
+    }
+    return isPt
+      ? `Nenhum tópico do Portfolio Garden encontrado para "${data.query}".`
+      : `No Portfolio Garden topic matched "${data.query}".`;
+  }
+
   if (section.tool === "get_achievements") {
     const data = section.data.data;
     const lines: string[] = [isPt ? "Conquistas e marcos:" : "Achievements & milestones:"];
@@ -773,6 +899,12 @@ function staticAnswer(
 ): { answer: string; sources: { tool: string; ref: string }[] } {
   const targeted = targetedTool ? sections.filter((s) => s.tool === targetedTool) : [];
   const routed = SECTION_ROUTES.filter((r) => r.match.test(question)).map((r) => r.tool);
+  if (
+    (detectGardenTopicId(question) !== null || isGardenIndexQuery(question)) &&
+    !routed.includes("get_garden_topic")
+  ) {
+    routed.push("get_garden_topic");
+  }
   const used =
     targeted.length > 0
       ? targeted
@@ -864,13 +996,107 @@ function serializeArticlesContext(data: ArticlesSectionData): string {
   });
 }
 
-function contextBlock(sections: Section[]): string {
+function normalizeQueryTokens(text: string): string[] {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .split(/[^a-z0-9.+-]+/)
+    .filter((token) => token.length >= 3 && !ARTICLE_QUERY_STOPWORDS.has(token));
+}
+
+function serializeGardenContext(
+  data: ReturnType<typeof handleGetGardenTopic>,
+  question?: string,
+): string {
+  const full = JSON.stringify(data);
+  if (full.length <= MAX_SECTION_CONTEXT_CHARS || data.data.mode !== "topic") {
+    return full.length <= MAX_SECTION_CONTEXT_CHARS
+      ? full
+      : JSON.stringify({
+          meta: data.meta,
+          data:
+            data.data.mode === "index"
+              ? {
+                  mode: "index",
+                  total: data.data.total,
+                  topics: data.data.topics.map((t) => ({
+                    id: t.id,
+                    competency: t.competency,
+                  })),
+                }
+              : data.data,
+        });
+  }
+
+  const queryTokens = question ? normalizeQueryTokens(question) : [];
+  const paragraphs = data.data.paragraphs;
+
+  const scored = paragraphs.map((paragraph, index) => {
+    const normalized = paragraph
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+    let score = 0;
+    for (const token of queryTokens) {
+      if (normalized.includes(token)) {
+        score += 3;
+      }
+    }
+    if (index === 0) {
+      score += 1;
+    }
+    return { index, paragraph, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.index - b.index);
+
+  const selectedIndices: number[] = [];
+  for (const item of scored) {
+    const nextIndices = [...selectedIndices, item.index].sort((a, b) => a - b);
+    const candidate = JSON.stringify({
+      meta: data.meta,
+      data: {
+        mode: "topic",
+        id: data.data.id,
+        order: data.data.order,
+        plant_name: data.data.plant_name,
+        competency: data.data.competency,
+        selected_paragraphs: nextIndices.length,
+        total_paragraphs: data.data.total_paragraphs,
+        paragraphs: nextIndices.map((idx) => paragraphs[idx]),
+      },
+    });
+    if (candidate.length <= MAX_SECTION_CONTEXT_CHARS) {
+      selectedIndices.push(item.index);
+    }
+  }
+
+  selectedIndices.sort((a, b) => a - b);
+  return JSON.stringify({
+    meta: data.meta,
+    data: {
+      mode: "topic",
+      id: data.data.id,
+      order: data.data.order,
+      plant_name: data.data.plant_name,
+      competency: data.data.competency,
+      selected_paragraphs: selectedIndices.length,
+      total_paragraphs: data.data.total_paragraphs,
+      paragraphs: selectedIndices.map((idx) => paragraphs[idx]),
+    },
+  });
+}
+
+function contextBlock(sections: Section[], question?: string): string {
   return sections
     .map((s) => {
       const body =
         s.tool === "get_articles"
           ? serializeArticlesContext(s.data)
-          : JSON.stringify(s.data).slice(0, MAX_SECTION_CONTEXT_CHARS);
+          : s.tool === "get_garden_topic"
+            ? serializeGardenContext(s.data, question)
+            : JSON.stringify(s.data).slice(0, MAX_SECTION_CONTEXT_CHARS);
       return `### ${s.tool}\n${body}`;
     })
     .join("\n\n");
@@ -905,7 +1131,7 @@ async function llmAnswer(
   env: AskEnv,
 ): Promise<{ answer: string; provider: string } | null> {
   const system = SYSTEM_PROMPT[lang];
-  const user = `Contexto:\n${contextBlock(sections)}\n\nPergunta: ${question}`;
+  const user = `Contexto:\n${contextBlock(sections, question)}\n\nPergunta: ${question}`;
   const messages = [
     { role: "system", content: system },
     { role: "user", content: user },

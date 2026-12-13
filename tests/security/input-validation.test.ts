@@ -4,6 +4,7 @@ import { GetAchievementsInputSchema } from "../../src/tools/get-achievements.js"
 import { GetArticlesInputSchema } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema } from "../../src/tools/get-experience.js";
 import { GetFaqInputSchema } from "../../src/tools/get-faq.js";
+import { GetGardenTopicInputSchema } from "../../src/tools/get-garden-topic.js";
 import { GetInterestsInputSchema } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema } from "../../src/tools/get-profile.js";
@@ -22,6 +23,7 @@ describe("strict Zod input validation", () => {
     expect(GetPersonalInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetInterestsInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetFaqInputSchema.safeParse({ extra: true }).success).toBe(false);
+    expect(GetGardenTopicInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetAchievementsInputSchema.safeParse({ extra: true }).success).toBe(false);
   });
 
@@ -41,6 +43,9 @@ describe("strict Zod input validation", () => {
     expect(GetPersonalInputSchema.safeParse({ section: "private" }).success).toBe(false);
     expect(GetInterestsInputSchema.safeParse({ section: "finance" }).success).toBe(false);
     expect(GetFaqInputSchema.safeParse({ category: "secret" }).success).toBe(false);
+    expect(GetGardenTopicInputSchema.safeParse({ id: "invalid" }).success).toBe(false);
+    expect(GetGardenTopicInputSchema.safeParse({ competency: "" }).success).toBe(false);
+    expect(GetGardenTopicInputSchema.safeParse({ competency: "a".repeat(65) }).success).toBe(false);
     expect(GetAchievementsInputSchema.safeParse({ lang: "fr" }).success).toBe(false);
   });
 

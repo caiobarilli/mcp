@@ -2,6 +2,7 @@ import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
 import rawFaq from "../../data/faq.json";
+import rawGarden from "../../data/garden.json";
 import rawInterests from "../../data/interests.json";
 import rawMeta from "../../data/meta.json";
 import rawPersonal from "../../data/personal.json";
@@ -13,6 +14,7 @@ import {
   ArticlesDataSchema,
   ExperienceDataSchema,
   FaqDataSchema,
+  GardenDataSchema,
   InterestsDataSchema,
   MetaDataSchema,
   PersonalDataSchema,
@@ -23,6 +25,7 @@ import {
   type ArticlesData,
   type ExperienceData,
   type FaqData,
+  type GardenData,
   type InterestsData,
   type MetaData,
   type PersonalData,
@@ -41,6 +44,7 @@ export type PortfolioData = {
   readonly personal: PersonalData;
   readonly interests: InterestsData;
   readonly faq: FaqData;
+  readonly garden: GardenData;
   readonly achievements: AchievementsData;
 };
 
@@ -61,6 +65,7 @@ export function getPortfolioData(): PortfolioData {
     personal: PersonalDataSchema.parse(rawPersonal),
     interests: InterestsDataSchema.parse(rawInterests),
     faq: FaqDataSchema.parse(rawFaq),
+    garden: GardenDataSchema.parse(rawGarden),
     achievements: AchievementsDataSchema.parse(rawAchievements),
   });
 

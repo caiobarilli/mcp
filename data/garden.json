@@ -1,0 +1,729 @@
+{
+  "topics": [
+    {
+      "id": "lavanda",
+      "order": "01",
+      "plant_name": {
+        "en": "Lavender",
+        "pt-br": "Lavanda"
+      },
+      "competency": {
+        "en": "PHP",
+        "pt-br": "PHP"
+      },
+      "keywords": [
+        "php",
+        "wordpress",
+        "codeigniter",
+        "mvc",
+        "mysql",
+        "wordcamp",
+        "php day",
+        "maujor",
+        "lavanda",
+        "lavender"
+      ],
+      "paragraphs": {
+        "en": [
+          "PHP is a general-purpose programming language widely used for server-side web development. With dynamic typing, support for object-oriented programming, explicit type declarations, and an established ecosystem, it enables developers to build everything from web applications and REST APIs to complex enterprise systems.",
+          "When I graduated from Senac in **2015**, I already had a solid foundation in object-oriented programming with Java and C#. PHP, however, was what opened the door to my professional career.",
+          "I started by building web systems with authentication, session management, and MySQL databases. At the time, MVC architecture sparked my interest in frameworks such as CodeIgniter and Laravel. I invested in books and further study to deepen my understanding of code organization, routing, and data persistence.",
+          "In **2016**, I expanded my experience with WordPress, exploring new possibilities within the PHP ecosystem.",
+          "My connection to the PHP ecosystem also involves active participation in the community. In **2025**, I attended WordCamp Brasil, held at UERJ, where I had the opportunity to follow talks and exchange experiences with professionals from the WordPress community, including Maujor, a landmark figure in Brazilian web development.",
+          "In **2026**, I attended PHP Day São Paulo, following discussions on the evolution of the language, artificial intelligence, and software engineering. These gatherings reinforce my admiration for open-source culture, knowledge sharing, and continuous learning.",
+          "PHP remains part of my toolkit to this day. I believe the value of a programming language lies in its ability to solve real problems when applied in the right context."
+        ],
+        "pt-br": [
+          "PHP é uma linguagem de programação de propósito geral, amplamente utilizada no desenvolvimento web do lado do servidor. Com tipagem dinâmica, suporte à orientação a objetos, recursos de tipagem explícita e um ecossistema consolidado, permite desenvolver desde aplicações web e APIs REST até sistemas corporativos complexos.",
+          "Quando me formei pelo Senac, em **2015**, já tinha uma boa base em programação orientada a objetos com Java e C#. Foi o PHP, porém, que abriu as portas para o mercado de trabalho.",
+          "Comecei desenvolvendo sistemas web com autenticação, gerenciamento de sessões e bancos de dados MySQL. Na época, a arquitetura MVC despertou meu interesse por frameworks como CodeIgniter e Laravel. Investi em livros e estudos para aprofundar meus conhecimentos em organização de código, roteamento e persistência de dados.",
+          "Em **2016**, ampliei minha experiência com WordPress, explorando novas possibilidades dentro do ecossistema PHP.",
+          "Minha relação com o ecossistema PHP também passa pela participação ativa na comunidade. Em **2025**, participei do WordCamp Brasil, realizado na UERJ, onde tive a oportunidade de acompanhar apresentações e trocar experiências com profissionais da comunidade WordPress, incluindo a presença de Maujor, referência histórica do desenvolvimento web brasileiro.",
+          "Em **2026**, participei do PHP Day São Paulo, acompanhando discussões sobre a evolução da linguagem, inteligência artificial e engenharia de software. Esses encontros reforçam minha admiração pela cultura open source, pelo compartilhamento de conhecimento e pelo aprendizado contínuo.",
+          "Até hoje, o PHP faz parte da minha caixa de ferramentas. Acredito que o valor de uma linguagem está na sua capacidade de resolver problemas reais, quando aplicada no contexto certo."
+        ]
+      }
+    },
+    {
+      "id": "girassol",
+      "order": "02",
+      "plant_name": {
+        "en": "Sunflower",
+        "pt-br": "Girassol"
+      },
+      "competency": {
+        "en": "JavaScript & TypeScript",
+        "pt-br": "JavaScript & TypeScript"
+      },
+      "keywords": [
+        "javascript",
+        "typescript",
+        "js",
+        "ts",
+        "nodejs",
+        "react",
+        "nextjs",
+        "nestjs",
+        "express",
+        "jquery",
+        "chatbot",
+        "girassol",
+        "sunflower"
+      ],
+      "paragraphs": {
+        "en": [
+          "JavaScript is a dynamically typed, multiparadigm programming language that supports object-oriented, functional, and asynchronous programming. With Node.js, its reach extended beyond the browser, enabling the development of APIs and full-stack applications. TypeScript builds on these capabilities with static typing, interfaces, and generics, making code safer and more predictable.",
+          "During my studies at Senac, I built a solid foundation in JavaScript, including learning from books to deepen my understanding of topics that were not always easy to find online.",
+          "JavaScript was the language I used to build my first lead-generation chatbots. They were simple compared with today's AI agents, but they already served their purpose: automating interactions and generating business opportunities.",
+          "jQuery was also a part of much of my professional journey. Even in **2024**, I was still using the library at a B2B SaaS company.",
+          "In **2020**, I decided to expand my knowledge beyond the PHP and Laravel ecosystem. I began studying React, and TypeScript naturally became part of my development practice. Over time, I adopted technologies such as Express.js, Next.js, and NestJS, broadening my work across both frontend and backend development.",
+          "Today, JavaScript and TypeScript are essential tools in my full-stack approach, allowing me to build interactive interfaces, APIs, and modern applications while respecting the needs of each project."
+        ],
+        "pt-br": [
+          "JavaScript é uma linguagem de programação multiparadigma, de tipagem dinâmica, com suporte à programação orientada a objetos, funcional e assíncrona. Com o Node.js, sua atuação ultrapassou os navegadores, permitindo o desenvolvimento de APIs e aplicações full stack. TypeScript amplia essas capacidades ao introduzir tipagem estática, interfaces e generics, proporcionando maior segurança e previsibilidade ao código.",
+          "Durante minha formação pelo Senac, construí uma base sólida em JavaScript, recorrendo inclusive a livros para aprofundar conhecimentos que nem sempre encontrava na internet.",
+          "Foi com JavaScript que desenvolvi meus primeiros chatbots para captura de leads. Eram simples quando comparados aos atuais agentes de inteligência artificial, mas já cumpriam seu propósito: automatizar interações e gerar oportunidades de negócio.",
+          "O jQuery também esteve presente em grande parte da minha trajetória profissional. Mesmo em **2024**, ainda utilizava essa biblioteca em uma empresa de SaaS B2B.",
+          "Em **2020**, decidi expandir meus conhecimentos para além do ecossistema PHP e Laravel. Comecei a estudar React e, naturalmente, TypeScript passou a fazer parte do meu desenvolvimento. Com o tempo, fui adotando tecnologias como Express.js, Next.js e NestJS, ampliando minha atuação tanto no frontend quanto no backend.",
+          "Hoje, JavaScript e TypeScript são ferramentas fundamentais na minha abordagem full stack, permitindo construir interfaces interativas, APIs e aplicações modernas, sempre respeitando as necessidades de cada projeto."
+        ]
+      }
+    },
+    {
+      "id": "rosa",
+      "order": "03",
+      "plant_name": {
+        "en": "Desert Rose",
+        "pt-br": "Rosa do Deserto"
+      },
+      "competency": {
+        "en": "Linux",
+        "pt-br": "Linux"
+      },
+      "keywords": [
+        "linux",
+        "debian",
+        "windows",
+        "digitalocean",
+        "aws",
+        "azure",
+        "homelab",
+        "servidor",
+        "server",
+        "rosa",
+        "desert rose"
+      ],
+      "paragraphs": {
+        "en": [
+          "Linux is an open-source kernel that serves as the foundation for various operating system distributions. Its architecture, stability, flexibility, and resource management capabilities make it a cornerstone of modern infrastructure, particularly in servers, containers, cloud computing, and DevOps environments.",
+          "Linux came into my career relatively late. For years, I developed exclusively on Windows, until I discovered Docker in **2018** and my relationship with infrastructure began to change. At the time, my computer had limited resources for running virtual machines.",
+          "In **2020**, when I joined a web software engineering company, I migrated my development environment to Linux along with the team. That change significantly accelerated my learning, bringing me closer to system administration, command-line tools, and server environments.",
+          "Over the years, I have used Linux in projects hosted on DigitalOcean, AWS, and Microsoft Azure, primarily with Debian-based distributions.",
+          "Today, I use Windows as my main operating system again, while maintaining Linux environments in cloud virtual machines and in my own homelab. This setup allows me to experiment with technologies, study infrastructure, and work across different environments without depending on a single operating system."
+        ],
+        "pt-br": [
+          "Linux é um kernel de código aberto que serve de base para diversas distribuições de sistemas operacionais. Sua arquitetura, estabilidade, flexibilidade e capacidade de gerenciamento de recursos fazem dele um dos principais pilares da infraestrutura moderna, especialmente em servidores, containers, computação em nuvem e ambientes DevOps.",
+          "O Linux chegou relativamente tarde à minha trajetória. Durante anos, desenvolvi exclusivamente em Windows, até que, em **2018**, conheci o Docker e minha relação com a infraestrutura começou a mudar. Na época, meu computador tinha recursos limitados para executar máquinas virtuais.",
+          "Em **2020**, quando ingressei em uma empresa de engenharia de software web, migrei meu ambiente de trabalho para Linux junto com a equipe. Essa mudança acelerou significativamente minha curva de aprendizado, aproximando-me da administração de sistemas, do terminal e dos ambientes de servidores.",
+          "Ao longo dos anos, utilizei Linux em projetos hospedados na DigitalOcean, AWS e Microsoft Azure, principalmente com distribuições da família Debian.",
+          "Atualmente, voltei a utilizar Windows como sistema operacional principal, mantendo ambientes Linux em máquinas virtuais na nuvem e no meu próprio homelab. Essa estrutura me permite experimentar tecnologias, estudar infraestrutura e trabalhar com diferentes ambientes sem depender de um único sistema operacional."
+        ]
+      }
+    },
+    {
+      "id": "orquidea",
+      "order": "04",
+      "plant_name": {
+        "en": "Orchid",
+        "pt-br": "Orquídea"
+      },
+      "competency": {
+        "en": "Frontend",
+        "pt-br": "Frontend"
+      },
+      "keywords": [
+        "frontend",
+        "html",
+        "css",
+        "ux",
+        "sass",
+        "gulp",
+        "bem",
+        "tailwind",
+        "styled components",
+        "storybook",
+        "react native",
+        "opendesign",
+        "orquidea",
+        "orchid"
+      ],
+      "paragraphs": {
+        "en": [
+          "Frontend is the software layer responsible for presentation and user interaction. Built on HTML, CSS, and JavaScript, it encompasses semantics, accessibility, responsiveness, performance, component architecture, and user experience (UX).",
+          "My frontend journey began in **1999**, back in the days of Windows 98. I learned HTML and JavaScript when CSS was not yet widely adopted and much of the visual presentation was built using HTML tags. I explored platforms such as MSN Pages, GeoCities, HPG (Home Page Grátis), and Kit.net, which shaped a generation of web developers, before moving on to creating blogs and templates for Blogger.",
+          "In **2012**, I joined the first cohort of Senac's Internet Systems Technology program, where I developed a solid foundation in CSS3 and JavaScript. By **2013**, during my first professional internship, I was already working with HTML5, Canvas, complex forms, and semantic markup.",
+          "Throughout my career, I explored tools and methodologies such as Sass, Gulp, and BEM. I have always been particularly drawn to CSS animations, deepening my knowledge through Maujor's books as well.",
+          "When React became part of my toolkit, my approach to CSS evolved too. I explored CSS-in-JS with Styled Components, utility-first styling with Tailwind CSS, and isolated component development with Storybook, emphasizing reuse, visual consistency, and maintainability.",
+          "In **2024**, I developed Next.js Tailwind Store, a personal e-commerce project built with Next.js 14, TypeScript, Tailwind CSS, and Redux Toolkit. The project includes 25 individually tested components using Jest and Testing Library, advanced routing, and a custom API backed by SQLite. I also expanded into mobile development with React Native.",
+          "Today, in a world where artificial intelligence makes interface creation easier, I believe originality has become an even greater differentiator. Having a website that looks just like so many others is like going out in a new shirt and finding several people wearing the very same one.",
+          "I currently use OpenDesign in a virtual machine and agentic workflows with Hermes, Skills, and MCP to create interfaces with their own visual identity. I choose the architecture and framework according to each project's complexity, while also valuing the simplicity and portability of HTML, CSS, and JavaScript.",
+          "This portfolio is an example of that philosophy: technology, creativity, and personality working together."
+        ],
+        "pt-br": [
+          "Frontend é a camada de software responsável pela apresentação e interação com o usuário. Fundamentado em HTML, CSS e JavaScript, envolve semântica, acessibilidade, responsividade, performance, arquitetura de componentes e experiência do usuário (UX).",
+          "Minha história com o frontend começou em **1999**, ainda no Windows 98. Aprendi HTML e JavaScript em uma época em que o CSS era pouco difundido e grande parte da apresentação visual era construída com tags HTML. Passei por plataformas como MSN Pages, GeoCities, HPG (Home Page Grátis) e Kit.net, que marcaram uma geração de desenvolvedores na internet, chegando posteriormente à criação de blogs e templates para o Blogger.",
+          "Em **2012**, ingressei na primeira turma de Tecnologia em Sistemas para Internet do Senac, onde desenvolvi uma base sólida em CSS3 e JavaScript. Já em **2013**, durante meu primeiro estágio profissional, trabalhava com HTML5, Canvas, formulários complexos e semântica.",
+          "Ao longo da carreira, explorei ferramentas e metodologias como Sass, Gulp e BEM. Sempre tive uma admiração especial pelas animações em CSS, aprofundando meus conhecimentos também através dos livros de Maujor.",
+          "Com a chegada do React ao meu repertório, minha maneira de trabalhar com CSS também evoluiu. Passei a explorar abordagens como CSS-in-JS com Styled Components, estilização orientada a utilitários com Tailwind CSS e desenvolvimento isolado de componentes com Storybook, valorizando a reutilização, a consistência visual e a manutenção das interfaces.",
+          "Em **2024**, desenvolvi o Next.js Tailwind Store, um projeto pessoal de e-commerce construído com Next.js 14, TypeScript, Tailwind CSS e Redux Toolkit. O projeto reúne 25 componentes com testes individuais utilizando Jest e Testing Library, além de rotas avançadas e uma API própria sobre SQLite. Também ampliei minha atuação para o desenvolvimento mobile com React Native.",
+          "Hoje, em um mundo onde a inteligência artificial facilita a criação de interfaces, acredito que a originalidade se tornou um diferencial ainda maior. Ter um site igual a tantos outros é como sair com uma camisa nova e encontrar várias pessoas vestindo a mesma.",
+          "Atualmente, utilizo OpenDesign em uma máquina virtual e workflows agênticos com Hermes, Skills e MCP para criar interfaces com identidade visual própria. Escolho a arquitetura e o framework conforme a complexidade de cada projeto, valorizando também a simplicidade e a portabilidade do HTML, CSS e JavaScript.",
+          "Este portfólio é um exemplo dessa filosofia: tecnologia, criatividade e personalidade trabalhando juntas."
+        ]
+      }
+    },
+    {
+      "id": "tomate",
+      "order": "05",
+      "plant_name": {
+        "en": "Cherry Tomato",
+        "pt-br": "Tomate-cereja"
+      },
+      "competency": {
+        "en": "Cloud Computing & Virtualization",
+        "pt-br": "Cloud Computing & Virtualização"
+      },
+      "keywords": [
+        "cloud",
+        "virtualizacao",
+        "virtualization",
+        "aws",
+        "devops",
+        "vmware",
+        "fiap",
+        "mba",
+        "homelab",
+        "tomate",
+        "cherry tomato"
+      ],
+      "paragraphs": {
+        "en": [
+          "Cloud computing is a model for delivering computing resources on demand, including servers, storage, networks, and managed services. Virtualization uses hypervisors to run isolated environments on the same physical infrastructure, providing flexibility, scalability, and more efficient resource utilization.",
+          "In **2019**, while working as a mid-level frontend developer at a digital communication agency, I was already using AWS to deploy websites and applications built with WordPress and Laravel.",
+          "In **2020**, at a web software engineering company, I gained exposure to delivery pipelines through GitLab CI/CD and staging environments, where I made changes directly on servers when necessary.",
+          "It was in **2024**, when I joined a B2B SaaS company, that the world of DevOps truly captured my interest. The company offers a platform that simplifies provisioning and managing servers and web applications across different cloud providers.",
+          "Through that experience, I came to understand DevOps not simply as a set of tools, but as a culture of collaboration, automation, shared responsibility, and continuous improvement, bringing development and operations together throughout the software lifecycle.",
+          "In **2026**, I completed my MBA in DevOps, Automation & Cloud Strategy at FIAP with excellent academic results. I deepened my knowledge of infrastructure as code, VMware virtualization, virtual networking, cloud architecture, and AWS certification topics. I realized that deploying an application was only the tip of a much larger iceberg.",
+          "This evolution also found its way into independent professional projects. One example is the infrastructure I developed for an agribusiness digital portal using Terraform, AWS EC2, EBS, S3, and Cloudflare, with reproducible production and staging environments and automated backup routines.",
+          "Today, I maintain my own homelab, where I use virtual machines to experiment with architectures, simulate infrastructure scenarios, and validate solutions before applying them in other environments.",
+          "My approach is to understand the fundamentals of infrastructure beyond the specifics of any one provider. Tools may change, but engineering principles endure."
+        ],
+        "pt-br": [
+          "Cloud Computing é um modelo de disponibilização de recursos computacionais sob demanda, abrangendo servidores, armazenamento, redes e serviços gerenciados. A virtualização, por meio de hypervisors, permite executar ambientes isolados sobre uma mesma infraestrutura física, proporcionando flexibilidade, escalabilidade e melhor aproveitamento dos recursos.",
+          "Em **2019**, atuando como desenvolvedor Frontend Pleno em uma agência de comunicação digital, já utilizava a AWS para publicar sites e aplicações desenvolvidas com WordPress e Laravel.",
+          "Em **2020**, em uma empresa de engenharia de software web, tive contato com pipelines de entrega através do GitLab CI/CD e com ambientes de homologação, nos quais realizava intervenções diretamente nos servidores quando necessário.",
+          "Foi em **2024**, ao ingressar em uma empresa de SaaS B2B, que o universo DevOps realmente despertou meu interesse. A empresa oferece uma plataforma que simplifica o provisionamento e o gerenciamento de servidores e aplicações web em diferentes provedores de nuvem.",
+          "Com essa experiência, passei a compreender DevOps não apenas como um conjunto de ferramentas, mas como uma cultura de colaboração, automação, responsabilidade compartilhada e melhoria contínua, aproximando desenvolvimento e operações durante todo o ciclo de vida do software.",
+          "Em **2026**, concluí meu MBA em DevOps, Automation & Cloud Strategy pela FIAP com excelentes resultados acadêmicos. Aprofundei meus conhecimentos em infraestrutura como código, virtualização com VMware, redes virtuais, arquitetura em nuvem e estudos voltados às certificações AWS. Percebi que publicar uma aplicação era apenas a ponta de um enorme iceberg.",
+          "Essa evolução também encontrou espaço em projetos profissionais independentes. Um exemplo é a infraestrutura desenvolvida para um portal digital do agronegócio, utilizando Terraform, AWS EC2, EBS, S3 e Cloudflare, com ambientes de produção e homologação reproduzíveis e rotinas automatizadas de backup.",
+          "Atualmente, mantenho meu próprio homelab, onde utilizo máquinas virtuais para experimentar arquiteturas, simular cenários de infraestrutura e validar soluções antes de aplicá-las em outros ambientes.",
+          "Minha visão é compreender os fundamentos da infraestrutura além das particularidades de cada provedor. As ferramentas podem mudar, mas os princípios de engenharia permanecem."
+        ]
+      }
+    },
+    {
+      "id": "coleus",
+      "order": "06",
+      "plant_name": {
+        "en": "Blue Coleus",
+        "pt-br": "Coleus azul"
+      },
+      "competency": {
+        "en": "Containers & Orchestration",
+        "pt-br": "Containers & Orquestração"
+      },
+      "keywords": [
+        "containers",
+        "docker",
+        "orquestracao",
+        "orchestration",
+        "hyper-v",
+        "debian",
+        "gpu",
+        "phparrot",
+        "whisper",
+        "trivy",
+        "sbom",
+        "coleus",
+        "blue coleus"
+      ],
+      "paragraphs": {
+        "en": [
+          "Containers are isolated environments that encapsulate applications and their dependencies while sharing the operating system kernel. Technologies such as Docker provide portability, standardization, and reproducibility. Orchestration extends these capabilities by managing services, networks, scalability, and availability across distributed applications.",
+          "My first encounter with Docker was in **2018**, marking a significant shift in the way I developed software. Working with isolated environments without having to install every dependency directly on the operating system opened new possibilities for my development practice.",
+          "In **2020**, during my time at a web software engineering company, Docker became part of my professional routine as I worked with development environments for Laravel and Vue.js applications.",
+          "As my DevOps experience matured, I came to understand containers as part of a broader architecture involving networks, volumes, communication between services, security, and automation.",
+          "In **2026**, I documented the construction of my homelab, combining Hyper-V virtualization, Debian, virtual networks, and local artificial intelligence with GPU processing. The lab became an experimental environment for understanding the fundamentals of modern infrastructure in practice.",
+          "One example of this evolution is PHParrot, a personal language-learning project that uses isolated containers for audio processing with Whisper and integration with local artificial intelligence. Its infrastructure combines Docker and Terraform, with images pinned by digest, vulnerability scanning with Trivy, and SBOM generation for dependency traceability.",
+          "Today, I consider containerization an essential tool for bringing development and operations together. My goal goes beyond putting applications into containers: I aim to build reproducible, secure, and well-organized environments while understanding each service's responsibilities and boundaries."
+        ],
+        "pt-br": [
+          "Containers são ambientes isolados que encapsulam aplicações e suas dependências, compartilhando o kernel do sistema operacional. Tecnologias como Docker proporcionam portabilidade, padronização e reprodutibilidade. A orquestração amplia essas capacidades, permitindo gerenciar serviços, redes, escalabilidade e disponibilidade de aplicações distribuídas.",
+          "Meu primeiro contato com Docker aconteceu em **2018**, marcando uma mudança significativa na maneira como desenvolvia software. A possibilidade de trabalhar com ambientes isolados, sem precisar instalar todas as dependências diretamente no sistema operacional, abriu novas perspectivas para meu desenvolvimento.",
+          "Em **2020**, durante minha passagem por uma empresa de engenharia de software web, Docker passou a integrar minha rotina profissional, trabalhando com ambientes de desenvolvimento de aplicações Laravel e Vue.js.",
+          "Com o amadurecimento da minha experiência em DevOps, passei a compreender os containers como parte de uma arquitetura maior, envolvendo redes, volumes, comunicação entre serviços, segurança e automação.",
+          "Em **2026**, documentei a construção do meu homelab, integrando virtualização com Hyper-V, Debian, redes virtuais e inteligência artificial local com processamento por GPU. O laboratório tornou-se um ambiente de experimentação para compreender, na prática, os fundamentos da infraestrutura moderna.",
+          "Um exemplo dessa evolução é o PHParrot, projeto pessoal de aprendizado de idiomas que utiliza containers isolados para processamento de áudio com Whisper e integração com inteligência artificial local. Sua infraestrutura combina Docker e Terraform, com imagens fixadas por digest, análise de vulnerabilidades com Trivy e geração de SBOM para rastreabilidade das dependências.",
+          "Hoje, considero a conteinerização uma ferramenta fundamental para aproximar desenvolvimento e operações. Meu objetivo vai além de colocar aplicações em containers: busco construir ambientes reproduzíveis, seguros e organizados, compreendendo as responsabilidades e os limites de cada serviço."
+        ]
+      }
+    },
+    {
+      "id": "bromelia",
+      "order": "07",
+      "plant_name": {
+        "en": "Bromeliad",
+        "pt-br": "Bromélia"
+      },
+      "competency": {
+        "en": "Terraform & Infrastructure as Code",
+        "pt-br": "Terraform & Infraestrutura como Código"
+      },
+      "keywords": [
+        "terraform",
+        "iac",
+        "hcl",
+        "infraestrutura como codigo",
+        "infrastructure as code",
+        "ec2",
+        "ebs",
+        "s3",
+        "cloudflare",
+        "backup",
+        "bromelia",
+        "bromeliad"
+      ],
+      "paragraphs": {
+        "en": [
+          "Infrastructure as Code (IaC) is an approach to defining, provisioning, and managing infrastructure resources through version-controlled code. Terraform uses the declarative HashiCorp Configuration Language (HCL) to manage dependencies, plan changes, and track the state of resources across different infrastructure providers.",
+          "During my DevOps, Automation & Cloud Strategy program at FIAP, I deepened my knowledge of infrastructure as code and came to understand the importance of building reproducible, predictable environments that do not rely on manual configuration.",
+          "A practical example of this approach is the project I developed for an agribusiness digital portal, a client I worked with between **2022 and 2025**.",
+          "Using Terraform and AWS, I built infrastructure with EC2 instances, persistent EBS volumes, Elastic IP, security groups, and S3 storage. I organized production and staging environments around the same infrastructure definition, using encrypted remote state and automated backup routines. Deployment was integrated with Cloudflare for DNS and SSL management.",
+          "One of the key architectural decisions was to make the infrastructure rebuildable. Instead of relying on manual server configuration, resources were defined and versioned as code while preserving essential application data.",
+          "Today, I approach infrastructure as code with the same responsibility I bring to software development. Version control, review, documentation, and reproducibility are principles that should also be present in the infrastructure layer.",
+          "More than automating server provisioning, working with IaC means making infrastructure an integral part of software engineering."
+        ],
+        "pt-br": [
+          "Infraestrutura como Código (IaC) é uma abordagem que permite definir, provisionar e gerenciar recursos de infraestrutura por meio de código versionável. O Terraform utiliza a linguagem declarativa HCL (HashiCorp Configuration Language), permitindo gerenciar dependências, planejar alterações e controlar o estado dos recursos em diferentes provedores de infraestrutura.",
+          "Durante minha formação em DevOps, Automation & Cloud Strategy pela FIAP, aprofundei meus conhecimentos em infraestrutura como código e compreendi a importância de construir ambientes reproduzíveis, previsíveis e independentes de configurações manuais.",
+          "Um exemplo prático dessa abordagem está no projeto que desenvolvi para um portal digital do agronegócio, cliente que acompanhei entre **2022 e 2025**.",
+          "Utilizando Terraform e AWS, construí uma infraestrutura com instâncias EC2, volumes EBS persistentes, Elastic IP, grupos de segurança e armazenamento S3. Organizei os ambientes de produção e homologação a partir da mesma definição de infraestrutura, utilizando estado remoto criptografado e rotinas automatizadas de backup. A publicação foi integrada ao Cloudflare para gerenciamento de DNS e SSL.",
+          "Uma das principais decisões de arquitetura foi tornar a infraestrutura reconstruível. Em vez de depender de configurações realizadas manualmente nos servidores, os recursos passaram a ser definidos e versionados como código, preservando os dados essenciais da aplicação.",
+          "Hoje, enxergo a infraestrutura como código com a mesma responsabilidade que dedico ao desenvolvimento de software. Versionamento, revisão, documentação e reprodutibilidade são princípios que devem estar presentes também na camada de infraestrutura.",
+          "Mais do que automatizar o provisionamento de servidores, trabalhar com IaC significa transformar a infraestrutura em parte integrante da engenharia de software."
+        ]
+      }
+    },
+    {
+      "id": "morango",
+      "order": "08",
+      "plant_name": {
+        "en": "Strawberry Plant",
+        "pt-br": "Morangueiro"
+      },
+      "competency": {
+        "en": "Laravel & Backend Development",
+        "pt-br": "Laravel & Desenvolvimento Backend"
+      },
+      "keywords": [
+        "laravel",
+        "backend",
+        "php",
+        "eloquent",
+        "keeptask",
+        "phparrot",
+        "larust",
+        "laravel rust",
+        "taylor otwell",
+        "nuno maduro",
+        "laravel day",
+        "morango",
+        "morangueiro",
+        "strawberry"
+      ],
+      "paragraphs": {
+        "en": [
+          "Laravel is an open-source framework created by Taylor Otwell, originally developed for PHP. Its architecture combines the MVC pattern with features such as the Service Container, dependency injection, Eloquent ORM, migrations, middleware, events, queues, and automated testing. Its ecosystem supports productivity without sacrificing code organization, quality, or the ability of software to evolve.",
+          "My journey with Laravel began in **2015**, when versions 5.0 and 5.1 were released, the latter being the first long-term support (LTS) version. Having recently graduated from Senac, I found in the framework an elegant way to apply the object-oriented programming and MVC architecture concepts I had learned during my studies.",
+          "Over the years, Laravel became one of the main tools in my professional journey, accompanying me across different companies, independent projects, and engineering challenges.",
+          "Between **2024 and 2026**, at a B2B SaaS company, I developed Keeptask, a platform that consolidated my experience in backend development, REST APIs, asynchronous processing with Redis and Horizon, notifications, webhooks, external integrations, and process automation. The project also marked my evolution in using AI agents during software development.",
+          "In **2026**, I developed PHParrot, a personal language-learning project integrating Laravel, local audio processing with Whisper, and artificial intelligence. The project reflects my commitment to architecture, privacy, reproducible infrastructure, and software quality, with hundreds of automated tests using Pest and JavaScript, as well as static analysis with Larastan at its highest level.",
+          "My admiration for Laravel also goes beyond code. I had the opportunity to attend Laravel Day SP, watch a special message from Taylor Otwell for the event, and meet Nuno Maduro in person, a professional I admire for his contributions to the PHP ecosystem and the open-source community.",
+          "In December **2026**, Taylor Otwell introduced Laravel Rust, bringing the framework's philosophy and conventions to a language known for its performance and memory safety, in a landscape increasingly influenced by agentic software engineering.",
+          "Inspired by this evolution, I started my latest personal project, LaRust Piano, which combines Laravel Rust, music processing, MIDI, sound synthesis, visual rendering, and DevSecOps practices. The project remains in development and represents a new stage of my learning and experimentation journey.",
+          "After more than a decade following this ecosystem, I still admire the philosophy that made Laravel special: elegant code, developer experience, and the ability to turn complex ideas into well-structured solutions.",
+          "More than a framework, Laravel represents an important part of my story as a software engineer."
+        ],
+        "pt-br": [
+          "Laravel é um framework de código aberto criado por Taylor Otwell, originalmente desenvolvido para PHP. Sua arquitetura combina o padrão MVC com recursos como Service Container, injeção de dependências, ORM Eloquent, migrations, middlewares, eventos, filas e testes automatizados. Seu ecossistema proporciona produtividade sem abrir mão da organização, da qualidade e da evolução do software.",
+          "Minha história com Laravel começou em **2015**, época em que foram lançadas as versões 5.0 e 5.1, sendo esta última a primeira versão com suporte de longo prazo (LTS). Recém-formado pelo Senac, encontrei no framework uma maneira elegante de aplicar os conceitos de orientação a objetos e arquitetura MVC que havia aprendido durante minha formação.",
+          "Ao longo dos anos, Laravel tornou-se uma das principais ferramentas da minha trajetória profissional, acompanhando-me em diferentes empresas, projetos independentes e desafios de engenharia.",
+          "Entre **2024 e 2026**, em uma empresa de SaaS B2B, desenvolvi o Keeptask, uma plataforma que consolidou minha experiência com desenvolvimento backend, APIs REST, processamento assíncrono com Redis e Horizon, notificações, webhooks, integrações externas e automação de processos. O projeto também marcou minha evolução na utilização de agentes de inteligência artificial durante o desenvolvimento de software.",
+          "Em **2026**, desenvolvi o PHParrot, um projeto autoral de aprendizado de idiomas que integra Laravel, processamento local de áudio com Whisper e inteligência artificial. O projeto demonstra minha preocupação com arquitetura, privacidade, infraestrutura reproduzível e qualidade de software, reunindo centenas de testes automatizados com Pest e JavaScript, além de análise estática com Larastan em seu nível máximo.",
+          "Minha admiração pelo Laravel também vai além do código. Tive a oportunidade de participar do Laravel Day SP, acompanhar uma mensagem especial de Taylor Otwell para o evento e conhecer pessoalmente Nuno Maduro, um profissional que admiro por suas contribuições ao ecossistema PHP e à comunidade open source.",
+          "Em dezembro de **2026**, Taylor Otwell apresentou o Laravel Rust, levando a filosofia e as convenções do framework para uma linguagem reconhecida por sua performance e segurança de memória, em um cenário cada vez mais influenciado pela engenharia de software com agentes de IA.",
+          "Motivado por essa evolução, iniciei meu mais recente projeto autoral, o LaRust Piano, que combina Laravel Rust, processamento musical, MIDI, síntese sonora, renderização visual e práticas de DevSecOps. O projeto permanece em desenvolvimento e representa uma nova etapa da minha jornada de aprendizado e experimentação.",
+          "Depois de mais de uma década acompanhando esse ecossistema, continuo admirando a filosofia que tornou Laravel especial: a elegância do código, a experiência do desenvolvedor e a capacidade de transformar ideias complexas em soluções bem estruturadas.",
+          "Mais do que um framework, Laravel representa uma parte importante da minha história como engenheiro de software."
+        ]
+      }
+    },
+    {
+      "id": "bordo",
+      "order": "09",
+      "plant_name": {
+        "en": "Burgundy Coleus",
+        "pt-br": "Coleus bordô"
+      },
+      "competency": {
+        "en": "Databases & Caching",
+        "pt-br": "Bancos de Dados & Cache"
+      },
+      "keywords": [
+        "bancos de dados",
+        "databases",
+        "cache",
+        "caching",
+        "sql",
+        "mysql",
+        "mariadb",
+        "postgresql",
+        "sqlite",
+        "mongodb",
+        "redis",
+        "horizon",
+        "lakehouse",
+        "medallion",
+        "dbt",
+        "trino",
+        "minio",
+        "prefect",
+        "info4all",
+        "bordo",
+        "burgundy coleus"
+      ],
+      "paragraphs": {
+        "en": [
+          "Databases are systems responsible for storing, organizing, maintaining the integrity of, and retrieving information. The relational model uses SQL, normalization, indexes, and transactions, while NoSQL databases offer different persistence strategies. Technologies such as Redis complement this ecosystem with in-memory data structures, caching, and support for asynchronous processing.",
+          "My journey with databases began in **2011** at Impacta, where I studied Java and Microsoft SQL Server. During my studies at Senac, I deepened my knowledge of SQL, relational modeling, and normalization, supplementing my learning with references such as C. J. Date's An Introduction to Database Systems.",
+          "During my work with C# and .NET, I used SQL Server. As PHP entered my professional life, I began working extensively with MySQL and MariaDB, the latter being one of my favorite relational databases.",
+          "In **2020**, during my time at a web software engineering company, I first encountered Redis, broadening my knowledge beyond relational databases and exploring the possibilities of in-memory storage and caching strategies for application optimization.",
+          "Expanding my knowledge into the JavaScript and TypeScript ecosystem also brought new experiences with SQLite, MongoDB, and PostgreSQL, broadening my understanding of different persistence models and their applications.",
+          "Between **2024 and 2026**, at a B2B SaaS company, I deepened my experience with Redis and Laravel Horizon, using queues and workers for asynchronous processing, notifications, webhooks, and automation, decoupling tasks from the application's main execution flow.",
+          "In **2026**, during my MBA at FIAP, I explored an even broader field: data engineering. In Info4All, a team project developed for a challenge proposed by a company in the accounting sector, we worked with an open-source Data Lakehouse architecture integrated with AI agents.",
+          "The architecture used the Medallion model, with Bronze, Silver, and Gold layers, dbt transformations, and dimensional modeling with fact and dimension tables. MinIO handled storage, Hive Metastore served as the metadata catalog, Trino handled distributed queries, and Prefect orchestrated data workflows, all in Docker-based environments.",
+          "This experience broadened my perspective on how data can be transformed into knowledge and made available through AI-powered conversational interfaces.",
+          "Today, I believe that choosing a data technology requires considering the nature of the information, access patterns, consistency, performance, and operational costs. There is no perfect database for every problem, but there are sound architectural decisions for each context."
+        ],
+        "pt-br": [
+          "Bancos de dados são sistemas responsáveis pelo armazenamento, organização, integridade e recuperação de informações. O modelo relacional utiliza SQL, normalização, índices e transações, enquanto bancos NoSQL oferecem diferentes estratégias de persistência. Tecnologias como Redis complementam esse ecossistema com estruturas de dados em memória, cache e suporte ao processamento assíncrono.",
+          "Minha história com bancos de dados começou em **2011**, na Impacta, onde estudei Java e Microsoft SQL Server. Durante minha formação pelo Senac, aprofundei os fundamentos de SQL, modelagem relacional e normalização, complementando meus estudos com referências como o livro Introdução a Sistemas de Bancos de Dados, de C. J. Date.",
+          "Durante minhas experiências com C# e .NET, utilizei SQL Server. Com a chegada do PHP à minha trajetória profissional, passei a trabalhar intensamente com MySQL e MariaDB, sendo este último um dos meus bancos relacionais favoritos.",
+          "Em **2020**, durante minha passagem por uma empresa de engenharia de software web, tive meu primeiro contato com Redis, ampliando meus conhecimentos para além dos bancos relacionais e conhecendo as possibilidades do armazenamento em memória e das estratégias de cache para otimização de aplicações.",
+          "A expansão dos meus conhecimentos para o ecossistema JavaScript e TypeScript também trouxe novas experiências com SQLite, MongoDB e PostgreSQL, ampliando minha compreensão sobre diferentes modelos de persistência e suas aplicações.",
+          "Entre **2024 e 2026**, em uma empresa de SaaS B2B, aprofundei minha experiência com Redis e Laravel Horizon, utilizando filas e workers para processamento assíncrono, notificações, webhooks e automações, desacoplando tarefas da execução principal da aplicação.",
+          "Em **2026**, durante meu MBA pela FIAP, explorei um universo ainda mais amplo: a engenharia de dados. No projeto Info4All, desenvolvido em equipe para um desafio proposto por uma empresa do setor contábil, trabalhamos com uma arquitetura Data Lakehouse open source integrada a agentes de inteligência artificial.",
+          "A arquitetura utilizava o modelo Medallion, com camadas Bronze, Silver e Gold, transformações em dbt e modelagem dimensional com tabelas de fatos e dimensões. MinIO era responsável pelo armazenamento, Hive Metastore pelo catálogo de metadados, Trino pelas consultas distribuídas e Prefect pela orquestração dos fluxos de dados, em ambientes conteinerizados com Docker.",
+          "Essa experiência ampliou minha visão sobre como os dados podem ser transformados em conhecimento e disponibilizados através de interfaces conversacionais com inteligência artificial.",
+          "Hoje, acredito que a escolha de uma tecnologia de dados deve considerar a natureza das informações, os padrões de acesso, a consistência, a performance e os custos operacionais. Não existe um banco de dados perfeito para todos os problemas, mas existem boas decisões de arquitetura para cada contexto."
+        ]
+      }
+    },
+    {
+      "id": "monstera",
+      "order": "10",
+      "plant_name": {
+        "en": "Monstera",
+        "pt-br": "Costela-de-adão"
+      },
+      "competency": {
+        "en": "Software Architecture",
+        "pt-br": "Arquitetura de Software"
+      },
+      "keywords": [
+        "arquitetura",
+        "architecture",
+        "solid",
+        "clean code",
+        "clean architecture",
+        "ddd",
+        "tdd",
+        "cqrs",
+        "event sourcing",
+        "design patterns",
+        "soap",
+        "rest",
+        "monstera",
+        "costela-de-adao"
+      ],
+      "paragraphs": {
+        "en": [
+          "Software architecture is the discipline of defining a system's structure, components, responsibilities, and communication mechanisms. It involves principles such as SOLID, separation of concerns, loose coupling, high cohesion, and design patterns, taking scalability, security, performance, and maintainability into account.",
+          "My first encounter with object-oriented programming was in **2011**, during a Java course at Impacta. During my studies at Senac, I deepened these foundations through different programming languages and paradigms.",
+          "Throughout my career, I have witnessed many transformations in software engineering. I experienced a time when system integrations relied heavily on SOAP and XML, followed the widespread adoption of REST APIs, the evolution from monolithic architectures to distributed systems, and, more recently, the emergence of agentic architectures.",
+          "Technologies evolve, new challenges emerge, and architectural patterns change to meet the needs of each generation.",
+          "After the pandemic, I sought to deepen my architectural perspective through Rodrigo Branas's Clean Code and Clean Architecture course. I explored concepts such as SOLID, refactoring, TDD, Domain-Driven Design (DDD), design patterns, Event Sourcing, CQRS, and Clean Architecture.",
+          "Today, in the age of artificial intelligence, these fundamentals have become even more important. The capacity to generate code has grown exponentially, but responsibility for architectural decisions remains human.",
+          "I organize my agentic workflows into distinct stages of planning, architecture, implementation, interface development, testing, performance analysis, auditing, and security. Each stage has clearly defined responsibilities and its own quality criteria.",
+          "Artificial intelligence has expanded my execution capabilities, but the fundamentals of software engineering guide my decisions.",
+          "I believe that being a good technology professional means understanding the evolution of engineering, adapting to change, and distinguishing passing trends from principles that remain relevant.",
+          "Good architecture is not the one that uses the most technologies or patterns, but the one that solves the problem with elegance, efficiency, and the appropriate level of complexity for its context."
+        ],
+        "pt-br": [
+          "Arquitetura de Software é a disciplina responsável por definir a estrutura de um sistema, seus componentes, responsabilidades e mecanismos de comunicação. Envolve princípios como SOLID, separação de responsabilidades, baixo acoplamento, alta coesão e padrões de projeto, considerando aspectos como escalabilidade, segurança, performance e manutenibilidade.",
+          "Meu primeiro contato com a programação orientada a objetos aconteceu em **2011**, durante o curso de Java na Impacta. Durante minha formação pelo Senac, aprofundei esses fundamentos com diferentes linguagens e paradigmas de programação.",
+          "Ao longo da minha trajetória, acompanhei diversas transformações na engenharia de software. Vivenciei uma época em que integrações entre sistemas dependiam fortemente de SOAP e XML, acompanhei a popularização das APIs REST, a evolução das arquiteturas monolíticas para sistemas distribuídos e, mais recentemente, a chegada das arquiteturas agênticas.",
+          "As tecnologias evoluem, novos desafios surgem e os padrões arquiteturais também se transformam para atender às necessidades de cada geração.",
+          "Após a pandemia, busquei aprofundar minha visão arquitetural através do curso Clean Code e Clean Architecture, de Rodrigo Branas. Explorei conceitos como SOLID, refatoração, TDD, Domain-Driven Design (DDD), Design Patterns, Event Sourcing, CQRS e Clean Architecture.",
+          "Atualmente, na era da inteligência artificial, esses fundamentos ganharam uma dimensão ainda mais importante. A capacidade de gerar código aumentou exponencialmente, mas a responsabilidade pelas decisões arquiteturais continua sendo humana.",
+          "Organizo meus workflows agênticos em etapas distintas de planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria e segurança. Cada etapa possui responsabilidades bem definidas e critérios próprios de qualidade.",
+          "A inteligência artificial ampliou minha capacidade de execução, mas são os fundamentos da engenharia de software que orientam minhas decisões.",
+          "Acredito que ser um bom profissional de tecnologia significa compreender a evolução da engenharia, adaptar-se às mudanças e saber distinguir tendências passageiras de princípios que permanecem relevantes.",
+          "Uma boa arquitetura não é aquela que utiliza mais tecnologias ou padrões, mas aquela que resolve o problema com elegância, eficiência e a complexidade adequada ao seu contexto."
+        ]
+      }
+    },
+    {
+      "id": "oregano",
+      "order": "11",
+      "plant_name": {
+        "en": "Oregano",
+        "pt-br": "Orégano"
+      },
+      "competency": {
+        "en": "APIs & Integrations",
+        "pt-br": "APIs & Integrações"
+      },
+      "keywords": [
+        "api",
+        "apis",
+        "integracoes",
+        "integrations",
+        "rest",
+        "graphql",
+        "webhooks",
+        "websockets",
+        "sanctum",
+        "hmac",
+        "zapier",
+        "google calendar",
+        "reverb",
+        "pagar.me",
+        "mcp",
+        "oregano"
+      ],
+      "paragraphs": {
+        "en": [
+          "APIs (Application Programming Interfaces) are interfaces that enable communication between systems, applications, and services through well-defined contracts. Approaches such as REST, GraphQL, webhooks, and WebSockets address different integration needs, involving authentication, authorization, versioning, interoperability, and security.",
+          "In **2016**, while working as a frontend developer, I was already consuming APIs and integrating with backend services. At that time, my responsibility was to turn data provided by services into functional, interactive interfaces.",
+          "As I evolved into a full-stack developer, I began not only consuming APIs but also designing and developing them, understanding the challenges on both sides of the communication.",
+          "In **2025**, I contributed to the development of the open-source Pagar.me Laravel package, published on Packagist under the MIT license. The package provides a reusable integration layer for the Pagar.me payments API, covering customers, charges, orders, recipients, subscriptions, and receivables advances.",
+          "In **2026**, while developing Keeptask at a B2B SaaS company, I consolidated my experience in building more complex APIs. I developed a versioned REST API with authentication and scoped permissions through Laravel Sanctum, HMAC-signed webhooks, integrations with Zapier and Google Calendar, and real-time communication using Laravel Reverb.",
+          "The same API serves native iOS and Android applications, centralizing business rules on the server and preserving consistency across platforms.",
+          "Today, I am following a new evolution in integrations through the Model Context Protocol (MCP), which enables AI agents to connect to tools, services, and information sources in a standardized way.",
+          "I believe the true value of APIs lies in their ability to connect solutions, eliminate manual processes, and allow distinct systems to work together. A well-designed integration does more than transport data: it expands what a business can achieve."
+        ],
+        "pt-br": [
+          "APIs (Application Programming Interfaces) são interfaces que permitem a comunicação entre sistemas, aplicações e serviços por meio de contratos bem definidos. Abordagens como REST, GraphQL, Webhooks e WebSockets atendem a diferentes necessidades de integração, envolvendo autenticação, autorização, versionamento, interoperabilidade e segurança.",
+          "Em **2016**, atuando como desenvolvedor frontend, já consumia APIs e realizava integrações com o backend. Naquele momento, minha responsabilidade era transformar os dados disponibilizados pelos serviços em interfaces funcionais e interativas.",
+          "Com minha evolução como desenvolvedor Full Stack, passei não apenas a consumir APIs, mas também a projetá-las e desenvolvê-las, compreendendo os desafios presentes nos dois lados da comunicação.",
+          "Em **2025**, participei do desenvolvimento do pacote open source Pagar.me Laravel, publicado no Packagist sob licença MIT. O pacote disponibiliza uma camada de integração reutilizável com a API de pagamentos do Pagar.me, abrangendo clientes, cobranças, pedidos, recebedores, assinaturas e antecipação de recebíveis.",
+          "Em **2026**, com o desenvolvimento do Keeptask em uma empresa de SaaS B2B, consolidei minha experiência na construção de APIs mais complexas. Desenvolvi uma API REST versionada, com autenticação e permissões por escopo através do Laravel Sanctum, webhooks assinados com HMAC, integrações com Zapier e Google Calendar, além de comunicação em tempo real com Laravel Reverb.",
+          "A mesma API atende às aplicações móveis nativas para iOS e Android, centralizando as regras de negócio no servidor e preservando a consistência entre diferentes plataformas.",
+          "Atualmente, acompanho uma nova evolução das integrações com o Model Context Protocol (MCP), que possibilita conectar agentes de inteligência artificial a ferramentas, serviços e fontes de informação de maneira padronizada.",
+          "Acredito que o verdadeiro valor das APIs está na capacidade de conectar soluções, eliminar processos manuais e permitir que sistemas distintos trabalhem em conjunto. Uma integração bem projetada não apenas transporta dados: ela amplia as possibilidades de um negócio."
+        ]
+      }
+    },
+    {
+      "id": "salvia",
+      "order": "12",
+      "plant_name": {
+        "en": "Sage",
+        "pt-br": "Sálvia"
+      },
+      "competency": {
+        "en": "Software Quality & Testing",
+        "pt-br": "Qualidade de Software & Testes"
+      },
+      "keywords": [
+        "qualidade",
+        "quality",
+        "testes",
+        "testing",
+        "phpunit",
+        "pest",
+        "phpstan",
+        "larastan",
+        "php-cs-fixer",
+        "jest",
+        "testing library",
+        "eslint",
+        "prettier",
+        "husky",
+        "plopjs",
+        "tdd",
+        "adr",
+        "salvia",
+        "sage"
+      ],
+      "paragraphs": {
+        "en": [
+          "Software quality is a discipline that seeks to ensure an application's reliability, maintainability, security, and efficiency throughout its lifecycle. It involves unit, integration, and end-to-end testing, static analysis, code review, and practices such as Test-Driven Development (TDD), helping prevent defects and reduce risks as a system evolves.",
+          "In **2020**, during my time at a web software engineering company, I was already writing unit tests with PHPUnit in Laravel applications, incorporating automated validation into my professional routine.",
+          "My commitment to code quality matured alongside my studies in software architecture, particularly through Rodrigo Branas's Clean Code and Clean Architecture course, where I deepened my understanding of refactoring, testability, and separation of concerns.",
+          "In **2024**, in the Next.js Tailwind Store project, I was already applying quality practices in the JavaScript and TypeScript ecosystem. I developed my own boilerplate with Jest for automated testing, ESLint for code analysis, Prettier for consistent formatting, Husky and lint-staged for pre-commit checks, and PlopJS to automate component creation.",
+          "During my time at a B2B SaaS company, between **2024 and 2026**, I expanded my experience with PHP ecosystem tools such as Pest, PHPStan, and PHP-CS-Fixer.",
+          "In **2026**, while developing Keeptask, I applied this knowledge to a commercial task, project, and workflow management product. With approximately 2,000 automated tests in Pest, static analysis with Larastan, and architectural decisions documented through ADRs, the project demonstrates how agentic development can be conducted with technical rigor, traceability, and quality criteria.",
+          "This philosophy is also present in PHParrot, a personal project with 610 Pest tests, 83 JavaScript tests, and static analysis with Larastan at its highest level, as well as automated infrastructure security and quality checks.",
+          "With the arrival of AI agents, software quality has become even more important. The speed of code generation must be matched by equally efficient validation mechanisms.",
+          "Today, I organize my agentic workflows with distinct responsibilities for implementation, testing, review, and auditing, establishing quality gates and maintaining human approval of deliverables.",
+          "I believe quality is not a stage at the end of development, but a responsibility inherent in every engineering decision. Producing code quickly is a capability; delivering reliable software is a competency."
+        ],
+        "pt-br": [
+          "Qualidade de Software é uma disciplina que busca garantir a confiabilidade, manutenibilidade, segurança e eficiência de uma aplicação durante todo o seu ciclo de vida. Envolve testes unitários, de integração e end-to-end, análise estática, revisão de código e práticas como Test-Driven Development (TDD), permitindo prevenir defeitos e reduzir riscos durante a evolução de um sistema.",
+          "Em **2020**, durante minha passagem por uma empresa de engenharia de software web, já desenvolvia testes unitários com PHPUnit em aplicações Laravel, incorporando a validação automatizada à minha rotina profissional.",
+          "Minha preocupação com a qualidade do código amadureceu junto com meus estudos sobre arquitetura de software, especialmente através do curso Clean Code e Clean Architecture, de Rodrigo Branas, onde aprofundei conceitos de refatoração, testabilidade e separação de responsabilidades.",
+          "Em **2024**, no projeto Next.js Tailwind Store, já aplicava práticas de qualidade no ecossistema JavaScript e TypeScript. Desenvolvi meu próprio boilerplate com Jest para testes automatizados, ESLint para análise de código, Prettier para padronização, Husky e lint-staged para verificações antes dos commits, além de PlopJS para automatizar a criação de componentes.",
+          "Durante minha passagem por uma empresa de SaaS B2B, entre **2024 e 2026**, ampliei minha experiência com ferramentas do ecossistema PHP, como Pest, PHPStan e PHP-CS-Fixer.",
+          "Em **2026**, no desenvolvimento do Keeptask, apliquei esses conhecimentos em um produto comercial de gestão de tarefas, projetos e fluxos de trabalho. Com aproximadamente 2.000 testes automatizados em Pest, análise estática com Larastan e decisões arquiteturais documentadas através de ADRs, o projeto demonstra como o desenvolvimento agêntico pode ser conduzido com rigor técnico, rastreabilidade e critérios de qualidade.",
+          "Essa filosofia também está presente no PHParrot, projeto autoral que reúne 610 testes com Pest, 83 testes JavaScript e análise estática com Larastan em seu nível máximo, além de verificações automatizadas de segurança e qualidade da infraestrutura.",
+          "Com a chegada dos agentes de inteligência artificial, a qualidade de software tornou-se ainda mais importante. A velocidade de geração de código precisa ser acompanhada por mecanismos igualmente eficientes de validação.",
+          "Atualmente, organizo meus workflows agênticos com responsabilidades distintas de implementação, testes, revisão e auditoria, estabelecendo portões de qualidade e mantendo a aprovação humana sobre as entregas.",
+          "Acredito que qualidade não é uma etapa realizada ao final do desenvolvimento, mas uma responsabilidade presente em cada decisão de engenharia. Produzir código rapidamente é uma capacidade; entregar software confiável é uma competência."
+        ]
+      }
+    },
+    {
+      "id": "espada",
+      "order": "13",
+      "plant_name": {
+        "en": "Snake Plant",
+        "pt-br": "Espada-de-são-jorge"
+      },
+      "competency": {
+        "en": "CI/CD, Security & Observability",
+        "pt-br": "CI/CD, Segurança & Observabilidade"
+      },
+      "keywords": [
+        "ci/cd",
+        "cicd",
+        "seguranca",
+        "security",
+        "observabilidade",
+        "observability",
+        "devsecops",
+        "jenkins",
+        "gitlab",
+        "github actions",
+        "azure",
+        "trivy",
+        "sbom",
+        "espada",
+        "snake plant"
+      ],
+      "paragraphs": {
+        "en": [
+          "CI/CD (Continuous Integration and Continuous Delivery/Deployment) brings together automation practices that enable software to be integrated, validated, and delivered continuously and reliably. DevSecOps incorporates security throughout the development lifecycle, while observability uses logs, metrics, and tracing to understand the behavior of applications and infrastructure.",
+          "My first exposure to continuous integration tools was in **2016**, at a digital agency. At the time, I collaborated with an external team responsible for the backend, whose delivery process was managed by Jenkins.",
+          "In **2020**, during my time at a web software engineering company, this experience deepened. I worked on projects versioned in GitLab, with validation and delivery processes orchestrated by Jenkins. Even as a developer, I needed to understand the entire delivery flow, identify failures, and understand why certain changes did not progress to subsequent environments.",
+          "It was in this context that I began to recognize the importance of shared responsibilities between development and operations. Writing code was only one part of the process; ensuring it reached the target environment with quality and security was also part of the job.",
+          "During my MBA in DevOps, Automation & Cloud Strategy at FIAP, completed in **2026**, I had the opportunity to consolidate this knowledge and deepen my understanding of pipeline construction.",
+          "For an assessment in the Intelligent CI/CD Pipelines course, I developed a project using Next.js, GitHub Actions, and Microsoft Azure, automating the application build and deployment to an Azure Web App.",
+          "This evolution is also reflected in my personal projects, such as PHParrot, where I incorporate quality gates, automated testing, static analysis, vulnerability scanning with Trivy, SBOM generation, service isolation, and container image version control.",
+          "Today, in AI-assisted software engineering, I consider these practices even more relevant. Automating code production without automating its validation also accelerates the possibility of introducing problems.",
+          "I believe true software engineering maturity lies in the ability to develop, validate, deliver, protect, and monitor applications continuously, predictably, and responsibly."
+        ],
+        "pt-br": [
+          "CI/CD (Continuous Integration e Continuous Delivery/Deployment) reúne práticas de automação que permitem integrar, validar e entregar software de maneira contínua e confiável. DevSecOps incorpora a segurança durante todo o ciclo de desenvolvimento, enquanto a observabilidade utiliza logs, métricas e rastreamento para compreender o comportamento das aplicações e da infraestrutura.",
+          "Meu primeiro contato com ferramentas de integração contínua aconteceu em **2016**, em uma agência digital. Na época, trabalhava em colaboração com uma equipe externa responsável pelo backend, cujo processo de entrega era gerenciado pelo Jenkins.",
+          "Em **2020**, durante minha passagem por uma empresa de engenharia de software web, essa experiência ganhou profundidade. Trabalhava com projetos versionados no GitLab, com processos de validação e entrega orquestrados pelo Jenkins. Mesmo atuando como desenvolvedor, precisava compreender todo o fluxo de entrega, identificar falhas e entender por que determinadas alterações não avançavam para os ambientes seguintes.",
+          "Foi nesse contexto que comecei a perceber a importância das responsabilidades compartilhadas entre desenvolvimento e operações. Escrever código era apenas uma parte do processo; garantir que ele chegasse ao ambiente de destino com qualidade e segurança também fazia parte do trabalho.",
+          "Durante meu MBA em DevOps, Automation & Cloud Strategy pela FIAP, concluído em **2026**, tive a oportunidade de consolidar esses conhecimentos e aprofundar minha compreensão sobre a construção de pipelines.",
+          "Em uma avaliação da disciplina Intelligent CI/CD Pipelines, desenvolvi um projeto utilizando Next.js, GitHub Actions e Microsoft Azure, automatizando o build e a publicação da aplicação em um Azure Web App.",
+          "Essa evolução também está presente nos meus projetos autorais, como o PHParrot, onde incorporo portões de qualidade, testes automatizados, análise estática, análise de vulnerabilidades com Trivy, geração de SBOM, isolamento de serviços e controle de versões das imagens de containers.",
+          "Atualmente, na engenharia de software assistida por agentes de inteligência artificial, considero essas práticas ainda mais relevantes. Automatizar a produção de código sem automatizar sua validação significa acelerar também a possibilidade de introduzir problemas.",
+          "Acredito que a verdadeira maturidade da engenharia de software está na capacidade de desenvolver, validar, entregar, proteger e monitorar aplicações de maneira contínua, previsível e responsável."
+        ]
+      }
+    },
+    {
+      "id": "jiboia",
+      "order": "14",
+      "plant_name": {
+        "en": "Pothos",
+        "pt-br": "Jiboia"
+      },
+      "competency": {
+        "en": "AI & Agentic Workflows",
+        "pt-br": "IA & Workflows Agênticos"
+      },
+      "keywords": [
+        "ia",
+        "ai",
+        "agentic",
+        "agentico",
+        "workflows",
+        "llm",
+        "ollama",
+        "litellm",
+        "finops",
+        "claude code",
+        "hermes",
+        "opencode",
+        "mcp",
+        "skills",
+        "context engineering",
+        "maintainer",
+        "orquestrador",
+        "executor",
+        "jiboia",
+        "pothos"
+      ],
+      "paragraphs": {
+        "en": [
+          "Agentic software engineering uses artificial intelligence agents capable of interpreting objectives, planning tasks, interacting with tools, and carrying out development stages. Large language models (LLMs), agent harnesses, MCP (Model Context Protocol), Skills, subagents, and orchestration mechanisms make it possible to build specialized, collaborative workflows.",
+          "In **2026**, I decided to explore artificial intelligence beyond conventional conversational interfaces. I transformed my personal desktop into a homelab, running local models with Ollama and GPU processing, integrated with virtualized Linux environments.",
+          "In May of that year, I developed infrastructure with LiteLLM, unifying Claude, GPT, and Ollama models through an OpenAI-compatible API. This experience allowed me to deepen my knowledge of model management, token consumption, caching, and cost control, applying FinOps concepts to artificial intelligence.",
+          "Throughout **2026**, I explored different agent harnesses and platforms, such as Claude Code, Hermes Agent, OpenCode, ChatGPT, Gemini, and the Grok ecosystem. Working with different providers, such as OpenAI, Anthropic, Google, xAI, and Nous Research, allowed me to understand the characteristics, capabilities, and limitations of each approach.",
+          "My involvement in this ecosystem also extended to the open-source community, through the development of Hermes One Dark and the submission of a contribution to Nous Research's official Hermes Agent repository through Pull Request #160350.",
+          "Throughout this journey, I developed my own agentic working methodology, in which I take on the role of Maintainer, establishing a clear separation between planning, execution, review, and decision-making.",
+          "One concrete example of this methodology is PHParrot. The project includes documentation dedicated to development with AI agents, defining responsibilities, operational boundaries, approval criteria, and independent review mechanisms.",
+          "The methodology establishes three fundamental roles: Maintainer, Orchestrator, and Executor. Decisions remain a human responsibility, while agents work in independent sessions, allowing a deliverable to be reviewed by a different agent from the one that produced it.",
+          "Each deliverable goes through planning, critical questioning of decisions, architectural documentation, execution, and validation. Decisions, constraints, lessons learned, and evidence are maintained in shared, version-controlled memory, preserving context across different sessions and models.",
+          "I consider best practices in context engineering, memory management, documentation, scope control, security, traceability, and human oversight essential. Skills and MCPs complement this methodology, extending agents' capabilities in specialized ways.",
+          "I do not believe in relying on a single model or provider. Selecting the right agent for each responsibility, understanding its limitations, and balancing quality, autonomy, and cost are essential competencies in agentic engineering.",
+          "What sets a professional apart in the age of artificial intelligence is not simply knowing how to use models, but having enough knowledge to guide, question, validate, and transform their capabilities into reliable solutions.",
+          "Artificial intelligence has not replaced the fundamentals I learned throughout my career. It has expanded the possibilities for applying them.",
+          "This digital garden embodies that very philosophy: more than a decade of learning, professional experience, and technological curiosity, continuously cultivated in a world that never stops evolving."
+        ],
+        "pt-br": [
+          "A engenharia de software agêntica utiliza agentes de inteligência artificial capazes de interpretar objetivos, planejar tarefas, interagir com ferramentas e executar etapas de desenvolvimento. Modelos de linguagem (LLMs), Agent Harnesses, MCP (Model Context Protocol), Skills, subagentes e mecanismos de orquestração permitem construir workflows especializados e colaborativos.",
+          "Em **2026**, decidi explorar a inteligência artificial para além das interfaces convencionais de conversação. Transformei meu desktop pessoal em um homelab, executando modelos locais com Ollama e processamento por GPU, integrado a ambientes Linux virtualizados.",
+          "Em maio daquele ano, desenvolvi uma infraestrutura com LiteLLM, unificando modelos Claude, GPT e Ollama através de uma API compatível com o padrão OpenAI. Essa experiência permitiu aprofundar meus conhecimentos em gerenciamento de modelos, consumo de tokens, cache e controle de custos, aplicando conceitos de FinOps ao universo da inteligência artificial.",
+          "Ao longo de **2026**, explorei diferentes Agent Harnesses e plataformas, como Claude Code, Hermes Agent, OpenCode, ChatGPT, Gemini e o ecossistema Grok. Trabalhar com diferentes provedores, como OpenAI, Anthropic, Google, xAI e Nous Research, permitiu compreender as particularidades de cada abordagem, suas capacidades e limitações.",
+          "Minha participação nesse ecossistema também se estendeu à comunidade open source, com o desenvolvimento do Hermes One Dark e a submissão de uma contribuição ao repositório oficial do Hermes Agent, da Nous Research, através do Pull Request #160350.",
+          "Ao longo dessa jornada, desenvolvi minha própria metodologia de trabalho agêntico, na qual assumo o papel de Maintainer, estabelecendo uma separação clara entre planejamento, execução, revisão e tomada de decisões.",
+          "Um exemplo concreto dessa metodologia é o PHParrot. O projeto possui documentação dedicada ao desenvolvimento com agentes de inteligência artificial, definindo responsabilidades, limites de atuação, critérios de aprovação e mecanismos de revisão independente.",
+          "A metodologia estabelece três papéis fundamentais: Maintainer, Orquestrador e Executor. As decisões permanecem sob responsabilidade humana, enquanto os agentes trabalham em sessões independentes, permitindo que uma entrega seja revisada por um agente diferente daquele que a executou.",
+          "Cada entrega passa por planejamento, questionamento crítico das decisões, documentação arquitetural, execução e validação. As decisões, restrições, aprendizados e evidências são mantidos em uma memória compartilhada e versionada, permitindo preservar o contexto entre diferentes sessões e modelos.",
+          "Considero fundamentais as boas práticas de Context Engineering, gerenciamento de memória, documentação, controle de escopo, segurança, rastreabilidade e supervisão humana. Skills e MCPs complementam essa metodologia, ampliando as capacidades dos agentes de maneira especializada.",
+          "Não acredito na dependência de um único modelo ou fornecedor. Selecionar o agente adequado para cada responsabilidade, compreender suas limitações e equilibrar qualidade, autonomia e custo são competências fundamentais da engenharia agêntica.",
+          "O diferencial de um profissional na era da inteligência artificial não está simplesmente em saber utilizar modelos, mas em possuir conhecimento suficiente para orientar, questionar, validar e transformar suas capacidades em soluções confiáveis.",
+          "A inteligência artificial não substituiu os fundamentos que aprendi ao longo da minha trajetória. Ela ampliou as possibilidades de aplicá-los.",
+          "Este jardim digital representa exatamente essa filosofia: mais de uma década de aprendizado, experiências profissionais e curiosidade tecnológica, cultivadas continuamente em um mundo que nunca deixa de evoluir."
+        ]
+      }
+    }
+  ]
+}

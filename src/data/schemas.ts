@@ -500,3 +500,46 @@ export const AchievementsDataSchema = z
   })
   .strict();
 export type AchievementsData = z.infer<typeof AchievementsDataSchema>;
+
+export const GardenTopicIdValues = [
+  "lavanda",
+  "girassol",
+  "rosa",
+  "orquidea",
+  "tomate",
+  "coleus",
+  "bromelia",
+  "morango",
+  "bordo",
+  "monstera",
+  "oregano",
+  "salvia",
+  "espada",
+  "jiboia",
+] as const;
+export const GardenTopicIdSchema = z.enum(GardenTopicIdValues);
+export type GardenTopicId = z.infer<typeof GardenTopicIdSchema>;
+
+const GardenTopicItemSchema = z
+  .object({
+    id: GardenTopicIdSchema,
+    order: z.string().regex(/^\d{2}$/),
+    plant_name: LocalizedStringSchema,
+    competency: LocalizedStringSchema,
+    keywords: z.array(z.string().min(1)).min(1),
+    paragraphs: z
+      .object({
+        en: z.array(z.string().min(1)).min(1),
+        "pt-br": z.array(z.string().min(1)).min(1),
+      })
+      .strict(),
+  })
+  .strict();
+
+export const GardenDataSchema = z
+  .object({
+    topics: z.array(GardenTopicItemSchema).length(14),
+  })
+  .strict();
+export type GardenData = z.infer<typeof GardenDataSchema>;
+export type GardenTopicItem = z.infer<typeof GardenTopicItemSchema>;

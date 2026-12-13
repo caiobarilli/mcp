@@ -6,6 +6,7 @@ import { registerGetAchievementsTool } from "./tools/get-achievements.js";
 import { registerGetArticlesTool } from "./tools/get-articles.js";
 import { registerGetExperienceTool } from "./tools/get-experience.js";
 import { registerGetFaqTool } from "./tools/get-faq.js";
+import { registerGetGardenTopicTool } from "./tools/get-garden-topic.js";
 import { registerGetInterestsTool } from "./tools/get-interests.js";
 import { registerGetPersonalTool } from "./tools/get-personal.js";
 import { registerGetProfileTool } from "./tools/get-profile.js";
@@ -36,6 +37,7 @@ export function createMcpServer(): McpServer {
   registerGetPersonalTool(server);
   registerGetInterestsTool(server);
   registerGetFaqTool(server);
+  registerGetGardenTopicTool(server);
   registerGetAchievementsTool(server);
 
   registerRecruiterBriefPrompt(server);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getPortfolioData } from "../../src/data/loader.js";
-import { ProjectSlugValues } from "../../src/data/schemas.js";
+import { GardenTopicIdValues, ProjectSlugValues } from "../../src/data/schemas.js";
 
 describe("data schemas and factual integrity", () => {
   it("loads and validates all 6 JSON datasets strictly", () => {
@@ -12,6 +12,7 @@ describe("data schemas and factual integrity", () => {
     expect(data.personal.languages).toHaveLength(2);
     expect(data.interests.culture.creators_followed).toHaveLength(14);
     expect(data.faq.faqs.length).toBeGreaterThanOrEqual(6);
+    expect(data.garden.topics).toHaveLength(14);
     expect(data.achievements.milestones.length).toBeGreaterThanOrEqual(5);
   });
 
@@ -152,6 +153,34 @@ describe("data schemas and factual integrity", () => {
       for (const slug of item.project_slugs) {
         expect(validSlugs.has(slug)).toBe(true);
       }
+    }
+  });
+
+  it("validates all 14 Portfolio Garden topics with bilingual paragraph parity", () => {
+    const data = getPortfolioData();
+    const topics = data.garden.topics;
+
+    expect(topics.map((topic) => topic.id)).toEqual([...GardenTopicIdValues]);
+    expect(topics.map((topic) => topic.order)).toEqual([
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+    ]);
+
+    for (const topic of topics) {
+      expect(topic.paragraphs.en.length).toBeGreaterThan(0);
+      expect(topic.paragraphs["pt-br"].length).toBe(topic.paragraphs.en.length);
     }
   });
 });

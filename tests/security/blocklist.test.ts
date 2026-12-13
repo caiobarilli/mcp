@@ -3,13 +3,14 @@ import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
 import rawFaq from "../../data/faq.json";
+import rawGarden from "../../data/garden.json";
 import rawInterests from "../../data/interests.json";
 import rawMeta from "../../data/meta.json";
 import rawPersonal from "../../data/personal.json";
 import rawProfile from "../../data/profile.json";
 import rawProjects from "../../data/projects.json";
 import rawStack from "../../data/stack.json";
-import { ProjectSlugValues } from "../../src/data/schemas.js";
+import { GardenTopicIdValues, ProjectSlugValues } from "../../src/data/schemas.js";
 import {
   GetAchievementsInputSchema,
   handleGetAchievements,
@@ -17,6 +18,10 @@ import {
 import { GetArticlesInputSchema, handleGetArticles } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema, handleGetExperience } from "../../src/tools/get-experience.js";
 import { GetFaqInputSchema, handleGetFaq } from "../../src/tools/get-faq.js";
+import {
+  GetGardenTopicInputSchema,
+  handleGetGardenTopic,
+} from "../../src/tools/get-garden-topic.js";
 import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
@@ -58,6 +63,7 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "personal.json", value: rawPersonal, isArticles: false },
       { name: "interests.json", value: rawInterests, isArticles: false },
       { name: "faq.json", value: rawFaq, isArticles: false },
+      { name: "garden.json", value: rawGarden, isArticles: false },
       { name: "achievements.json", value: rawAchievements, isArticles: false },
     ];
 
@@ -176,6 +182,24 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
           value: handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
         },
       ]),
+      {
+        isArticles: false,
+        value: handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "en" })),
+      },
+      {
+        isArticles: false,
+        value: handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "pt-br" })),
+      },
+      ...GardenTopicIdValues.flatMap((id) => [
+        {
+          isArticles: false,
+          value: handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "en" })),
+        },
+        {
+          isArticles: false,
+          value: handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "pt-br" })),
+        },
+      ]),
     ];
 
     for (const output of outputs) {
@@ -211,6 +235,7 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "personal.json", value: rawPersonal },
       { name: "interests.json", value: rawInterests },
       { name: "faq.json", value: rawFaq },
+      { name: "garden.json", value: rawGarden },
       { name: "achievements.json", value: rawAchievements },
     ];
 
@@ -236,6 +261,12 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       ...ProjectSlugValues.flatMap((slug) => [
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
+      ]),
+      handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "en" })),
+      handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "pt-br" })),
+      ...GardenTopicIdValues.flatMap((id) => [
+        handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "en" })),
+        handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "pt-br" })),
       ]),
     ];
 
