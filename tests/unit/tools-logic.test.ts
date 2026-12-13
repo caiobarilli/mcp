@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildToolResult, MAX_RESPONSE_BYTES } from "../../src/data/localize.js";
-import { ProjectSlugValues } from "../../src/data/schemas.js";
+import { GardenTopicIdValues, ProjectSlugValues } from "../../src/data/schemas.js";
 import {
   GetAchievementsInputSchema,
   handleGetAchievements,
@@ -8,6 +8,10 @@ import {
 import { GetArticlesInputSchema, handleGetArticles } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema, handleGetExperience } from "../../src/tools/get-experience.js";
 import { GetFaqInputSchema, handleGetFaq } from "../../src/tools/get-faq.js";
+import {
+  GetGardenTopicInputSchema,
+  handleGetGardenTopic,
+} from "../../src/tools/get-garden-topic.js";
 import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
@@ -135,6 +139,52 @@ describe("tools deterministic logic and response budgets", () => {
     expect(achievements.data.turning_point.title.length).toBeGreaterThan(0);
   });
 
+  it("retrieves Portfolio Garden index and all 14 topics by id or competency", () => {
+    const indexPt = handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "pt-br" }));
+    expect(indexPt.data.mode).toBe("index");
+    if (indexPt.data.mode === "index") {
+      expect(indexPt.data.total).toBe(14);
+      expect(indexPt.data.topics).toHaveLength(14);
+    }
+
+    for (const id of GardenTopicIdValues) {
+      const topicEn = handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "en" }));
+      const topicPt = handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "pt-br" }));
+      expect(topicEn.data.mode).toBe("topic");
+      expect(topicPt.data.mode).toBe("topic");
+      if (topicEn.data.mode === "topic" && topicPt.data.mode === "topic") {
+        expect(topicEn.data.id).toBe(id);
+        expect(topicPt.data.id).toBe(id);
+        expect(topicEn.data.paragraphs.length).toBeGreaterThan(0);
+        expect(topicPt.data.paragraphs.length).toBe(topicEn.data.paragraphs.length);
+      }
+    }
+
+    const byCompetency = handleGetGardenTopic(
+      GetGardenTopicInputSchema.parse({ lang: "pt-br", competency: "Bancos de Dados" }),
+    );
+    expect(byCompetency.data.mode).toBe("topic");
+    if (byCompetency.data.mode === "topic") {
+      expect(byCompetency.data.id).toBe("bordo");
+    }
+
+    const byPlantEn = handleGetGardenTopic(
+      GetGardenTopicInputSchema.parse({ lang: "en", competency: "Pothos" }),
+    );
+    expect(byPlantEn.data.mode).toBe("topic");
+    if (byPlantEn.data.mode === "topic") {
+      expect(byPlantEn.data.id).toBe("jiboia");
+    }
+
+    const notFound = handleGetGardenTopic(
+      GetGardenTopicInputSchema.parse({ lang: "en", competency: "quantum-blockchain" }),
+    );
+    expect(notFound.data.mode).toBe("not_found");
+    if (notFound.data.mode === "not_found") {
+      expect(notFound.data.available_topics).toHaveLength(14);
+    }
+  });
+
   it("keeps every tool response under 16 KB in both locales", () => {
     const payloads = [
       handleGetProfile(GetProfileInputSchema.parse({ lang: "en", include_story: true })),
@@ -162,6 +212,12 @@ describe("tools deterministic logic and response budgets", () => {
       ...ProjectSlugValues.flatMap((slug) => [
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "en" })),
         handleGetProject(GetProjectInputSchema.parse({ slug, lang: "pt-br" })),
+      ]),
+      handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "en" })),
+      handleGetGardenTopic(GetGardenTopicInputSchema.parse({ lang: "pt-br" })),
+      ...GardenTopicIdValues.flatMap((id) => [
+        handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "en" })),
+        handleGetGardenTopic(GetGardenTopicInputSchema.parse({ id, lang: "pt-br" })),
       ]),
     ];
 

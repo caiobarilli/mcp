@@ -1042,4 +1042,83 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(gardenBody.answer).toContain("LaRust Piano");
     expect(gardenBody.answer).toContain("WordCamp Brasil 2025");
   });
+
+  it("routes Portfolio Garden competency questions and composes valid bounded context without arbitrary truncation", async () => {
+    const frontendRes = await handleAsk(
+      askRequest(
+        {
+          question: "Como começou a história do Caio com frontend em 1999 e GeoCities?",
+          locale: "pt-br",
+          provider: "static",
+        },
+        "203.0.113.96",
+      ),
+      staticEnv,
+    );
+    expect(frontendRes.status).toBe(200);
+    const frontendBody = await frontendRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(frontendBody.sources.map((s) => s.tool)).toContain("get_garden_topic");
+    expect(frontendBody.answer).toContain("GeoCities");
+    expect(frontendBody.answer).toContain("MSN Pages");
+
+    const dbRes = await handleAsk(
+      askRequest(
+        {
+          question: "How did Caio start with databases at Impacta and C. J. Date?",
+          locale: "en",
+          provider: "static",
+        },
+        "203.0.113.97",
+      ),
+      staticEnv,
+    );
+    expect(dbRes.status).toBe(200);
+    const dbBody = await dbRes.json<{ answer: string; sources: { tool: string }[] }>();
+    expect(dbBody.sources.map((s) => s.tool)).toContain("get_garden_topic");
+    expect(dbBody.answer).toContain("Impacta");
+    expect(dbBody.answer).toContain("C. J. Date");
+
+    const capturedPrompts: string[] = [];
+    const llmEnv: AskEnv = {
+      ASK_LLM_ENABLED: "true",
+      AI: {
+        run: vi.fn((_model: string, input: Record<string, unknown>) => {
+          const messages = input["messages"] as { role: string; content: string }[];
+          capturedPrompts.push(messages[1]?.content ?? "");
+          return Promise.resolve({
+            response: "Resposta baseada no contexto do Portfolio Garden.",
+          });
+        }),
+      },
+    };
+
+    const llmRes = await handleAsk(
+      askRequest(
+        {
+          question:
+            "Como funciona a metodologia Maintainer, Orquestrador e Executor na Jiboia com LiteLLM?",
+          locale: "pt-br",
+          provider: "cloudflare",
+        },
+        "203.0.113.98",
+      ),
+      llmEnv,
+    );
+    expect(llmRes.status).toBe(200);
+    expect(capturedPrompts).toHaveLength(1);
+    const promptText = capturedPrompts[0] ?? "";
+    const match = /### get_garden_topic\n([\s\S]*?)(?:\n\n### |\n\nPergunta:)/.exec(promptText);
+    expect(match).not.toBeNull();
+    const gardenSectionJson = match?.[1] ?? "";
+    expect(gardenSectionJson.length).toBeLessThanOrEqual(2_500);
+    const parsed = JSON.parse(gardenSectionJson) as {
+      data: { id: string; paragraphs: string[]; total_paragraphs: number };
+    };
+    expect(parsed.data.id).toBe("jiboia");
+    expect(parsed.data.total_paragraphs).toBe(14);
+    expect(parsed.data.paragraphs.some((p) => p.includes("LiteLLM"))).toBe(true);
+    expect(
+      parsed.data.paragraphs.some((p) => p.includes("Maintainer, Orquestrador e Executor")),
+    ).toBe(true);
+  });
 });

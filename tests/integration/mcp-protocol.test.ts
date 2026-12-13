@@ -56,7 +56,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     expect(payload.result?.["serverInfo"]).toEqual({ name: "mcp", version: "1.0.0" });
   });
 
-  it("lists exactly 10 read-only tools", async () => {
+  it("lists exactly 11 read-only tools", async () => {
     const res = await postMcp({
       jsonrpc: "2.0",
       id: 2,
@@ -76,6 +76,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       "get_articles",
       "get_experience",
       "get_faq",
+      "get_garden_topic",
       "get_interests",
       "get_personal",
       "get_profile",
@@ -90,7 +91,7 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     }
   });
 
-  it("executes all 10 tools over Streamable HTTP", async () => {
+  it("executes all 11 tools over Streamable HTTP", async () => {
     const calls: { name: string; arguments: Record<string, unknown> }[] = [
       { name: "get_profile", arguments: {} },
       { name: "get_experience", arguments: { lang: "pt-br", section: "primary" } },
@@ -102,6 +103,8 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       { name: "get_personal", arguments: { lang: "pt-br", section: "all" } },
       { name: "get_interests", arguments: { lang: "pt-br", section: "sports" } },
       { name: "get_faq", arguments: { lang: "pt-br", category: "capability" } },
+      { name: "get_garden_topic", arguments: { lang: "pt-br", id: "jiboia" } },
+      { name: "get_garden_topic", arguments: { lang: "en", competency: "Terraform" } },
       { name: "get_achievements", arguments: { lang: "pt-br" } },
     ];
 
