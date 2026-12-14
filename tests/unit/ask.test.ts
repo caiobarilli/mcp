@@ -496,7 +496,8 @@ describe("POST /ask — Static MCP formatting and tool/args regression", () => {
     const body = await response.json<AskResponseBody>();
     expect(body.provider).toBe("static");
     assertReadableAnswer(body.answer);
-    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.answer).toContain("Backend:");
+    expect(body.answer).toContain("DevOps, Cloud & IaC:");
     expect(body.answer).toContain("PHP");
     expect(body.answer).toContain("Laravel");
     expect(body.answer).toContain("Angular");
@@ -516,8 +517,8 @@ describe("POST /ask — Static MCP formatting and tool/args regression", () => {
     expect(response.status).toBe(200);
     const body = await response.json<AskResponseBody>();
     assertReadableAnswer(body.answer);
-    expect(body.answer).toContain("Primary technologies:");
-    expect(body.answer).toContain("Secondary technologies:");
+    expect(body.answer).toContain("Backend:");
+    expect(body.answer).toContain("DevOps, Cloud & IaC:");
     expect(body.answer).toContain("Terraform");
     expect(body.sources[0]?.tool).toBe("get_stack");
   });
@@ -632,7 +633,7 @@ describe("POST /ask — Static MCP formatting and tool/args regression", () => {
     expect(body.provider).toBe("static");
     expect(body.fallback).toEqual({ from: "groq", reason: "unavailable" });
     assertReadableAnswer(body.answer);
-    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.answer).toContain("Backend:");
     expect(body.sources[0]?.tool).toBe("get_stack");
   });
 });
@@ -789,7 +790,7 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     }>();
     expect(body.provider).toBe("static");
     expect(body.meta).toEqual({ locale: "pt-br", model: null });
-    expect(body.answer).toContain("Tecnologias principais:");
+    expect(body.answer).toContain("Backend:");
     expect(body.answer).not.toContain('{"meta"');
     expect(body.sources[0]?.tool).toBe("get_stack");
   });
@@ -868,19 +869,13 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(broadParsed.data.articles.length).toBeGreaterThanOrEqual(10);
   });
 
-  it("routes personal, interests, faq and achievements on demand in static mode without raw JSON", async () => {
+  it("routes personal, faq and achievements on demand in static mode without raw JSON", async () => {
     const cases = [
       {
         question: "Quais idiomas e valores pessoais você tem?",
         tool: "get_personal",
         expected: "Português (Nativo)",
         ip: "203.0.113.85",
-      },
-      {
-        question: "Quais esportes você pratica e quais não gosta?",
-        tool: "get_interests",
-        expected: "Esportes acompanhados: Nenhum",
-        ip: "203.0.113.86",
       },
       {
         question: "Caio consegue entregar um projeto novo?",
@@ -930,17 +925,23 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(generalContent).not.toContain("### get_personal");
     expect(generalContent).not.toContain("### get_interests");
 
-    const sportsRes = await handleAsk(
+    const hobbiesRes = await handleAsk(
       askRequest(
-        { question: "Quais esportes você pratica?", locale: "pt-br", provider: "cloudflare" },
+        {
+          question: "Quais hobbies, rotina pessoal e esportes o Caio pratica?",
+          locale: "pt-br",
+          provider: "cloudflare",
+        },
         "203.0.113.90",
       ),
       aiEnv,
     );
-    expect(sportsRes.status).toBe(200);
-    const sportsInput = runMock.mock.calls[1]?.[1] as { messages: { content: string }[] };
-    const sportsContent = sportsInput.messages[1]?.content ?? "";
-    expect(sportsContent).toContain("### get_interests");
+    expect(hobbiesRes.status).toBe(200);
+    const hobbiesInput = runMock.mock.calls[1]?.[1] as { messages: { content: string }[] };
+    const hobbiesContent = hobbiesInput.messages[1]?.content ?? "";
+    expect(hobbiesContent).not.toContain("### get_interests");
+    expect(hobbiesContent).not.toContain("ideal_weekend");
+    expect(hobbiesContent).not.toContain("small_pleasures");
   });
 
   it("omits employment history from generic LLM context and loads experience on demand without employer names", async () => {
@@ -1003,13 +1004,13 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(langRes.status).toBe(200);
     const langBody = await langRes.json<{ answer: string; sources: { tool: string }[] }>();
     expect(langBody.sources.map((s) => s.tool)).toContain("get_stack");
-    expect(langBody.answer).toContain("Em estudo / exploração:");
-    expect(langBody.answer).toContain("Rust: Em exploração recente");
+    expect(langBody.answer).toContain("Backend:");
+    expect(langBody.answer).toContain("LaRust Piano");
 
     const agenticRes = await handleAsk(
       askRequest(
         {
-          question: "Como funciona o workflow com Swarm, Neon, Hydrogen, Antigravity e OpenDesign?",
+          question: "Como o Caio utiliza agentes de IA no desenvolvimento de software?",
           locale: "pt-br",
           provider: "static",
         },
@@ -1020,8 +1021,8 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(agenticRes.status).toBe(200);
     const agenticBody = await agenticRes.json<{ answer: string; sources: { tool: string }[] }>();
     expect(agenticBody.sources.map((s) => s.tool)).toContain("get_faq");
-    expect(agenticBody.answer).toContain("Maintainer, Orquestrador e Executor");
-    expect(agenticBody.answer).toContain("Swarm com Neon e Hydrogen");
+    expect(agenticBody.answer).toContain("planejamento, arquitetura, implementação");
+    expect(agenticBody.answer).not.toContain("Maintainer, Orquestrador e Executor");
 
     const gardenRes = await handleAsk(
       askRequest(

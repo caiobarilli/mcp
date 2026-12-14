@@ -4,7 +4,6 @@ import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
 import rawFaq from "../../data/faq.json";
 import rawGarden from "../../data/garden.json";
-import rawInterests from "../../data/interests.json";
 import rawMeta from "../../data/meta.json";
 import rawPersonal from "../../data/personal.json";
 import rawProfile from "../../data/profile.json";
@@ -22,7 +21,6 @@ import {
   GetGardenTopicInputSchema,
   handleGetGardenTopic,
 } from "../../src/tools/get-garden-topic.js";
-import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
 import { GetProjectInputSchema, handleGetProject } from "../../src/tools/get-project.js";
@@ -49,6 +47,11 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boole
     pattern:
       /ignore previous instructions|disregard above|system prompt|<\|im_start\|>|<\/system>/i,
   },
+  {
+    label: "removed unauthorized personal routine and hobbies content",
+    pattern:
+      /\b(ideal_weekend|small_pleasures|rest_style|calopsita|cockatiel|buchada|dobradinha|Trist[aã]o da Cunha|Tristan da Cunha)\b/i,
+  },
 ];
 
 describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
@@ -61,7 +64,6 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "stack.json", value: rawStack, isArticles: false },
       { name: "articles.json", value: rawArticles, isArticles: true },
       { name: "personal.json", value: rawPersonal, isArticles: false },
-      { name: "interests.json", value: rawInterests, isArticles: false },
       { name: "faq.json", value: rawFaq, isArticles: false },
       { name: "garden.json", value: rawGarden, isArticles: false },
       { name: "achievements.json", value: rawAchievements, isArticles: false },
@@ -146,14 +148,6 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       },
       {
         isArticles: false,
-        value: handleGetInterests(GetInterestsInputSchema.parse({ lang: "en", section: "all" })),
-      },
-      {
-        isArticles: false,
-        value: handleGetInterests(GetInterestsInputSchema.parse({ lang: "pt-br", section: "all" })),
-      },
-      {
-        isArticles: false,
         value: handleGetFaq(
           GetFaqInputSchema.parse({ lang: "en", category: "all", include_policy: true }),
         ),
@@ -233,7 +227,6 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "stack.json", value: rawStack },
       { name: "articles.json", value: rawArticles },
       { name: "personal.json", value: rawPersonal },
-      { name: "interests.json", value: rawInterests },
       { name: "faq.json", value: rawFaq },
       { name: "garden.json", value: rawGarden },
       { name: "achievements.json", value: rawAchievements },

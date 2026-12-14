@@ -12,7 +12,6 @@ import {
   GetGardenTopicInputSchema,
   handleGetGardenTopic,
 } from "../../src/tools/get-garden-topic.js";
-import { GetInterestsInputSchema, handleGetInterests } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema, handleGetProfile } from "../../src/tools/get-profile.js";
 import { GetProjectInputSchema, handleGetProject } from "../../src/tools/get-project.js";
@@ -38,7 +37,7 @@ describe("tools deterministic logic and response budgets", () => {
     expect(result.data.total).toBe(10);
 
     const paused = handleListProjects(ListProjectsInputSchema.parse({ status: "paused" }));
-    expect(paused.data.total).toBe(1);
+    expect(paused.data.total).toBe(2);
 
     const flagships = handleListProjects(ListProjectsInputSchema.parse({ tier: "flagship" }));
     expect(flagships.data.total).toBe(6);
@@ -113,26 +112,25 @@ describe("tools deterministic logic and response budgets", () => {
     expect(queried.data.total).toBe(2);
   });
 
-  it("filters get_personal, get_interests, get_faq and returns get_achievements", () => {
+  it("filters get_personal, get_faq and returns get_achievements", () => {
     const personal = handleGetPersonal(
       GetPersonalInputSchema.parse({ lang: "pt-br", section: "personality" }),
     );
     expect(personal.data["personality"]).toBeDefined();
     expect(personal.data["origin"]).toBeUndefined();
-
-    const sports = handleGetInterests(
-      GetInterestsInputSchema.parse({ lang: "pt-br", section: "sports" }),
-    );
-    const sportsData = sports.data["sports"] as { watched: unknown[]; dislikes: string[] };
-    expect(sportsData.watched).toEqual([]);
-    expect(sportsData.dislikes).toContain("Futebol");
-    expect(sports.data["music"]).toBeUndefined();
+    expect(personal.data["lifestyle"]).toBeUndefined();
 
     const capabilityFaq = handleGetFaq(
       GetFaqInputSchema.parse({ lang: "pt-br", category: "capability", include_policy: true }),
     );
     expect(capabilityFaq.data.total).toBeGreaterThanOrEqual(2);
     expect(capabilityFaq.data.capability_policy).toBeDefined();
+
+    const larustFaq = handleGetFaq(
+      GetFaqInputSchema.parse({ lang: "pt-br", tag: "larust-piano", include_policy: false }),
+    );
+    expect(larustFaq.data.total).toBe(1);
+    expect(larustFaq.data.faqs[0]?.answer).toContain("Synthesia");
 
     const achievements = handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" }));
     expect(achievements.data.total_milestones).toBeGreaterThanOrEqual(5);
@@ -201,8 +199,6 @@ describe("tools deterministic logic and response budgets", () => {
       handleGetArticles(GetArticlesInputSchema.parse({ lang: "pt-br", limit: 10, offset: 10 })),
       handleGetPersonal(GetPersonalInputSchema.parse({ lang: "en", section: "all" })),
       handleGetPersonal(GetPersonalInputSchema.parse({ lang: "pt-br", section: "all" })),
-      handleGetInterests(GetInterestsInputSchema.parse({ lang: "en", section: "all" })),
-      handleGetInterests(GetInterestsInputSchema.parse({ lang: "pt-br", section: "all" })),
       handleGetFaq(GetFaqInputSchema.parse({ lang: "en", category: "all", include_policy: true })),
       handleGetFaq(
         GetFaqInputSchema.parse({ lang: "pt-br", category: "all", include_policy: true }),

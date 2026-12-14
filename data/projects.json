@@ -143,16 +143,16 @@
       "category": ["ai-agents", "devops-iac"],
       "year": "2026",
       "type": {
-        "en": "AI & Data Capstone (FIAP MBA)",
-        "pt-br": "IA · Dados · TCC (MBA FIAP)"
+        "en": "Group capstone · FIAP MBA",
+        "pt-br": "TCC em grupo · MBA FIAP"
       },
       "summary": {
-        "en": "Prototype AI agent platform for an MBA challenge in the accounting domain: ask in Portuguese, get a table, a chart and an explanation, straight from an open-source data lakehouse.",
-        "pt-br": "Protótipo de uma plataforma de agentes de IA para um desafio acadêmico do MBA no setor contábil: pergunte em português e receba tabela, gráfico e explicação, direto de um data lakehouse open source."
+        "en": "Prototype AI agent platform built by a 4-person team for an MBA challenge in the accounting domain: ask in Portuguese, get a table, a chart and an explanation, straight from an open-source data lakehouse.",
+        "pt-br": "Protótipo de uma plataforma de agentes de IA desenvolvido em equipe (4 pessoas) para um desafio acadêmico do MBA no setor contábil: pergunte em português e receba tabela, gráfico e explicação, direto de um data lakehouse open source."
       },
       "role_and_ownership": {
-        "en": "Built as MBA capstone prototype integrating AI agents over an open-source lakehouse stack.",
-        "pt-br": "Construído como protótipo de TCC do MBA integrando agentes de IA sobre um data lakehouse open source."
+        "en": "Team project (4-person MBA capstone group) integrating AI agents over an open-source lakehouse stack.",
+        "pt-br": "Projeto em equipe (TCC em grupo de 4 pessoas no MBA) integrando agentes de IA sobre um data lakehouse open source."
       },
       "problem": {
         "en": "Business stakeholders needed natural-language answers with tables and charts from analytical data without writing SQL manually.",
@@ -610,7 +610,7 @@
         "pt-br": "Next.js Tailwind Store"
       },
       "tier": "archive",
-      "status": "completed",
+      "status": "paused",
       "category": ["typescript"],
       "year": "2024",
       "type": {

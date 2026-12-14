@@ -23,7 +23,6 @@ export function handleGetPersonal(input: GetPersonalInput) {
     data["origin"] = {
       city: pickLocale(personal.origin.city, lang),
       birth_year: personal.origin.birth_year,
-      city_relationship: pickLocale(personal.origin.city_relationship, lang),
     };
     data["languages"] = personal.languages.map((item) => ({
       code: item.code,
@@ -31,9 +30,7 @@ export function handleGetPersonal(input: GetPersonalInput) {
       level: pickLocale(item.level, lang),
     }));
     data["background"] = {
-      formative_experiences: pickLocale(personal.background.formative_experiences, lang),
       tech_origin_story: pickLocale(personal.background.tech_origin_story, lang),
-      public_positioning: pickLocale(personal.background.public_positioning, lang),
       social_media_policy: pickLocale(personal.background.social_media_policy, lang),
     };
   }
@@ -42,19 +39,7 @@ export function handleGetPersonal(input: GetPersonalInput) {
     data["personality"] = {
       core_values: personal.personality.core_values.map((v) => pickLocale(v, lang)),
       described_as: personal.personality.described_as.map((v) => pickLocale(v, lang)),
-      communication_style: pickLocale(personal.personality.communication_style, lang),
       decision_making: pickLocale(personal.personality.decision_making, lang),
-      behavioral_dislikes: personal.personality.behavioral_dislikes.map((v) => pickLocale(v, lang)),
-    };
-  }
-
-  if (section === "all" || section === "lifestyle") {
-    data["lifestyle"] = {
-      daily_rhythm: pickLocale(personal.lifestyle.daily_rhythm, lang),
-      favorite_environment: pickLocale(personal.lifestyle.favorite_environment, lang),
-      small_pleasures: pickLocale(personal.lifestyle.small_pleasures, lang),
-      situational_dislikes: pickLocale(personal.lifestyle.situational_dislikes, lang),
-      rest_style: pickLocale(personal.lifestyle.rest_style, lang),
     };
   }
 
@@ -67,7 +52,7 @@ export function registerGetPersonalTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Personal Background & Values",
       description:
-        "Returns Caio Barilli's approved public personal background: origin (São Paulo), languages (Portuguese native, English intermediate), core values, personality traits, communication style, decision-making approach, and everyday lifestyle preferences.",
+        "Returns Caio Barilli's approved public background: origin (São Paulo), languages (Portuguese native, English intermediate), tech origin story, social media policy, core values, and decision-making approach.",
       inputSchema: GetPersonalInputSchema,
       annotations: {
         readOnlyHint: true,

@@ -5,7 +5,6 @@ import { GetArticlesInputSchema } from "../../src/tools/get-articles.js";
 import { GetExperienceInputSchema } from "../../src/tools/get-experience.js";
 import { GetFaqInputSchema } from "../../src/tools/get-faq.js";
 import { GetGardenTopicInputSchema } from "../../src/tools/get-garden-topic.js";
-import { GetInterestsInputSchema } from "../../src/tools/get-interests.js";
 import { GetPersonalInputSchema } from "../../src/tools/get-personal.js";
 import { GetProfileInputSchema } from "../../src/tools/get-profile.js";
 import { GetProjectInputSchema } from "../../src/tools/get-project.js";
@@ -21,7 +20,6 @@ describe("strict Zod input validation", () => {
     expect(GetStackInputSchema.safeParse({ unknown: "x" }).success).toBe(false);
     expect(GetArticlesInputSchema.safeParse({ limit: 2, extra: "x" }).success).toBe(false);
     expect(GetPersonalInputSchema.safeParse({ extra: true }).success).toBe(false);
-    expect(GetInterestsInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetFaqInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetGardenTopicInputSchema.safeParse({ extra: true }).success).toBe(false);
     expect(GetAchievementsInputSchema.safeParse({ extra: true }).success).toBe(false);
@@ -41,7 +39,7 @@ describe("strict Zod input validation", () => {
     expect(GetArticlesInputSchema.safeParse({ topic: "a".repeat(41) }).success).toBe(false);
     expect(GetArticlesInputSchema.safeParse({ query: "a".repeat(65) }).success).toBe(false);
     expect(GetPersonalInputSchema.safeParse({ section: "private" }).success).toBe(false);
-    expect(GetInterestsInputSchema.safeParse({ section: "finance" }).success).toBe(false);
+    expect(GetPersonalInputSchema.safeParse({ section: "lifestyle" }).success).toBe(false);
     expect(GetFaqInputSchema.safeParse({ category: "secret" }).success).toBe(false);
     expect(GetGardenTopicInputSchema.safeParse({ id: "invalid" }).success).toBe(false);
     expect(GetGardenTopicInputSchema.safeParse({ competency: "" }).success).toBe(false);

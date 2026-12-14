@@ -50,8 +50,8 @@
       "domain": "ai-agents",
       "focus": "primary",
       "notes": {
-        "en": "Structured multi-agent workflows (Maintainer/Orchestrator/Executor), Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, LiteLLM (FinOps), Swarm (Neon & Hydrogen).",
-        "pt-br": "Workflows multiagente estruturados (Maintainer/Orquestrador/Executor), Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, LiteLLM (FinOps), Swarm (Neon e Hydrogen)."
+        "en": "Agentic workflows organized across planning, architecture, implementation, interface development, testing, performance analysis, auditing, and security, with Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign, and LiteLLM.",
+        "pt-br": "Workflows agênticos organizados em etapas de planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria e segurança, com Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign e LiteLLM."
       },
       "project_slugs": ["keeptask", "info4all"]
     },
@@ -236,8 +236,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Active study — not commercial production specialization.",
-        "pt-br": "Em estudo ativo — não é especialização comercial em produção."
+        "en": "Documented object-oriented programming foundation from formal education and earlier courses — not commercial production experience.",
+        "pt-br": "Base documentada em programação orientada a objetos pela formação acadêmica e cursos anteriores — não é experiência comercial em produção."
       },
       "project_slugs": []
     },
@@ -247,8 +247,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Active study — not commercial production specialization.",
-        "pt-br": "Em estudo ativo — não é especialização comercial em produção."
+        "en": "Documented object-oriented programming foundation and .NET / SQL Server background — not commercial production experience.",
+        "pt-br": "Base documentada em programação orientada a objetos e contato com .NET / SQL Server — não é experiência comercial em produção."
       },
       "project_slugs": []
     },
@@ -258,8 +258,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Recent exploration including Laravel Rust (Dec 2026) and the in-progress personal project LaRust Piano — not a consolidated specialization.",
-        "pt-br": "Em exploração recente incluindo Laravel Rust (dez/2026) e o projeto autoral em andamento LaRust Piano — não é especialização consolidada."
+        "en": "Used with Laravel Rust in the in-progress personal project LaRust Piano — not commercial production experience.",
+        "pt-br": "Utilizado com Laravel Rust no projeto autoral em desenvolvimento LaRust Piano — não é experiência comercial em produção."
       },
       "project_slugs": []
     }

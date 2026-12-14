@@ -18,12 +18,12 @@
       "id": "larust-piano-ongoing",
       "kind": "independent",
       "title": {
-        "en": "LaRust Piano (in-progress Laravel Rust project)",
-        "pt-br": "LaRust Piano (projeto autoral em andamento com Laravel Rust)"
+        "en": "LaRust Piano (in-progress personal project)",
+        "pt-br": "LaRust Piano (projeto autoral em desenvolvimento)"
       },
       "summary": {
-        "en": "Personal project in active development exploring Laravel Rust (Dec 2026), music/MIDI processing, sound synthesis, visual rendering, and DevSecOps practices.",
-        "pt-br": "Projeto autoral em desenvolvimento explorando Laravel Rust (dez/2026), processamento musical e MIDI, síntese sonora, renderização visual e práticas de DevSecOps."
+        "en": "Personal project in development inspired by Synthesia, combining Laravel and Rust to explore music processing, MIDI, note synchronization, and piano learning tracking. Planned features remain under development and are not completed.",
+        "pt-br": "Projeto autoral em desenvolvimento inspirado no Synthesia, combinando Laravel e Rust para explorar processamento musical, MIDI, sincronização de notas e acompanhamento do aprendizado de piano. Funcionalidades planejadas seguem em desenvolvimento e não estão concluídas."
       },
       "status": "ongoing"
     },
