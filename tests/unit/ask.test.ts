@@ -1010,7 +1010,7 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     const agenticRes = await handleAsk(
       askRequest(
         {
-          question: "Como o Caio utiliza agentes de IA no desenvolvimento de software?",
+          question: "Como utiliza agentes de IA?",
           locale: "pt-br",
           provider: "static",
         },
