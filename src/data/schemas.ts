@@ -280,7 +280,7 @@ export const ArticlesDataSchema = z
   .strict();
 export type ArticlesData = z.infer<typeof ArticlesDataSchema>;
 
-export const PersonalSectionSchema = z.enum(["all", "origin", "personality", "lifestyle"]);
+export const PersonalSectionSchema = z.enum(["all", "origin", "personality"]);
 export type PersonalSection = z.infer<typeof PersonalSectionSchema>;
 
 const PersonalLanguageSchema = z
@@ -297,15 +297,12 @@ export const PersonalDataSchema = z
       .object({
         city: LocalizedStringSchema,
         birth_year: z.number().int().min(1900).max(2100),
-        city_relationship: LocalizedStringSchema,
       })
       .strict(),
     languages: z.array(PersonalLanguageSchema).min(1),
     background: z
       .object({
-        formative_experiences: LocalizedStringSchema,
         tech_origin_story: LocalizedStringSchema,
-        public_positioning: LocalizedStringSchema,
         social_media_policy: LocalizedStringSchema,
       })
       .strict(),
@@ -313,125 +310,12 @@ export const PersonalDataSchema = z
       .object({
         core_values: z.array(LocalizedStringSchema).min(1),
         described_as: z.array(LocalizedStringSchema).min(1),
-        communication_style: LocalizedStringSchema,
         decision_making: LocalizedStringSchema,
-        behavioral_dislikes: z.array(LocalizedStringSchema).min(1),
-      })
-      .strict(),
-    lifestyle: z
-      .object({
-        daily_rhythm: LocalizedStringSchema,
-        favorite_environment: LocalizedStringSchema,
-        small_pleasures: LocalizedStringSchema,
-        situational_dislikes: LocalizedStringSchema,
-        rest_style: LocalizedStringSchema,
       })
       .strict(),
   })
   .strict();
 export type PersonalData = z.infer<typeof PersonalDataSchema>;
-
-export const InterestsSectionSchema = z.enum([
-  "all",
-  "hobbies",
-  "sports",
-  "music",
-  "gastronomy",
-  "travel",
-  "culture",
-]);
-export type InterestsSection = z.infer<typeof InterestsSectionSchema>;
-
-const AdmiredFigureSchema = z
-  .object({
-    name: z.string().min(1),
-    context: LocalizedStringSchema,
-  })
-  .strict();
-
-const CreatorItemSchema = z
-  .object({
-    name: z.string().min(1),
-    topics: z.array(z.string().min(1)).min(1),
-  })
-  .strict();
-
-export const InterestsDataSchema = z
-  .object({
-    hobbies: z
-      .object({
-        favorites: z.array(LocalizedStringSchema).min(1),
-        recent_discovery: LocalizedStringSchema,
-        hands_on_favorites: z.array(LocalizedStringSchema).min(1),
-        courses_and_side_creations: LocalizedStringSchema,
-        ideal_weekend: LocalizedStringSchema,
-        dislikes: z.array(LocalizedStringSchema).min(1),
-      })
-      .strict(),
-    sports: z
-      .object({
-        practiced: z.array(LocalizedStringSchema),
-        watched: z.array(LocalizedStringSchema),
-        admired_figures: z.array(AdmiredFigureSchema),
-        memorable_experiences: z.array(LocalizedStringSchema),
-        dislikes: z.array(LocalizedStringSchema),
-      })
-      .strict(),
-    music: z
-      .object({
-        profile: LocalizedStringSchema,
-        favorite_genres: z.array(LocalizedStringSchema).min(1),
-        single_favorite: LocalizedStringSchema.nullable(),
-        daily_context: LocalizedStringSchema,
-        notable_experiences: z.array(LocalizedStringSchema),
-        dislikes: z.array(LocalizedStringSchema),
-      })
-      .strict(),
-    gastronomy: z
-      .object({
-        culinary_influences: z.array(LocalizedStringSchema).min(1),
-        favorite_foods: z.array(LocalizedStringSchema).min(1),
-        favorite_drinks: z.array(LocalizedStringSchema).min(1),
-        disliked_drinks: z.array(LocalizedStringSchema),
-        cooking_and_habits: LocalizedStringSchema,
-        disliked_foods: z.array(LocalizedStringSchema),
-        sensory_notes: LocalizedStringSchema,
-      })
-      .strict(),
-    travel: z
-      .object({
-        style_preferences: LocalizedStringSchema,
-        current_interest: LocalizedStringSchema,
-        wishlist: z.array(LocalizedStringSchema),
-        dislikes_and_avoided: z.array(LocalizedStringSchema),
-      })
-      .strict(),
-    culture: z
-      .object({
-        movies_and_series: z.array(LocalizedStringSchema),
-        books: z
-          .object({
-            notable: z.array(LocalizedStringSchema),
-            recent_purchase: LocalizedStringSchema,
-            reading_habit: LocalizedStringSchema,
-          })
-          .strict(),
-        games: z
-          .object({
-            history: LocalizedStringSchema,
-            highlights: z.array(LocalizedStringSchema).min(1),
-            future_idea: LocalizedStringSchema,
-            competitive_exceptions: z.array(LocalizedStringSchema),
-          })
-          .strict(),
-        creators_followed: z.array(CreatorItemSchema).min(1),
-        entertainment_dislikes: z.array(LocalizedStringSchema),
-        opinions: z.array(LocalizedStringSchema),
-      })
-      .strict(),
-  })
-  .strict();
-export type InterestsData = z.infer<typeof InterestsDataSchema>;
 
 export const FaqCategorySchema = z.enum([
   "all",

@@ -63,9 +63,9 @@ All **10 tools** are **read-only** (`readOnlyHint: true`, `openWorldHint: false`
 | `get_project`      | `slug` (closed enum of 10 slugs), `lang?`                                                                                           | Structured case study: problem, solution, ownership scope, public metrics, highlights, ADRs, stack, and links.                                                                                               |
 | `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary\|exploring`)                                                                      | Technology matrix separating primary production stack, secondary/earlier stack, and active study / recent exploration (e.g., Rust), linked to `project_slugs`.                                               |
 | `get_articles`     | `lang?`, `limit?` (`1..10`, default `3`), `offset?` (`>= 0`, default `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Consolidated catalog of **17 Medium articles** (`original_language: "pt-br"`) with pagination (`total`, `total_available`, `has_more`) and filtering.                                                        |
-| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality\|lifestyle`, default `all`)                                                          | Approved public personal background: origin (São Paulo, birth year `1988`), languages, formative background, core values, personality, and lifestyle.                                                        |
-| `get_interests`    | `lang?`, `section?` (`all\|hobbies\|sports\|music\|gastronomy\|travel\|culture`, default `all`)                                     | Hobbies, sports (practiced vs. watched), music, gastronomy, travel preferences, and culture/entertainment (explicitly separating likes and dislikes).                                                        |
-| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, default `all`), `include_policy?` (default `true`)         | 6 curated FAQs plus an evidence-based `capability_policy` separating `proven_production`, `project_experience`, and `active_study`.                                                                          |
+| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality`, default `all`)                                                                     | Approved public background: origin (São Paulo, birth year `1988`), languages, tech origin story, social media policy, core values, and decision-making approach.                                             |
+| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, default `all`), `include_policy?` (default `true`)         | Curated FAQs plus an evidence-based `capability_policy` separating `proven_production`, `project_experience`, and `active_study`.                                                                            |
+| `get_garden_topic` | `lang?`, `id?` (closed enum of 14 topic ids), `competency?`                                                                         | Complete bilingual narratives from the 14 Portfolio Garden competency modals (individually by id/competency, or a compact index of all 14 topics).                                                           |
 | `get_achievements` | `lang?`                                                                                                                             | Verifiable professional milestones (preserving accurate status such as open PRs), career turning point, and practical non-coding skills.                                                                     |
 
 ### `get_articles` Pagination & Filters
@@ -84,7 +84,7 @@ The Medium catalog consolidates **17 published technical articles** covering hom
 
 - **`recruiter_brief`** (`lang?`, `role_focus?`, default `"fullstack"`): 30-second recruiting brief grounded strictly in tool outputs.
 - **`architecture_deep_dive`** (`project_slug`, `lang?`): senior interview deep dive covering ADRs, ownership boundaries, and trade-offs.
-- **`get_to_know_caio`** (`lang?`): natural, human introduction combining `get_profile`, `get_personal`, `get_interests`, `get_achievements`, and `get_faq` while respecting privacy and distinguishing proven production experience from projects and active studies.
+- **`get_to_know_caio`** (`lang?`): natural, human introduction combining `get_profile`, `get_personal`, `get_achievements`, and `get_faq` while respecting privacy and distinguishing proven production experience from projects and active studies.
 
 ### Example Prompts to Try
 
@@ -93,7 +93,7 @@ The Medium catalog consolidates **17 published technical articles** covering hom
 3. _"List Caio's flagship projects using Laravel or Terraform and tell me which ones are active vs. paused."_
 4. _"Walk me through the architecture decisions (ADRs) and ownership scope on Keeptask and PHParrot."_
 5. _"List Caio's Medium articles in the `devops-iac` category or related to `phporto`, using pagination to browse all 17 posts."_
-6. _"Tell me about Caio beyond his resume: his origin (São Paulo, born in 1988), core values, hobbies, sports, and what he dislikes."_
+6. _"Tell me about Caio's background: his origin (São Paulo, born in 1988), languages, core values, and technical trajectory in the Portfolio Garden."_
 7. _"Based on Caio's FAQ and capability policy, what is proven in production versus what is active study, and what are his main milestones?"_
 
 ---
@@ -110,9 +110,9 @@ All data is bundled statically from **10 Zod-validated bilingual JSON files** (`
 | `data/projects.json`     | 10 documented portfolio projects with tier, status, metrics, ADRs, ownership scope, and links.                                                                                                |
 | `data/stack.json`        | Technology matrix by domain and focus (`primary`, `secondary`, `exploring`).                                                                                                                  |
 | `data/articles.json`     | 17 consolidated Medium articles (`original_language: "pt-br"`) with categories, topics, series, related projects, and featured flags.                                                         |
-| `data/personal.json`     | Approved public origin (São Paulo, `birth_year: 1988`), languages, formative background, values, personality traits, and lifestyle preferences.                                               |
-| `data/interests.json`    | Structured hobbies, sports, music, gastronomy, travel, and culture/entertainment (explicitly separating likes and dislikes).                                                                  |
-| `data/faq.json`          | 6 curated FAQs and the evidence-based `capability_policy` (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).                                                    |
+| `data/personal.json`     | Approved public origin (São Paulo, `birth_year: 1988`), languages, tech origin story, social media policy, core values, and decision-making approach.                                         |
+| `data/garden.json`       | 14 bilingual competency modals from the Portfolio Garden (PHP, JS/TS, Linux, Frontend, Cloud, Containers, Terraform, Laravel, Databases, Architecture, APIs, Quality, CI/CD, Agentic AI).     |
+| `data/faq.json`          | Curated FAQs and the evidence-based `capability_policy` (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).                                                      |
 | `data/achievements.json` | Verifiable milestones (preserving real status such as open pull requests), career turning point, and practical non-coding skills.                                                             |
 
 ---
@@ -125,7 +125,7 @@ In addition to `/mcp`, the Worker exposes **`POST https://mcp.caiobarilli.worker
 
 ```json
 {
-  "question": "What are Caio's hobbies and personal values?",
+  "question": "How does Caio work with Agentic AI and software architecture?",
   "locale": "en",
   "provider": "static",
   "tool": null,
@@ -147,8 +147,8 @@ In addition to `/mcp`, the Worker exposes **`POST https://mcp.caiobarilli.worker
 To stay within token and latency budgets and avoid injecting full employment timelines into generic questions, `/ask` loads the core technical profile context (`get_profile`, `get_stack`, `list_projects`, plus `get_articles` featured posts — or keyword-filtered matches / a compact 17-post index when asking about articles) and dynamically injects additional datasets on demand:
 
 - `get_experience` (scoped to `primary`, `earlier`, `education`, or `certifications` — summarizing technical outcomes and pointing to the official Experience page and résumé PDFs for employer/role timelines)
-- `get_personal` (origin, birth year, languages, values, personality, lifestyle)
-- `get_interests` (automatically scoped to `hobbies`, `sports`, `music`, `gastronomy`, `travel`, `culture`, or `all`)
+- `get_personal` (origin, birth year, languages, values, decision-making)
+- `get_garden_topic` (selective retrieval of the relevant Portfolio Garden competency modal or compact index)
 - `get_faq` (FAQs and capability policy)
 - `get_achievements` (milestones, turning point, non-coding skills)
 
@@ -162,7 +162,7 @@ Explicit `tool` and `args` fields can also target any of the 10 tools directly.
 curl -sS -X POST "https://mcp.caiobarilli.workers.dev/ask" \
   -H "Content-Type: application/json" \
   -H "Origin: https://caiobarilli.github.io" \
-  -d '{"question":"What are Caio\u0027s hobbies and personal values?","locale":"en","provider":"cloudflare"}'
+  -d '{"question":"How does Caio work with Agentic AI and software architecture?","locale":"en","provider":"cloudflare"}'
 ```
 
 ---

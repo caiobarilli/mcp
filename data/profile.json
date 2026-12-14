@@ -20,8 +20,8 @@
       "pt-br": "DevOps, Cloud e Infraestrutura como Código (Docker, Terraform, AWS, GitHub Actions, DevSecOps)"
     },
     {
-      "en": "Agentic AI workflows with Maintainer/Orchestrator/Executor separation, context engineering, guardrails, MCP, and automated testing",
-      "pt-br": "Workflows agênticos com separação entre Maintainer, Orquestrador e Executor, engenharia de contexto, guardrails, MCP e testes automatizados"
+      "en": "Agentic AI workflows covering planning, architecture, implementation, interfaces, testing, performance analysis, auditing, security, context engineering, MCP, and automated testing",
+      "pt-br": "Workflows agênticos cobrindo planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria, segurança, engenharia de contexto, MCP e testes automatizados"
     }
   ],
   "availability": {
@@ -46,8 +46,8 @@
       "pt-br": "Construiu o Keeptask — plataforma B2B com web em Laravel e app nativo para iOS e Android — com um fluxo agêntico em que planos, testes, ADRs e revisão humana mantêm cada decisão documentada."
     },
     {
-      "en": "Also built personal local-first tooling such as PHPorto (a PHP panel for Windows to manage local Ollama, currently paused) and PHParrot to validate architectures locally before cloud spend.",
-      "pt-br": "Também construiu ferramentas pessoais locais como o PHPorto (um painel PHP para Windows que gerencia Ollama local, atualmente pausado) e o PHParrot para validar arquiteturas localmente antes de subir infraestrutura."
+      "en": "Also built personal local-first tooling such as PHPorto (a local-only PHP browser panel for Windows to manage WSL commands, Hyper-V VMs, allowlisted Windows admin actions, app installs, and a local Ollama instance, currently paused) and PHParrot to validate architectures locally before cloud spend.",
+      "pt-br": "Também construiu ferramentas pessoais locais como o PHPorto (painel PHP para Windows em localhost para gerenciar comandos no WSL, VMs Hyper-V, ações administrativas via allowlist, instalação de aplicativos e instância local do Ollama, atualmente pausado) e o PHParrot para validar arquiteturas localmente antes de subir infraestrutura."
     }
   ],
   "links": {

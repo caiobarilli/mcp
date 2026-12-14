@@ -8,7 +8,6 @@ import { GetArticlesInputSchema } from "../tools/get-articles.js";
 import { GetExperienceInputSchema } from "../tools/get-experience.js";
 import { GetFaqInputSchema, handleGetFaq } from "../tools/get-faq.js";
 import { GetGardenTopicInputSchema, handleGetGardenTopic } from "../tools/get-garden-topic.js";
-import { GetInterestsInputSchema, handleGetInterests } from "../tools/get-interests.js";
 import { GetPersonalInputSchema, handleGetPersonal } from "../tools/get-personal.js";
 import { GetProfileInputSchema } from "../tools/get-profile.js";
 import { GetStackInputSchema } from "../tools/get-stack.js";
@@ -193,7 +192,6 @@ type Section =
   | { tool: "get_articles"; data: ArticlesSectionData }
   | { tool: "get_project"; data: ReturnType<typeof handleGetProject> }
   | { tool: "get_personal"; data: ReturnType<typeof handleGetPersonal> }
-  | { tool: "get_interests"; data: ReturnType<typeof handleGetInterests> }
   | { tool: "get_faq"; data: ReturnType<typeof handleGetFaq> }
   | { tool: "get_garden_topic"; data: ReturnType<typeof handleGetGardenTopic> }
   | { tool: "get_achievements"; data: ReturnType<typeof handleGetAchievements> };
@@ -228,10 +226,6 @@ const TOOL_ROUTES: Record<SectionTool, (input: unknown) => Section> = {
   get_personal: (input) => ({
     tool: "get_personal",
     data: handleGetPersonal(GetPersonalInputSchema.parse(input)),
-  }),
-  get_interests: (input) => ({
-    tool: "get_interests",
-    data: handleGetInterests(GetInterestsInputSchema.parse(input)),
   }),
   get_faq: (input) => ({
     tool: "get_faq",
@@ -348,54 +342,20 @@ function selectArticlesForAsk(lang: Locale, question?: string): ArticlesSectionD
   return handleGetArticlesCompactIndex(lang);
 }
 
-function detectInterestsSection(
-  question: string,
-): "all" | "hobbies" | "sports" | "music" | "gastronomy" | "travel" | "culture" {
-  if (/esporte|sport|skate|futebol|soccer|monociclo|muscula/i.test(question)) {
-    return "sports";
-  }
-  if (/m[uú]sica|music|jazz|reggae|show|sertanejo|funk|gospel/i.test(question)) {
-    return "music";
-  }
-  if (/comida|food|bebida|drink|cozinha|cook|prato|pizza|gastron|cogumelo/i.test(question)) {
-    return "gastronomy";
-  }
-  if (/viage|travel|destino|resort|trist[aã]o/i.test(question)) {
-    return "travel";
-  }
-  if (/filme|movie|s[eé]rie|livro|book|jogo|game|criador|canal|tiktok|aposta/i.test(question)) {
-    return "culture";
-  }
-  if (/hobbi|passatempo|jardin|planta|calopsita|fim de semana/i.test(question)) {
-    return "hobbies";
-  }
-  return "all";
-}
-
 function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
   if (!question) {
     return [];
   }
   const extra: Section[] = [];
   if (
-    /pessoal|personal|origem|origin|idioma|language|valor|value|personalidade|personality|rotina|routine|home office/i.test(
+    /pessoal|personal|origem|origin|\bidiomas?\b|spoken language|valor|value|personalidade|personality/i.test(
       question,
     )
   ) {
     extra.push({ tool: "get_personal", data: handleGetPersonal({ lang, section: "all" }) });
   }
   if (
-    /hobbi|interesse|interest|esporte|sport|skate|futebol|soccer|m[uú]sica|music|comida|food|bebida|drink|viage|travel|filme|movie|s[eé]rie|livro|book|jogo|game|gosta|desgosta|like|dislike|jardin|planta/i.test(
-      question,
-    )
-  ) {
-    extra.push({
-      tool: "get_interests",
-      data: handleGetInterests({ lang, section: detectInterestsSection(question) }),
-    });
-  }
-  if (
-    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agente|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role/i.test(
+    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role|open.?source|e-?commerce|larust|particip|involved/i.test(
       question,
     )
   ) {
@@ -405,7 +365,7 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
     });
   }
   if (
-    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i.test(
+    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open.?source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i.test(
       question,
     )
   ) {
@@ -418,7 +378,11 @@ function onDemandExperienceSection(lang: Locale, question?: string): Section[] {
   if (!question) {
     return [];
   }
-  if (/\b(mba|fiap|senac|forma[cç][aã]o|gradua[cç][aã]o|education|degree|academ)/i.test(question)) {
+  if (
+    /\b(mba|fiap|senac|forma[cç][aã]o|gradua[cç][aã]o|education|educational|degree|academ)/i.test(
+      question,
+    )
+  ) {
     return [{ tool: "get_experience", data: handleGetExperience({ lang, section: "education" }) }];
   }
   if (/certifica[cç]|certificado|certification|curso|course/i.test(question)) {
@@ -463,7 +427,7 @@ const GARDEN_TOPIC_MATCHERS: { id: GardenTopicId; match: RegExp }[] = [
   {
     id: "monstera",
     match:
-      /\bmonstera\b|costela-de-ad[aã]o|arquitetura de software|software architecture|clean code|clean architecture|rodrigo branas|\bsolid\b|\bddd\b|\bcqrs\b|event sourcing|design pattern|\bsoap\b/i,
+      /\bmonstera\b|costela-de-ad[aã]o|arquitetura de software|software architecture|clean code|clean architecture|rodrigo branas|\bsolid\b|\bddd\b|\bcqrs\b|event sourcing|design pattern|\bsoap\b|agentes? de ia|ai agents?/i,
   },
   {
     id: "oregano",
@@ -473,12 +437,12 @@ const GARDEN_TOPIC_MATCHERS: { id: GardenTopicId; match: RegExp }[] = [
   {
     id: "salvia",
     match:
-      /\bs[aá]lvia\b|\bsage\b|qualidade de software|software quality|phpunit|\bpest\b|phpstan|larastan|php-cs-fixer|plopjs|husky|lint-staged|testing library|boilerplate|testes? automatizad/i,
+      /\bs[aá]lvia\b|\bsage\b|qualidade de software|software quality|qualidade do software|quality of the software|phpunit|\bpest\b|phpstan|larastan|php-cs-fixer|plopjs|husky|lint-staged|testing library|boilerplate|testes? automatizad/i,
   },
   {
     id: "espada",
     match:
-      /\bespada\b|snake plant|ci\/cd|\bcicd\b|devsecops|observabil|jenkins|gitlab|github actions|azure web app|trivy|\bsbom\b/i,
+      /\bespada\b|snake plant|ci\/cd|\bcicd\b|devsecops|devops|observabil|jenkins|gitlab|github actions|azure web app|trivy|\bsbom\b/i,
   },
   {
     id: "coleus",
@@ -488,7 +452,7 @@ const GARDEN_TOPIC_MATCHERS: { id: GardenTopicId; match: RegExp }[] = [
   {
     id: "tomate",
     match:
-      /\btomate\b|cherry tomato|cloud computing|virtualiza[cç][aã]o|virtualization|vmware|hypervisor|nuvem|\baws\b/i,
+      /\btomate\b|cherry tomato|cloud computing|computa[cç][aã]o em nuvem|virtualiza[cç][aã]o|virtualization|vmware|hypervisor|nuvem|\bcloud\b|infraestrutura|infrastructure|\baws\b/i,
   },
   {
     id: "orquidea",
@@ -520,7 +484,7 @@ function detectGardenTopicId(question: string): GardenTopicId | null {
 }
 
 function isGardenIndexQuery(question: string): boolean {
-  return /portfolio garden|jardim digital|modais do jardim|plantas do jardim|garden topic|garden modal/i.test(
+  return /portfolio garden|jardim digital|modais do jardim|plantas do jardim|garden topic|garden modal|trajet[oó]ria na tecnologia|career in technology/i.test(
     question,
   );
 }
@@ -554,7 +518,18 @@ function retrieveSections(
     ...onDemandPersonalSections(lang, question),
     ...onDemandGardenSection(lang, question),
   ];
-  const targeted = targetSection(lang, tool, rawArgs);
+  const isBroadArticlesTarget =
+    tool === "get_articles" &&
+    (!rawArgs ||
+      (rawArgs["category"] === undefined &&
+        rawArgs["topic"] === undefined &&
+        rawArgs["project"] === undefined &&
+        rawArgs["featured"] === undefined &&
+        rawArgs["query"] === undefined &&
+        (rawArgs["offset"] === undefined || rawArgs["offset"] === 0)));
+  const targeted = isBroadArticlesTarget
+    ? ({ tool: "get_articles", data: handleGetArticlesCompactIndex(lang) } as Section)
+    : targetSection(lang, tool, rawArgs);
   if (targeted) {
     return {
       sections: [targeted, ...sections.filter((s) => s.tool !== targeted.tool)],
@@ -579,17 +554,12 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   { match: /artigo|article|medium|texto|post/i, tool: "get_articles" },
   {
     match:
-      /pessoal|personal|origem|origin|idioma|spoken language|valor|value|personalidade|personality|rotina|routine|home office/i,
+      /pessoal|personal|origem|origin|idioma|spoken language|valor|value|personalidade|personality/i,
     tool: "get_personal",
   },
   {
     match:
-      /hobbi|interesse|interest|esporte|sport|skate|futebol|soccer|m[uú]sica|music|comida|food|bebida|drink|viage|travel|filme|movie|s[eé]rie|livro|book|jogo|game|gosta|desgosta|like|dislike|jardin|planta/i,
-    tool: "get_interests",
-  },
-  {
-    match:
-      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agente|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab/i,
+      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|open.?source|e-?commerce|larust|particip|involved/i,
     tool: "get_faq",
   },
   {
@@ -635,25 +605,28 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
         ? "Nenhuma tecnologia encontrada para o filtro informado."
         : "No technologies matched the requested filter.";
     }
-    const primary = items.filter((item) => item.focus === "primary");
-    const secondary = items.filter((item) => item.focus === "secondary");
-    const exploring = items.filter((item) => item.focus === "exploring");
+    const domainLabels: Record<string, string> = isPt
+      ? {
+          backend: "Backend",
+          "frontend-legacy": "Frontend · JavaScript & TypeScript",
+          "devops-iac": "DevOps, Cloud & IaC",
+          "ai-agents": "IA & Agentes",
+        }
+      : {
+          backend: "Backend",
+          "frontend-legacy": "Frontend · JavaScript & TypeScript",
+          "devops-iac": "DevOps, Cloud & IaC",
+          "ai-agents": "AI & Agents",
+        };
+    const domainOrder = ["backend", "frontend-legacy", "devops-iac", "ai-agents"];
     const lines: string[] = [];
-    if (primary.length > 0) {
-      lines.push(isPt ? "Tecnologias principais:" : "Primary technologies:");
-      for (const item of primary) {
-        lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
+    for (const domain of domainOrder) {
+      const domainItems = items.filter((item) => item.domain === domain);
+      if (domainItems.length === 0) {
+        continue;
       }
-    }
-    if (secondary.length > 0) {
-      lines.push(isPt ? "Tecnologias secundárias:" : "Secondary technologies:");
-      for (const item of secondary) {
-        lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
-      }
-    }
-    if (exploring.length > 0) {
-      lines.push(isPt ? "Em estudo / exploração:" : "Active study / exploration:");
-      for (const item of exploring) {
+      lines.push(`${domainLabels[domain] ?? domain}:`);
+      for (const item of domainItems) {
         lines.push(item.notes ? `- ${item.name}: ${item.notes}` : `- ${item.name}`);
       }
     }
@@ -731,12 +704,7 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
     }
     const lines: string[] = [isPt ? "Artigos:" : "Articles:"];
     for (const article of articles) {
-      const summary = "summary" in article ? article.summary : undefined;
-      lines.push(
-        summary
-          ? `- ${article.title} (${article.published_at}): ${summary} — ${article.url}`
-          : `- ${article.title} (${article.published_at}) — ${article.url}`,
-      );
+      lines.push(`- ${article.title} — ${article.url}`);
     }
     const totalAvailable = section.data.data.total_available;
     if (totalAvailable > articles.length) {
@@ -766,11 +734,10 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
   if (section.tool === "get_personal") {
     const data = section.data.data;
     const lines: string[] = [isPt ? "Perfil pessoal:" : "Personal profile:"];
-    const origin = data["origin"] as
-      { city: string; birth_year: number; city_relationship: string } | undefined;
+    const origin = data["origin"] as { city: string; birth_year: number } | undefined;
     if (origin) {
       lines.push(
-        `- ${isPt ? "Origem" : "Origin"}: ${origin.city} (${isPt ? "nascido em" : "born in"} ${String(origin.birth_year)}). ${origin.city_relationship}`,
+        `- ${isPt ? "Origem" : "Origin"}: ${origin.city} (${isPt ? "nascido em" : "born in"} ${String(origin.birth_year)}).`,
       );
     }
     const languages = data["languages"] as { name: string; level: string }[] | undefined;
@@ -780,72 +747,13 @@ function formatStaticSection(section: Section, lang: AskLocale): string {
       );
     }
     const personality = data["personality"] as
-      { core_values: string[]; described_as: string[]; communication_style: string } | undefined;
+      { core_values: string[]; described_as: string[]; decision_making: string } | undefined;
     if (personality) {
       lines.push(`- ${isPt ? "Valores" : "Values"}: ${personality.core_values.join(", ")}`);
       lines.push(
         `- ${isPt ? "Personalidade" : "Personality"}: ${personality.described_as.join(", ")}`,
       );
-      lines.push(`- ${isPt ? "Comunicação" : "Communication"}: ${personality.communication_style}`);
-    }
-    const lifestyle = data["lifestyle"] as { daily_rhythm: string } | undefined;
-    if (lifestyle) {
-      lines.push(`- ${isPt ? "Cotidiano" : "Lifestyle"}: ${lifestyle.daily_rhythm}`);
-    }
-    return lines.join("\n");
-  }
-
-  if (section.tool === "get_interests") {
-    const data = section.data.data;
-    const lines: string[] = [
-      isPt ? "Interesses, gostos e desgostos:" : "Interests, likes & dislikes:",
-    ];
-    const sports = data["sports"] as
-      { practiced: string[]; watched: string[]; dislikes: string[] } | undefined;
-    if (sports) {
-      lines.push(
-        `- ${isPt ? "Esportes praticados" : "Practiced sports"}: ${sports.practiced.join(", ")}`,
-      );
-      lines.push(
-        `- ${isPt ? "Esportes acompanhados" : "Watched sports"}: ${sports.watched.length === 0 ? (isPt ? "Nenhum" : "None") : sports.watched.join(", ")}`,
-      );
-      lines.push(
-        `- ${isPt ? "Esportes que não gosta" : "Disliked sports"}: ${sports.dislikes.join(", ")}`,
-      );
-    }
-    const hobbies = data["hobbies"] as { favorites: string[]; dislikes: string[] } | undefined;
-    if (hobbies) {
-      lines.push(`- ${isPt ? "Hobbies" : "Hobbies"}: ${hobbies.favorites.join("; ")}`);
-      lines.push(
-        `- ${isPt ? "Evita em lazer" : "Leisure dislikes"}: ${hobbies.dislikes.join("; ")}`,
-      );
-    }
-    const music = data["music"] as { favorite_genres: string[]; dislikes: string[] } | undefined;
-    if (music) {
-      lines.push(
-        `- ${isPt ? "Música" : "Music"}: ${music.favorite_genres.join(", ")} (${isPt ? "evita" : "avoids"}: ${music.dislikes.join(", ")})`,
-      );
-    }
-    const gastronomy = data["gastronomy"] as
-      { favorite_foods: string[]; disliked_foods: string[] } | undefined;
-    if (gastronomy) {
-      lines.push(
-        `- ${isPt ? "Gastronomia (gosta)" : "Food likes"}: ${gastronomy.favorite_foods.join("; ")}`,
-      );
-      lines.push(
-        `- ${isPt ? "Gastronomia (evita)" : "Food dislikes"}: ${gastronomy.disliked_foods.join("; ")}`,
-      );
-    }
-    const travel = data["travel"] as { style_preferences: string } | undefined;
-    if (travel) {
-      lines.push(`- ${isPt ? "Viagens" : "Travel"}: ${travel.style_preferences}`);
-    }
-    const culture = data["culture"] as
-      { movies_and_series: string[]; entertainment_dislikes: string[] } | undefined;
-    if (culture) {
-      lines.push(
-        `- ${isPt ? "Cultura" : "Culture"}: ${culture.movies_and_series.join(", ")} (${isPt ? "evita" : "avoids"}: ${culture.entertainment_dislikes.join("; ")})`,
-      );
+      lines.push(`- ${isPt ? "Decisão" : "Decision making"}: ${personality.decision_making}`);
     }
     return lines.join("\n");
   }
@@ -962,16 +870,19 @@ function serializeArticlesContext(data: ArticlesSectionData): string {
   }
 
   const compactItems = data.data.articles.map((article) => ({
-    slug: article.slug,
     title: article.title,
-    published_at: article.published_at,
-    ...(article.category !== undefined ? { category: article.category } : {}),
+    url: article.url,
   }));
+
+  const compactMeta = {
+    lang: data.meta.lang,
+    source_url: data.meta.source_url,
+  };
 
   const kept: typeof compactItems = [];
   for (const item of compactItems) {
     const candidate = JSON.stringify({
-      meta: data.meta,
+      meta: compactMeta,
       data: {
         total: kept.length + 1,
         total_available: data.data.total_available,
@@ -986,7 +897,7 @@ function serializeArticlesContext(data: ArticlesSectionData): string {
   }
 
   return JSON.stringify({
-    meta: data.meta,
+    meta: compactMeta,
     data: {
       total: kept.length,
       total_available: data.data.total_available,
@@ -1088,6 +999,41 @@ function serializeGardenContext(
   });
 }
 
+function serializeProjectsContext(data: ReturnType<typeof handleListProjects>): string {
+  const full = JSON.stringify(data);
+  if (full.length <= MAX_SECTION_CONTEXT_CHARS) {
+    return full;
+  }
+  const compact = data.data.projects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    year: p.year,
+    status: p.status,
+    type: p.type,
+    summary: p.summary,
+  }));
+  return JSON.stringify({
+    meta: data.meta,
+    data: { total: compact.length, projects: compact },
+  });
+}
+
+function serializeStackContext(data: ReturnType<typeof handleGetStack>): string {
+  const full = JSON.stringify(data);
+  if (full.length <= MAX_SECTION_CONTEXT_CHARS) {
+    return full;
+  }
+  const compact = data.data.items.map((item) => ({
+    name: item.name,
+    domain: item.domain,
+    focus: item.focus,
+  }));
+  return JSON.stringify({
+    meta: data.meta,
+    data: { total: compact.length, items: compact },
+  });
+}
+
 function contextBlock(sections: Section[], question?: string): string {
   return sections
     .map((s) => {
@@ -1096,7 +1042,11 @@ function contextBlock(sections: Section[], question?: string): string {
           ? serializeArticlesContext(s.data)
           : s.tool === "get_garden_topic"
             ? serializeGardenContext(s.data, question)
-            : JSON.stringify(s.data).slice(0, MAX_SECTION_CONTEXT_CHARS);
+            : s.tool === "list_projects"
+              ? serializeProjectsContext(s.data)
+              : s.tool === "get_stack"
+                ? serializeStackContext(s.data)
+                : JSON.stringify(s.data).slice(0, MAX_SECTION_CONTEXT_CHARS);
       return `### ${s.tool}\n${body}`;
     })
     .join("\n\n");
@@ -1104,8 +1054,8 @@ function contextBlock(sections: Section[], question?: string): string {
 
 const SYSTEM_PROMPT: Record<AskLocale, string> = {
   "pt-br":
-    "Você responde perguntas sobre o Caio Barilli usando EXCLUSIVAMENTE o contexto JSON fornecido. Não invente informações, níveis de proficiência ou nomes de empregadores e clientes. Não afirme que consultou links externos em tempo real quando apenas fornecer o endereço. Foque em competências, tecnologias, projetos e resultados técnicos. Para perguntas sobre empregadores, cargos específicos ou histórico empregatício detalhado, oriente o visitante à página Experiência ou ao currículo oficial (links no contexto). Mencione disponibilidade profissional apenas de forma factual quando perguntado. Se a resposta não estiver no contexto, diga que não sabe. Responda em português do Brasil, de forma direta e curta.",
-  en: "You answer questions about Caio Barilli using ONLY the provided JSON context. Never invent facts, proficiency levels, or employer/client names. Never claim you accessed external URLs in real time when only sharing their link. Focus on competencies, technologies, projects, and technical outcomes. For questions about specific employers, job titles, or detailed employment history, direct the visitor to the official Experience page or résumé PDF links in the context. Keep professional availability factual only when relevant or asked. If the answer is not in the context, say you do not know. Answer in English, directly and briefly.",
+    "Você responde perguntas sobre o Caio Barilli usando EXCLUSIVAMENTE o contexto JSON fornecido. Não invente informações, níveis de proficiência ou nomes de empregadores e clientes. Não afirme que consultou links externos em tempo real quando apenas fornecer o endereço. Foque em competências, tecnologias, projetos e resultados técnicos. Ao listar artigos do Medium, apresente exclusivamente os títulos originais e links sem resumos ou interpretações. Ao falar de agentes de IA, apresente as etapas de trabalho sem detalhar divisão interna entre Maintainer, Orquestrador e Executor. Para perguntas sobre empregadores, cargos específicos ou histórico empregatício detalhado, oriente o visitante à página Experiência ou ao currículo oficial (links no contexto). Mencione disponibilidade profissional apenas de forma factual quando perguntado. Se a resposta não estiver no contexto, informe objetivamente que não há informação documentada suficiente. Responda em português do Brasil, de forma direta e curta.",
+  en: "You answer questions about Caio Barilli using ONLY the provided JSON context. Never invent facts, proficiency levels, or employer/client names. Never claim you accessed external URLs in real time when only sharing their link. Focus on competencies, technologies, projects, and technical outcomes. When listing Medium articles, return exclusively the original titles and links without summaries or interpretations. When describing AI agents, present the engineering stages without detailing internal Maintainer, Orchestrator, and Executor role splits. For questions about specific employers, job titles, or detailed employment history, direct the visitor to the official Experience page or résumé PDF links in the context. Keep professional availability factual only when relevant or asked. If the answer is not in the context, state objectively that there is no documented information available. Answer in English, directly and briefly.",
 };
 
 function extractLlmText(result: unknown): string | null {
@@ -1141,7 +1091,11 @@ async function llmAnswer(
       if (!env.AI) {
         return null;
       }
-      const result = await env.AI.run(WORKERS_AI_MODEL, { messages });
+      const result = await env.AI.run(WORKERS_AI_MODEL, {
+        messages,
+        temperature: 0.2,
+        max_tokens: 1_024,
+      });
       const answer = extractLlmText(result);
       return answer ? { answer, provider: "cloudflare" } : null;
     }

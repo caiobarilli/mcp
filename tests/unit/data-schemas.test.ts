@@ -10,7 +10,6 @@ describe("data schemas and factual integrity", () => {
     expect(data.projects.projects).toHaveLength(10);
     expect(data.articles.articles).toHaveLength(17);
     expect(data.personal.languages).toHaveLength(2);
-    expect(data.interests.culture.creators_followed).toHaveLength(14);
     expect(data.faq.faqs.length).toBeGreaterThanOrEqual(6);
     expect(data.garden.topics).toHaveLength(14);
     expect(data.achievements.milestones.length).toBeGreaterThanOrEqual(5);
@@ -59,18 +58,12 @@ describe("data schemas and factual integrity", () => {
       "Calmo",
     ]);
 
-    // Sports: watched = none, memorable_experiences = none
-    expect(data.interests.sports.watched).toEqual([]);
-    expect(data.interests.sports.memorable_experiences).toEqual([]);
-    expect(data.interests.sports.dislikes.map((d) => d["pt-br"])).toContain("Futebol");
-
-    // Hermes Agent PR must stay open_pr (never merged)
     const hermesPr = data.achievements.milestones.find((m) => m.id === "hermes-agent-pr-160350");
     expect(hermesPr?.status).toBe("open_pr");
 
-    // Studies separated from proven production in FAQ policy
-    expect(data.faq.capability_policy.active_study).toContain("C#");
-    expect(data.faq.capability_policy.active_study).toContain("Java");
+    expect(data.faq.capability_policy.active_study).not.toContain("C#");
+    expect(data.faq.capability_policy.active_study).not.toContain("Java");
+    expect(data.faq.capability_policy.active_study).not.toContain("Kubernetes");
     expect(data.faq.capability_policy.proven_production).not.toContain("C#");
     expect(data.faq.capability_policy.proven_production).not.toContain("Java");
 
@@ -78,7 +71,6 @@ describe("data schemas and factual integrity", () => {
     expect(data.personal.origin.birth_year).toBe(1988);
     const serialized = JSON.stringify({
       personal: data.personal,
-      interests: data.interests,
       faq: data.faq,
       achievements: data.achievements,
     });
@@ -131,10 +123,12 @@ describe("data schemas and factual integrity", () => {
     for (const id of ["php", "python", "javascript", "typescript", "java", "csharp", "c", "rust"]) {
       expect(stackById.has(id), `Missing language in stack.json: ${id}`).toBe(true);
     }
-    // Rust must stay recent exploration, never primary/proven production
     expect(stackById.get("rust")?.focus).toBe("exploring");
     expect(data.faq.capability_policy.proven_production).not.toContain("Rust");
-    expect(data.faq.capability_policy.active_study.some((entry) => /rust/i.test(entry))).toBe(true);
+    expect(data.faq.capability_policy.active_study.some((entry) => /rust/i.test(entry))).toBe(
+      false,
+    );
+    expect(stackById.get("rust")?.notes?.["pt-br"]).toContain("LaRust Piano");
 
     // Tech Lead count (3 roles)
     const techLeadCount = data.experience.earlier_roles.filter((role) => role.is_tech_lead).length;

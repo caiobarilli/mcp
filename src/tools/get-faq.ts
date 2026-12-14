@@ -9,6 +9,7 @@ export const GetFaqInputSchema = z
     lang: LocaleSchema.default("en"),
     category: FaqCategorySchema.default("all"),
     include_policy: z.boolean().default(true),
+    tag: z.string().trim().min(1).max(40).optional(),
   })
   .strict();
 
@@ -16,10 +17,15 @@ export type GetFaqInput = z.infer<typeof GetFaqInputSchema>;
 
 export function handleGetFaq(input: GetFaqInput) {
   const { meta, faq } = getPortfolioData();
-  const { lang, category, include_policy } = input;
+  const { lang, category, include_policy, tag } = input;
+  const normalizedTag = tag?.toLowerCase();
 
   const filteredFaqs = faq.faqs
     .filter((item) => category === "all" || item.category === category)
+    .filter(
+      (item) =>
+        normalizedTag === undefined || item.tags.some((t) => t.toLowerCase() === normalizedTag),
+    )
     .map((item) => ({
       id: item.id,
       category: item.category,

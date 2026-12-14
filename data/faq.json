@@ -20,14 +20,7 @@
       "Data Lakehouse (dbt, Trino, MinIO, Prefect)",
       "Agentic AI & MCP (Claude Code, Hermes Agent, Google Antigravity, OpenDesign, LiteLLM)"
     ],
-    "active_study": [
-      "C#",
-      "Java",
-      "Rust / Laravel Rust (recent exploration)",
-      "Kubernetes",
-      "AWS certifications",
-      "Hyper-V / VMware virtualization"
-    ],
+    "active_study": ["AWS certifications", "Hyper-V / VMware virtualization"],
     "assessment_rules": [
       {
         "en": "Base capability assessments on documented work history, portfolio projects, and stated skills.",
@@ -52,8 +45,8 @@
         "pt-br": "Como o Caio trabalha com Agentic AI e orquestração de agentes?"
       },
       "answer": {
-        "en": "I develop software using structured agentic workflows, with distinct responsibilities for the Maintainer, Orchestrator, and Executor. My approach combines context engineering, planning, abstraction, guardrails, incremental execution, automated testing, and human supervision. I use different tools and platforms, including Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign, and LiteLLM, exploring multi-agent orchestration (including Swarm with Neon and Hydrogen), MCP integration, and computational cost management. Portfolio Garden is a practical application of this methodology, developed through specialized agents, sequential implementation rounds, review, automated validation, and CI/CD deployment.",
-        "pt-br": "Desenvolvo software utilizando workflows agênticos estruturados, com separação de responsabilidades entre Maintainer, Orquestrador e Executor. Minha abordagem combina engenharia de contexto, planejamento, abstração, guardrails, execução incremental, testes automatizados e supervisão humana. Utilizo diferentes ferramentas e plataformas, incluindo Claude Code, Hermes Agent, OpenCode, Google Antigravity, OpenDesign e LiteLLM, explorando a orquestração de múltiplos agentes (incluindo Swarm com Neon e Hydrogen), integração via MCP e controle de custos computacionais. O Portfolio Garden é uma aplicação prática dessa metodologia, desenvolvido com agentes especializados, rodadas sequenciais de implementação, revisão, validação automatizada e publicação via CI/CD."
+        "en": "Caio organizes agentic workflows into distinct stages: planning, architecture, implementation, interface development, testing, performance analysis, auditing, and security. Each stage has defined quality criteria, versioned documentation, context engineering, Skills, MCP integrations, automated validation, and human oversight over architectural decisions and deliverables.",
+        "pt-br": "Caio organiza seus workflows agênticos em etapas distintas: planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria e segurança. Cada etapa possui critérios definidos de qualidade, documentação versionada, engenharia de contexto, Skills, integrações via MCP, validação automatizada e supervisão humana sobre as decisões arquiteturais e entregas."
       },
       "evidence_type": "fact",
       "tags": [
@@ -102,8 +95,8 @@
         "pt-br": "Caio consegue entregar o trabalho X para mim?"
       },
       "answer": {
-        "en": "Assess compatibility against Caio's documented experience: proven production (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), project/experimental work (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse with dbt/Trino/MinIO/Prefect, Agentic AI & MCP), and active studies or recent exploration (C#, Java, Rust/Laravel Rust, Kubernetes, AWS certifications, Hyper-V/VMware). Clearly separate proven experience from areas that would require ramp-up, and never promise delivery without sufficient evidence.",
-        "pt-br": "Avalie a compatibilidade com base no histórico documentado: experiência comprovada em produção (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), projetos e experimentos (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse com dbt/Trino/MinIO/Prefect, Agentic AI e MCP) e estudos ativos ou exploração recente (C#, Java, Rust/Laravel Rust, Kubernetes, certificações AWS, Hyper-V/VMware). Separe claramente experiência comprovada do que precisaria ser aprofundado e não prometa entregas sem evidência suficiente."
+        "en": "Assess compatibility against Caio's documented experience: proven production (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), project work (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse with dbt/Trino/MinIO/Prefect, Agentic AI & MCP), and documented knowledge without commercial production specialization (Java, C#, Rust/Laravel Rust in the in-progress LaRust Piano project, AWS certification topics, Hyper-V/VMware). Clearly separate proven production experience from documented knowledge or projects, and never promise delivery without sufficient evidence.",
+        "pt-br": "Avalie a compatibilidade com base no histórico documentado: experiência comprovada em produção (PHP, Laravel, JavaScript, TypeScript, Docker, Terraform, AWS EC2/EBS/S3, WordPress, CI/CD), projetos (React/Next.js, Node.js, Playwright/Vitest/Jest, Python, C, Data Lakehouse com dbt/Trino/MinIO/Prefect, Agentic AI e MCP) e conhecimentos documentados sem especialização comercial em produção (Java, C#, Rust/Laravel Rust no projeto em desenvolvimento LaRust Piano, estudos para certificações AWS, Hyper-V/VMware). Separe claramente experiência em produção de conhecimento documentado e não prometa entregas sem evidência suficiente."
       },
       "evidence_type": "policy",
       "tags": ["capability", "delivery", "hiring", "assessment"]
@@ -116,8 +109,8 @@
         "pt-br": "Como avaliar a capacidade técnica do Caio além de certificações pagas ou de uma lista fixa de ferramentas?"
       },
       "answer": {
-        "en": "Caio has a solid foundation in programming and software architecture, works across operating systems, configures machines, troubleshoots hardware, and learns new technologies as needed. Commercial work centers on PHP, JavaScript, and TypeScript, alongside Python and C in projects/experiments, active studies in C#, Java, Kubernetes, AWS, and local virtualization/Hyper-V, and recent exploration of Rust.",
-        "pt-br": "Caio possui base sólida em programação e arquitetura de software, trabalha com diferentes sistemas operacionais, configura máquinas, resolve problemas de hardware e aprende novas tecnologias conforme a necessidade. A atuação comercial concentra-se em PHP, JavaScript e TypeScript, com Python e C em projetos/experimentos, estudos ativos em C#, Java, Kubernetes, AWS e virtualização local/Hyper-V, além de exploração recente em Rust."
+        "en": "Caio has a solid foundation in programming and software architecture, works across operating systems, configures machines, and adapts technologies to each project's needs. Production experience centers on PHP, Laravel, JavaScript, and TypeScript, alongside Python and C in projects/experiments, documented knowledge of Java, C#, and Rust/Laravel Rust (without equating them to commercial production experience), and cloud/virtualization studies in AWS and Hyper-V/VMware.",
+        "pt-br": "Caio possui base sólida em programação e arquitetura de software, trabalha com diferentes sistemas operacionais, configura ambientes e escolhe tecnologias conforme as necessidades de cada projeto. A atuação em produção concentra-se em PHP, Laravel, JavaScript e TypeScript, com Python e C em projetos/experimentos, conhecimentos documentados em Java, C# e Rust/Laravel Rust (sem equipará-los à experiência comercial em produção), além de estudos em AWS e virtualização com Hyper-V/VMware."
       },
       "evidence_type": "fact",
       "tags": ["architecture", "certifications", "studies", "fundamentals"]
@@ -177,6 +170,62 @@
       },
       "evidence_type": "fact",
       "tags": ["social-media", "privacy", "links"]
+    },
+    {
+      "id": "open-source-projects",
+      "category": "capability",
+      "question": {
+        "en": "What open-source projects and contributions does Caio have?",
+        "pt-br": "Quais projetos open source e contribuições o Caio possui?"
+      },
+      "answer": {
+        "en": "Own open-source project with verified license: this MCP server repository (source code under MIT license; biographical data under All Rights Reserved). Other public repositories on GitHub (such as PHParrot, PHPorto, Uvalab, Next.js Tailwind Store, MERN, MEAN, NestAuth, and aws-terraform-example) have public source code, but are not classified as open source here without individual license verification. External contributions: participated in the open-source Pagar.me Laravel package published on Packagist under the MIT license (https://root.packagist.org/packages/keepcloud/pagarme-laravel), developed Hermes One Dark, and submitted Pull Request #160350 to NousResearch/hermes-agent (status: open PR, not merged/accepted).",
+        "pt-br": "Projeto próprio open source com licença verificada: este servidor MCP (código-fonte sob licença MIT; dados biográficos sob All Rights Reserved). Outros repositórios públicos no GitHub (como PHParrot, PHPorto, Uvalab, Next.js Tailwind Store, MERN, MEAN, NestAuth e aws-terraform-example) possuem código público, mas não são classificados como open source sem verificação individual de suas licenças. Contribuições externas: participação no pacote open source Pagar.me Laravel publicado no Packagist sob licença MIT (https://root.packagist.org/packages/keepcloud/pagarme-laravel), desenvolvimento do Hermes One Dark e submissão do Pull Request #160350 ao repositório NousResearch/hermes-agent (status: PR aberto, não aceito/integrado)."
+      },
+      "evidence_type": "fact",
+      "tags": ["open-source", "github", "contributions"]
+    },
+    {
+      "id": "ecommerce-experience",
+      "category": "capability",
+      "question": {
+        "en": "What is Caio's documented experience in e-commerce development?",
+        "pt-br": "Qual é a experiência documentada do Caio em desenvolvimento de e-commerce?"
+      },
+      "answer": {
+        "en": "Documented experiences include: building WordPress e-commerce stores for agencies earlier in his career; PHP e-commerce work in 2018; WordPress Theme Development with WooCommerce training (2021); Uvalab (2026, completed personal project), a WooCommerce store structured as a Laravel application inside WordPress with Sage 11, Acorn 5, Livewire 4, Flux UI, Terraform, and Docker; and Next.js Tailwind Store (2024, paused personal project), an e-commerce storefront with Next.js 14 App Router, TypeScript, Tailwind CSS, Redux Toolkit, SQLite, and Jest/Testing Library tests.",
+        "pt-br": "As experiências documentadas incluem: desenvolvimento de e-commerces em WordPress para agências no início da trajetória; atuação com e-commerce em PHP em 2018; curso de Criação de Temas WordPress com WooCommerce (2021); Uvalab (2026, projeto pessoal concluído), loja WooCommerce estruturada como aplicação Laravel dentro do WordPress com Sage 11, Acorn 5, Livewire 4, Flux UI, Terraform e Docker; e Next.js Tailwind Store (2024, projeto pessoal pausado), e-commerce em Next.js 14 App Router, TypeScript, Tailwind CSS, Redux Toolkit, SQLite e testes com Jest/Testing Library."
+      },
+      "evidence_type": "fact",
+      "tags": ["ecommerce", "woocommerce", "nextjs"]
+    },
+    {
+      "id": "project-participation",
+      "category": "career",
+      "question": {
+        "en": "What projects has Caio been involved in?",
+        "pt-br": "De quais projetos o Caio já participou?"
+      },
+      "answer": {
+        "en": "Professional projects: Keeptask (B2B SaaS task, project, and workflow platform with Laravel web app, NativePHP mobile app, and public docs; deployment and production operations handled by the team) and AWS/Terraform infrastructure plus WordPress community portal for an agribusiness digital portal (freelance). Academic team project: Info4All (4-person FIAP MBA capstone team building an AI agent prototype over an open-source Data Lakehouse). Personal/authorial projects: PHParrot (in development), PHPorto (paused), Uvalab (completed), Portfolio Garden, LaRust Piano (in development), Next.js Tailwind Store (paused), and study projects MERN, MEAN, and NestAuth. Collaborative/open-source: participation in the Pagar.me Laravel package (Packagist, MIT) and open PR #160350 to NousResearch/hermes-agent (not merged).",
+        "pt-br": "Projetos profissionais: Keeptask (plataforma B2B de gestão de tarefas, projetos e fluxos em Laravel, app mobile NativePHP e documentação pública; deploy e operação em produção conduzidos pelo time) e infraestrutura AWS/Terraform com portal comunitário WordPress para o agronegócio (freelance). Projeto acadêmico em equipe: Info4All (TCC em grupo de 4 pessoas no MBA FIAP, protótipo de agentes de IA sobre Data Lakehouse open source). Projetos autorais/pessoais: PHParrot (em desenvolvimento), PHPorto (pausado), Uvalab (concluído), Portfolio Garden, LaRust Piano (em desenvolvimento), Next.js Tailwind Store (pausado) e projetos de estudo MERN, MEAN e NestAuth. Colaborativos/open source: participação no pacote Pagar.me Laravel (Packagist, MIT) e PR aberto #160350 no NousResearch/hermes-agent (não integrado)."
+      },
+      "evidence_type": "fact",
+      "tags": ["project-participation", "projects", "teamwork"]
+    },
+    {
+      "id": "larust-piano",
+      "category": "capability",
+      "question": {
+        "en": "What is LaRust Piano?",
+        "pt-br": "O que é o LaRust Piano?"
+      },
+      "answer": {
+        "en": "LaRust Piano is a personal project currently in development, inspired by Synthesia, combining Laravel and Rust to explore music processing, MIDI, note synchronization, and piano learning tracking. Planned features are still in development and are not completed.",
+        "pt-br": "O LaRust Piano é um projeto autoral atualmente em desenvolvimento, inspirado no Synthesia, que combina Laravel e Rust para explorar processamento musical, MIDI, sincronização de notas e acompanhamento do aprendizado de piano. As funcionalidades planejadas seguem em desenvolvimento e não estão concluídas."
+      },
+      "evidence_type": "fact",
+      "tags": ["larust-piano", "rust", "laravel"]
     }
   ]
 }
