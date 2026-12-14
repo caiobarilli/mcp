@@ -88,6 +88,34 @@
       "tags": ["architecture", "quality", "testing", "devsecops", "ci-cd", "data-engineering"]
     },
     {
+      "id": "software-quality",
+      "category": "capability",
+      "question": {
+        "en": "How does Caio ensure software quality?",
+        "pt-br": "Como o Caio garante a qualidade do software?"
+      },
+      "answer": {
+        "en": "Applies quality throughout the entire software lifecycle, combining unit, integration, and end-to-end testing, static analysis, code review, and practices such as Clean Code, Clean Architecture, TDD, and Architecture Decision Records (ADRs). In the PHP/Laravel ecosystem, uses Pest, PHPUnit, PHPStan/Larastan (up to the highest level), and PHP-CS-Fixer — including approximately 2,000 automated Pest tests in Keeptask and 610 Pest tests in PHParrot. In the JavaScript/TypeScript ecosystem, uses Jest, Vitest, Testing Library, Playwright, ESLint, Prettier, Husky, lint-staged, and WCAG 2.2 A/AA accessibility auditing with axe. In AI-agent workflows, separates implementation, testing, review, and auditing with automated quality gates and human approval of deliverables.",
+        "pt-br": "Aplica qualidade ao longo de todo o ciclo de vida do software, combinando testes unitários, de integração e end-to-end, análise estática, revisão de código e práticas como Clean Code, Clean Architecture, TDD e registro de decisões arquiteturais (ADRs). No ecossistema PHP/Laravel utiliza Pest, PHPUnit, PHPStan/Larastan (até o nível máximo) e PHP-CS-Fixer — com cerca de 2.000 testes automatizados em Pest no Keeptask e 610 testes em Pest no PHParrot. No ecossistema JavaScript/TypeScript utiliza Jest, Vitest, Testing Library, Playwright, ESLint, Prettier, Husky, lint-staged e auditoria de acessibilidade WCAG 2.2 A/AA com axe. Em workflows com agentes de IA, separa implementação, testes, revisão e auditoria com portões de qualidade automatizados e aprovação humana das entregas."
+      },
+      "evidence_type": "fact",
+      "tags": ["software-quality", "quality", "testing"]
+    },
+    {
+      "id": "cloud-infrastructure",
+      "category": "capability",
+      "question": {
+        "en": "What is Caio's experience with infrastructure and cloud?",
+        "pt-br": "Qual é a experiência do Caio com infraestrutura e cloud?"
+      },
+      "answer": {
+        "en": "Works with cloud infrastructure, virtualization, containers, and Infrastructure as Code (IaC), holding a completed MBA in DevOps, Automation & Cloud Strategy from FIAP (2026). Has proven production experience with AWS (EC2, EBS, S3), Terraform (reproducible production and staging environments, encrypted remote state, and automated backup routines), Docker, Cloudflare (DNS and SSL), Linux (Debian), and CI/CD pipelines with GitHub Actions, GitLab CI/CD, and Jenkins, as well as projects on DigitalOcean and Microsoft Azure (Azure Web App). Maintains a personal homelab using Hyper-V virtualization and Linux VMs to simulate architectures and validate solutions prior to deployment, while actively studying for AWS certifications and Hyper-V/VMware virtualization.",
+        "pt-br": "Atua com infraestrutura em nuvem, virtualização, containers e Infraestrutura como Código (IaC), com MBA concluído em DevOps, Automation & Cloud Strategy pela FIAP (2026). Possui experiência comprovada em produção com AWS (EC2, EBS, S3), Terraform (ambientes reproduzíveis de produção e homologação, state remoto criptografado e rotinas automatizadas de backup), Docker, Cloudflare (DNS e SSL), Linux (Debian) e pipelines de CI/CD com GitHub Actions, GitLab CI/CD e Jenkins, além de projetos em DigitalOcean e Microsoft Azure (Azure Web App). Mantém um homelab próprio com virtualização em Hyper-V e VMs Linux para simular arquiteturas e validar soluções antes da publicação, e segue em estudo ativo para certificações AWS e virtualização com Hyper-V/VMware."
+      },
+      "evidence_type": "fact",
+      "tags": ["cloud-infrastructure", "cloud", "infrastructure", "virtualization"]
+    },
+    {
       "id": "can-caio-deliver-work-x",
       "category": "capability",
       "question": {

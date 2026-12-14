@@ -1044,41 +1044,158 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(gardenBody.answer).toContain("WordCamp Brasil 2025");
   });
 
-  it("routes Portfolio Garden competency questions and composes valid bounded context without arbitrary truncation", async () => {
-    const frontendRes = await handleAsk(
+  it("separates professional knowledge from Portfolio Garden narratives in both static and AI modes", async () => {
+    // 1. Professional questions (PT-BR & EN) in static mode must NEVER leak plant names or narratives
+    const professionalCases = [
+      {
+        question: "Como garante a qualidade do software?",
+        locale: "pt-br" as const,
+        expectedText: "Pest",
+        forbiddenPlant: /s[aá]lvia|sage|portfolio garden|jardim/i,
+        ip: "203.0.113.96",
+      },
+      {
+        question: "How does he ensure software quality?",
+        locale: "en" as const,
+        expectedText: "Larastan",
+        forbiddenPlant: /\bsage\b|s[aá]lvia|portfolio garden|garden/i,
+        ip: "203.0.113.97",
+      },
+      {
+        question: "Qual é a experiência com infraestrutura e cloud?",
+        locale: "pt-br" as const,
+        expectedText: "Terraform",
+        forbiddenPlant: /\btomate\b|cherry tomato|portfolio garden|\bjardim\b/i,
+        ip: "203.0.113.101",
+      },
+      {
+        question: "What is his experience with infrastructure and cloud?",
+        locale: "en" as const,
+        expectedText: "FIAP",
+        forbiddenPlant: /\btomato\b|\btomate\b|portfolio garden|\bgarden\b/i,
+        ip: "203.0.113.102",
+      },
+    ];
+
+    for (const item of professionalCases) {
+      const res = await handleAsk(
+        askRequest({ question: item.question, locale: item.locale, provider: "static" }, item.ip),
+        staticEnv,
+      );
+      expect(res.status).toBe(200);
+      const body = await res.json<{ answer: string; sources: { tool: string }[] }>();
+      expect(body.sources.map((s) => s.tool)).not.toContain("get_garden_topic");
+      expect(body.sources.map((s) => s.tool)).toContain("get_faq");
+      expect(body.answer).toContain(item.expectedText);
+      expect(body.answer).not.toMatch(item.forbiddenPlant);
+    }
+
+    // 2. Professional question in AI mode uses technical_reference without plant_name/id/garden metaphors
+    const capturedProfessional: { system: string; user: string }[] = [];
+    const profLlmEnv: AskEnv = {
+      ASK_LLM_ENABLED: "true",
+      AI: {
+        run: vi.fn((_model: string, input: Record<string, unknown>) => {
+          const messages = input["messages"] as { role: string; content: string }[];
+          capturedProfessional.push({
+            system: messages[0]?.content ?? "",
+            user: messages[1]?.content ?? "",
+          });
+          return Promise.resolve({
+            response: "A qualidade é garantida com testes automatizados e análise estática.",
+          });
+        }),
+      },
+    };
+
+    const profAiRes = await handleAsk(
       askRequest(
         {
-          question: "Como começou a história do Caio com frontend em 1999 e GeoCities?",
+          question: "Como garante a qualidade do software?",
           locale: "pt-br",
-          provider: "static",
+          provider: "cloudflare",
         },
-        "203.0.113.96",
+        "203.0.113.103",
       ),
-      staticEnv,
+      profLlmEnv,
     );
-    expect(frontendRes.status).toBe(200);
-    const frontendBody = await frontendRes.json<{ answer: string; sources: { tool: string }[] }>();
-    expect(frontendBody.sources.map((s) => s.tool)).toContain("get_garden_topic");
-    expect(frontendBody.answer).toContain("GeoCities");
-    expect(frontendBody.answer).toContain("MSN Pages");
+    expect(profAiRes.status).toBe(200);
+    const profAiBody = await profAiRes.json<{ sources: { tool: string }[] }>();
+    expect(profAiBody.sources.map((s) => s.tool)).not.toContain("get_garden_topic");
+    expect(capturedProfessional).toHaveLength(1);
+    expect(capturedProfessional[0]?.system).toContain("NUNCA apresentando nomes de plantas");
+    expect(capturedProfessional[0]?.user).toContain("### technical_reference");
+    expect(capturedProfessional[0]?.user).not.toContain("### get_garden_topic");
+    expect(capturedProfessional[0]?.user).not.toMatch(/"plant_name"\s*:\s*"Sálvia"/);
 
-    const dbRes = await handleAsk(
-      askRequest(
-        {
-          question: "How did Caio start with databases at Impacta and C. J. Date?",
-          locale: "en",
-          provider: "static",
-        },
-        "203.0.113.97",
-      ),
-      staticEnv,
-    );
-    expect(dbRes.status).toBe(200);
-    const dbBody = await dbRes.json<{ answer: string; sources: { tool: string }[] }>();
-    expect(dbBody.sources.map((s) => s.tool)).toContain("get_garden_topic");
-    expect(dbBody.answer).toContain("Impacta");
-    expect(dbBody.answer).toContain("C. J. Date");
+    // 3. Explicit Portfolio Garden questions (plants, meanings, index, summarize, optimize)
+    const gardenCases = [
+      {
+        question: "O que significa a Lavanda?",
+        locale: "pt-br" as const,
+        expected: ["Lavanda — PHP", "Senac"],
+        ip: "203.0.113.104",
+      },
+      {
+        question: "What does Lavender mean?",
+        locale: "en" as const,
+        expected: ["Lavender — PHP", "Senac"],
+        ip: "203.0.113.105",
+      },
+      {
+        question: "O que cada planta representa?",
+        locale: "pt-br" as const,
+        expected: ["Plantas do Portfolio Garden:", "Lavanda", "Sálvia", "Tomate-cereja", "Jiboia"],
+        ip: "203.0.113.106",
+      },
+      {
+        question: "Quais plantas existem no jardim?",
+        locale: "pt-br" as const,
+        expected: ["Plantas do Portfolio Garden:", "01. Lavanda", "14. Jiboia"],
+        ip: "203.0.113.107",
+      },
+      {
+        question: "Qual é a história da Sálvia?",
+        locale: "pt-br" as const,
+        expected: ["Sálvia — Qualidade de Software & Testes", "PHPUnit"],
+        ip: "203.0.113.108",
+      },
+      {
+        question: "O que representa o Tomate?",
+        locale: "pt-br" as const,
+        expected: ["Tomate-cereja — Cloud Computing & Virtualização", "AWS"],
+        ip: "203.0.113.109",
+      },
+      {
+        question: "Resuma o texto da Lavanda.",
+        locale: "pt-br" as const,
+        expected: ["Lavanda — PHP", "Resumo gerado a partir do texto original"],
+        ip: "203.0.113.110",
+      },
+      {
+        question: "Otimize o texto da Lavanda.",
+        locale: "pt-br" as const,
+        expected: ["Lavanda — PHP", "Versão condensada a partir do texto original"],
+        ip: "203.0.113.111",
+      },
+    ];
 
+    for (const item of gardenCases) {
+      const res = await handleAsk(
+        askRequest({ question: item.question, locale: item.locale, provider: "static" }, item.ip),
+        staticEnv,
+      );
+      expect(res.status).toBe(200);
+      const body = await res.json<{ answer: string; sources: { tool: string }[] }>();
+      expect(body.sources.map((s) => s.tool)).toEqual(["get_garden_topic"]);
+      for (const expectedText of item.expected) {
+        expect(body.answer, `Missing "${expectedText}" for "${item.question}"`).toContain(
+          expectedText,
+        );
+      }
+    }
+
+    // 4. Explicit Portfolio Garden question in AI mode keeps full bounded get_garden_topic context
     const capturedPrompts: string[] = [];
     const llmEnv: AskEnv = {
       ASK_LLM_ENABLED: "true",
