@@ -6,8 +6,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "10+ years in production (PHP 8.5 in current projects).",
-        "pt-br": "10+ anos em produção (PHP 8.5 nos projetos atuais)."
+        "en": "Professional experience: 10+ years in production (PHP 8.5 in current projects).",
+        "pt-br": "Experiência profissional: 10+ anos em produção (PHP 8.5 nos projetos atuais)."
       },
       "project_slugs": ["keeptask", "phporto", "phparrot", "uvalab", "aws-terraform"]
     },
@@ -17,8 +17,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Core specialty (Laravel 13, REST APIs, Sanctum, queues, Horizon, Reverb, Acorn).",
-        "pt-br": "Especialidade primária (Laravel 13, APIs REST, Sanctum, filas, Horizon, Reverb, Acorn)."
+        "en": "Professional experience: Laravel 13, REST APIs, Sanctum, queues, Horizon, Reverb, and Acorn.",
+        "pt-br": "Experiência profissional: Laravel 13, APIs REST, Sanctum, filas, Horizon, Reverb e Acorn."
       },
       "project_slugs": ["keeptask", "phparrot", "uvalab"]
     },
@@ -28,8 +28,8 @@
       "domain": "frontend-legacy",
       "focus": "primary",
       "notes": {
-        "en": "Core specialty used in production across Portfolio Garden (Next.js 16), this Cloudflare Workers MCP server, and full-stack web apps.",
-        "pt-br": "Especialidade primária usada em produção no Portfolio Garden (Next.js 16), neste servidor MCP em Cloudflare Workers e em apps full-stack."
+        "en": "Professional experience and personal projects: Portfolio Garden (Next.js 16), Cloudflare Workers MCP server, and full-stack web apps.",
+        "pt-br": "Experiência profissional e projetos autorais: Portfolio Garden (Next.js 16), servidor MCP em Cloudflare Workers e apps full-stack."
       },
       "project_slugs": ["nextjs-tailwind-store", "mean", "nestauth"]
     },
@@ -39,8 +39,8 @@
       "domain": "frontend-legacy",
       "focus": "primary",
       "notes": {
-        "en": "Core specialty across frontend interfaces, Node.js APIs, full-stack applications, and automated testing.",
-        "pt-br": "Especialidade primária em interfaces frontend, APIs Node.js, aplicações full-stack e testes automatizados."
+        "en": "Professional experience: frontend interfaces, Node.js APIs, and full-stack applications.",
+        "pt-br": "Experiência profissional: interfaces frontend, APIs Node.js e aplicações full-stack."
       },
       "project_slugs": ["mern", "nextjs-tailwind-store"]
     },
@@ -50,8 +50,8 @@
       "domain": "ai-agents",
       "focus": "primary",
       "notes": {
-        "en": "Agentic workflows organized across planning, architecture, implementation, interface development, testing, performance analysis, auditing, and security, with Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign, and LiteLLM.",
-        "pt-br": "Workflows agênticos organizados em etapas de planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria e segurança, com Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign e LiteLLM."
+        "en": "Professional and personal projects: agentic workflows with Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign, and LiteLLM.",
+        "pt-br": "Projetos profissionais e autorais: workflows agênticos com Context Engineering, Skills, MCP, Claude Code, Hermes Agent, OpenCode, OpenDesign e LiteLLM."
       },
       "project_slugs": ["keeptask", "info4all"]
     },
@@ -61,8 +61,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Full-stack reactive interfaces in PHP (Livewire 4 + Flux UI).",
-        "pt-br": "Interfaces reativas full-stack em PHP (Livewire 4 + Flux UI)."
+        "en": "Professional and personal projects: full-stack reactive interfaces in PHP (Livewire 4 and Flux UI).",
+        "pt-br": "Projetos profissionais e autorais: interfaces reativas full-stack em PHP (Livewire 4 e Flux UI)."
       },
       "project_slugs": ["keeptask", "phparrot", "uvalab"]
     },
@@ -72,8 +72,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Automated testing & quality: Pest (~2,000 tests on Keeptask, 610 on PHParrot), Larastan, PHPUnit, Playwright, Vitest, Jest, WCAG 2.2 (axe).",
-        "pt-br": "Testes automatizados e qualidade: Pest (~2.000 testes no Keeptask, 610 no PHParrot), Larastan, PHPUnit, Playwright, Vitest, Jest, WCAG 2.2 (axe)."
+        "en": "Professional and personal projects: Pest, Larastan, PHPUnit, Playwright, Vitest, Jest, and WCAG 2.2 (axe).",
+        "pt-br": "Projetos profissionais e autorais: Pest, Larastan, PHPUnit, Playwright, Vitest, Jest e WCAG 2.2 (axe)."
       },
       "project_slugs": ["keeptask", "phporto", "phparrot", "uvalab"]
     },
@@ -83,8 +83,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "Native iOS (SwiftUI) and Android (Jetpack Compose) apps powered by Laravel.",
-        "pt-br": "Apps nativos iOS (SwiftUI) e Android (Jetpack Compose) com Laravel."
+        "en": "Professional project (Keeptask): native iOS (SwiftUI) and Android (Jetpack Compose) apps with Laravel.",
+        "pt-br": "Projeto profissional (Keeptask): apps nativos iOS (SwiftUI) e Android (Jetpack Compose) com Laravel."
       },
       "project_slugs": ["keeptask"]
     },
@@ -94,8 +94,8 @@
       "domain": "backend",
       "focus": "primary",
       "notes": {
-        "en": "MySQL, MariaDB, PostgreSQL, SQLite, MongoDB, Redis/Horizon queues, Meilisearch, plus Data Lakehouse project work (dbt, Trino, MinIO, Prefect).",
-        "pt-br": "MySQL, MariaDB, PostgreSQL, SQLite, MongoDB, filas Redis/Horizon, Meilisearch e experiência em Data Lakehouse (dbt, Trino, MinIO, Prefect)."
+        "en": "Professional experience (MySQL, MariaDB, PostgreSQL, SQLite, Redis/Horizon, Meilisearch) and academic/study projects (MongoDB, Data Lakehouse with dbt, Trino, MinIO, Prefect).",
+        "pt-br": "Experiência profissional (MySQL, MariaDB, PostgreSQL, SQLite, Redis/Horizon, Meilisearch) e projetos acadêmicos/de estudo (MongoDB, Data Lakehouse com dbt, Trino, MinIO, Prefect)."
       },
       "project_slugs": ["keeptask"]
     },
@@ -105,8 +105,8 @@
       "domain": "backend",
       "focus": "secondary",
       "notes": {
-        "en": "Extensive production experience including custom plugins and Sage/Acorn.",
-        "pt-br": "Ampla experiência em produção com plugins próprios e Sage/Acorn."
+        "en": "Professional experience in production (institutional portals, e-commerce, custom plugins) and personal project (Sage/Acorn in Uvalab).",
+        "pt-br": "Experiência profissional em produção (portais institucionais, e-commerce, plugins próprios) e projeto autoral (Sage/Acorn no Uvalab)."
       },
       "project_slugs": ["uvalab", "aws-terraform"]
     },
@@ -116,8 +116,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "Containerized dev and production environments across PHP, Python and Node projects.",
-        "pt-br": "Ambientes containerizados de dev e produção em projetos PHP, Python e Node."
+        "en": "Professional and personal projects: containerized dev and production environments across PHP, Python, and Node.js.",
+        "pt-br": "Projetos profissionais e autorais: ambientes containerizados de dev e produção em PHP, Python e Node.js."
       },
       "project_slugs": ["keeptask", "info4all", "phparrot", "uvalab", "mern", "mean", "nestauth"]
     },
@@ -127,8 +127,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "Infrastructure as Code for AWS production/staging and reproducible dev environments.",
-        "pt-br": "Infraestrutura como código para produção/staging na AWS e ambientes dev reproduzíveis."
+        "en": "Professional experience (AWS production/staging) and personal projects (reproducible dev environments).",
+        "pt-br": "Experiência profissional (produção/staging na AWS) e projetos autorais (ambientes dev reproduzíveis)."
       },
       "project_slugs": ["keeptask", "phparrot", "uvalab", "aws-terraform"]
     },
@@ -138,8 +138,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "Practical infrastructure on EC2, EBS, S3 (encrypted Terraform remote state, automated backups), plus Linux on DigitalOcean/Azure and AWS certification studies.",
-        "pt-br": "Infraestrutura prática em EC2, EBS, S3 (state remoto criptografado Terraform, backups automáticos), Linux em DigitalOcean/Azure e estudos para certificações AWS."
+        "en": "Professional experience (EC2, EBS, S3 with encrypted Terraform remote state and automated backups) and active study for AWS certifications.",
+        "pt-br": "Experiência profissional (EC2, EBS, S3 com state remoto criptografado Terraform e backups automáticos) e estudos para certificações AWS."
       },
       "project_slugs": ["aws-terraform"]
     },
@@ -149,8 +149,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "CI/CD (GitHub Actions with pinned SHAs, GitLab CI/CD, Jenkins, Azure Web App MBA pipeline) and DevSecOps (Trivy, Hadolint, SBOM, digest pinning).",
-        "pt-br": "CI/CD (GitHub Actions com SHAs pinados, GitLab CI/CD, Jenkins, pipeline Azure Web App no MBA) e DevSecOps (Trivy, Hadolint, SBOM, imagens por digest)."
+        "en": "Professional and personal projects: CI/CD (GitHub Actions with pinned SHAs, GitLab CI/CD, Jenkins), academic pipeline (Azure Web App), and DevSecOps (Trivy, Hadolint, SBOM, digest pinning).",
+        "pt-br": "Projetos profissionais e autorais: CI/CD (GitHub Actions com SHAs pinados, GitLab CI/CD, Jenkins), pipeline acadêmica (Azure Web App) e DevSecOps (Trivy, Hadolint, SBOM, imagens por digest)."
       },
       "project_slugs": ["phparrot"]
     },
@@ -160,8 +160,8 @@
       "domain": "devops-iac",
       "focus": "primary",
       "notes": {
-        "en": "Windows automation, WSL2, Hyper-V Debian homelab with virtual networks and local GPU AI, plus VMware virtualization studies.",
-        "pt-br": "Automação no Windows, WSL2, homelab Debian no Hyper-V com redes virtuais e IA local em GPU, além de estudos em VMware."
+        "en": "Personal projects and homelab (Windows automation, WSL2, Hyper-V Debian VMs with local GPU AI) and studies in VMware virtualization.",
+        "pt-br": "Projetos autorais e homelab (automação no Windows, WSL2, VMs Debian no Hyper-V com IA local em GPU) e estudos em virtualização VMware."
       },
       "project_slugs": ["phporto"]
     },
@@ -171,8 +171,8 @@
       "domain": "ai-agents",
       "focus": "primary",
       "notes": {
-        "en": "Local-first LLM and speech transcription without sending data to third-party APIs.",
-        "pt-br": "LLMs locais e transcrição de voz local sem enviar dados para APIs de terceiros."
+        "en": "Personal projects (PHPorto, PHParrot): local-first LLM and Whisper speech transcription without third-party APIs.",
+        "pt-br": "Projetos autorais (PHPorto, PHParrot): LLMs locais e transcrição de voz com Whisper sem APIs de terceiros."
       },
       "project_slugs": ["phporto", "phparrot"]
     },
@@ -182,8 +182,8 @@
       "domain": "ai-agents",
       "focus": "secondary",
       "notes": {
-        "en": "Used in the Info4All AI-agent analytics prototype and llm-gateway (FastAPI).",
-        "pt-br": "Usado no protótipo analítico com agentes Info4All e no llm-gateway (FastAPI)."
+        "en": "Academic and personal projects: Info4All AI-agent analytics prototype and llm-gateway (FastAPI).",
+        "pt-br": "Projetos acadêmicos e autorais: protótipo analítico Info4All e llm-gateway (FastAPI)."
       },
       "project_slugs": ["info4all", "phparrot"]
     },
@@ -192,6 +192,10 @@
       "name": "Node.js",
       "domain": "frontend-legacy",
       "focus": "secondary",
+      "notes": {
+        "en": "Personal and course projects: Express REST APIs and NestJS backends.",
+        "pt-br": "Projetos autorais e de curso: APIs REST em Express e backends em NestJS."
+      },
       "project_slugs": ["mern", "mean", "nestauth"]
     },
     {
@@ -200,8 +204,8 @@
       "domain": "frontend-legacy",
       "focus": "secondary",
       "notes": {
-        "en": "Next.js 16 static export (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit, and React Native.",
-        "pt-br": "Next.js 16 static export (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit e React Native."
+        "en": "Professional, personal, and study projects: Next.js 16 (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit, and React Native.",
+        "pt-br": "Projetos profissionais, autorais e de estudo: Next.js 16 (Portfolio Garden), Tailwind CSS, Styled Components, Storybook, Redux Toolkit e React Native."
       },
       "project_slugs": ["nextjs-tailwind-store"]
     },
@@ -210,6 +214,10 @@
       "name": "NestJS",
       "domain": "frontend-legacy",
       "focus": "secondary",
+      "notes": {
+        "en": "Personal study project: NestAuth authentication API.",
+        "pt-br": "Projeto autoral de estudo: API de autenticação NestAuth."
+      },
       "project_slugs": ["nestauth"]
     },
     {
@@ -217,6 +225,10 @@
       "name": "Angular",
       "domain": "frontend-legacy",
       "focus": "secondary",
+      "notes": {
+        "en": "Course project: MEAN Stack Guide application.",
+        "pt-br": "Projeto de curso: aplicação do curso MEAN Stack Guide."
+      },
       "project_slugs": ["mean"]
     },
     {
@@ -225,8 +237,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Used in experimental work such as in-memory compilation via PHP FFI and Tiny C Compiler in PHPorto.",
-        "pt-br": "Usado em experimentos como compilação em memória via PHP FFI e Tiny C Compiler no PHPorto."
+        "en": "Personal experimental project: in-memory compilation via PHP FFI and Tiny C Compiler in PHPorto.",
+        "pt-br": "Projeto autoral experimental: compilação em memória via PHP FFI e Tiny C Compiler no PHPorto."
       },
       "project_slugs": ["phporto"]
     },
@@ -236,8 +248,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Documented object-oriented programming foundation from formal education and earlier courses — not commercial production experience.",
-        "pt-br": "Base documentada em programação orientada a objetos pela formação acadêmica e cursos anteriores — não é experiência comercial em produção."
+        "en": "Historical knowledge: object-oriented programming foundation from formal education and earlier courses (not commercial production experience).",
+        "pt-br": "Conhecimento histórico: base em programação orientada a objetos pela formação acadêmica e cursos anteriores (não é experiência comercial em produção)."
       },
       "project_slugs": []
     },
@@ -247,8 +259,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Documented object-oriented programming foundation and .NET / SQL Server background — not commercial production experience.",
-        "pt-br": "Base documentada em programação orientada a objetos e contato com .NET / SQL Server — não é experiência comercial em produção."
+        "en": "Historical knowledge: object-oriented programming foundation and .NET / SQL Server background from studies (not commercial production experience).",
+        "pt-br": "Conhecimento histórico: base em programação orientada a objetos e contato em estudos com .NET / SQL Server (não é experiência comercial em produção)."
       },
       "project_slugs": []
     },
@@ -258,8 +270,8 @@
       "domain": "backend",
       "focus": "exploring",
       "notes": {
-        "en": "Used with Laravel Rust in the in-progress personal project LaRust Piano — not commercial production experience.",
-        "pt-br": "Utilizado com Laravel Rust no projeto autoral em desenvolvimento LaRust Piano — não é experiência comercial em produção."
+        "en": "Personal project in development: used with Laravel Rust in LaRust Piano (not commercial production experience).",
+        "pt-br": "Projeto autoral em desenvolvimento: utilizado com Laravel Rust no LaRust Piano (não é experiência comercial em produção)."
       },
       "project_slugs": []
     }

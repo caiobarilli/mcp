@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "data_version": "2026.12.11",
-  "last_verified_at": "2026-12-11",
+  "data_version": "2026.12.16",
+  "last_verified_at": "2026-12-16",
   "source_urls": {
     "en": "https://caiobarilli.github.io/en/",
     "pt-br": "https://caiobarilli.github.io/pt-br/"
@@ -9,7 +9,7 @@
   "locales": ["en", "pt-br"],
   "default_locale": "en",
   "privacy_boundary": {
-    "en": "Public technical profile data only. Private, internal, and sensitive data (phone, address, email, salary, credentials, and unpublished details) are omitted. Employer and client names are not included in MCP narrative data; full employment timelines live on the official portfolio Experience page and résumé PDFs.",
-    "pt-br": "Apenas dados públicos do perfil técnico. Informações privadas, internas ou sensíveis (telefone, endereço, e-mail, salário, credenciais e detalhes não divulgados) são omitidas. Nomes de empregadores e clientes não constam nos dados narrativos do MCP; o histórico empregatício completo está na página Experiência do portfólio e nos currículos oficiais em PDF."
+    "en": "Authorized public professional and technical profile data only. Private, sensitive, behavioral, and non-professional personal details (birth date, personal history, personality traits, hobbies, phone, address, email, salary, credentials, and unpublished details) are excluded. Employer and client names are omitted from MCP narrative data; full employment timelines live on the official portfolio Experience page and résumé PDFs.",
+    "pt-br": "Apenas dados públicos autorizados de escopo profissional e técnico. Informações privadas, sensíveis, comportamentais ou pessoais fora do escopo profissional (data de nascimento, histórico pessoal, traços de personalidade, hobbies, telefone, endereço, e-mail, salário, credenciais e detalhes não divulgados) são excluídas. Nomes de empregadores e clientes são omitidos dos dados narrativos do MCP; o histórico empregatício completo está na página Experiência do portfólio e nos currículos oficiais em PDF."
   }
 }

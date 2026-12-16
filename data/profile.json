@@ -20,8 +20,8 @@
       "pt-br": "DevOps, Cloud e Infraestrutura como Código (Docker, Terraform, AWS, GitHub Actions, DevSecOps)"
     },
     {
-      "en": "Agentic AI workflows covering planning, architecture, implementation, interfaces, testing, performance analysis, auditing, security, context engineering, MCP, and automated testing",
-      "pt-br": "Workflows agênticos cobrindo planejamento, arquitetura, implementação, desenvolvimento de interfaces, testes, análise de performance, auditoria, segurança, engenharia de contexto, MCP e testes automatizados"
+      "en": "Agentic AI workflows covering planning, architecture, implementation, interfaces, automated testing, performance analysis, auditing, security, context engineering, and MCP",
+      "pt-br": "Workflows agênticos cobrindo planejamento, arquitetura, implementação, interfaces, testes automatizados, análise de performance, auditoria, segurança, engenharia de contexto e MCP"
     }
   ],
   "availability": {
@@ -34,8 +34,8 @@
       "pt-br": "Começou como estagiário em 2013, construindo boa parte da trajetória com PHP. Primeiro fez sites e e-commerces em WordPress para agências, aprendendo na prática operação em produção, prazos curtos e resposta a incidentes."
     },
     {
-      "en": "Also went deep into the JavaScript and TypeScript ecosystem — studying and shipping projects with React, Next.js, Angular, NestJS, React Native, and Cloudflare Workers. PHP, Laravel, JavaScript, and TypeScript are among his core specialties, extended today through software engineering, cloud infrastructure, and AI-assisted development, choosing technologies according to each project's needs.",
-      "pt-br": "Também se aprofundou no ecossistema JavaScript e TypeScript — estudou e entregou projetos com React, Next.js, Angular, NestJS, React Native e Cloudflare Workers. PHP, Laravel, JavaScript e TypeScript estão entre suas principais especialidades, ampliadas hoje pela engenharia de software, infraestrutura em nuvem e desenvolvimento com agentes de IA, escolhendo as tecnologias conforme as necessidades de cada projeto."
+      "en": "Expanded into the JavaScript and TypeScript ecosystem across React, Next.js, Angular, NestJS, React Native, and Cloudflare Workers.",
+      "pt-br": "Expandiu a atuação para o ecossistema JavaScript e TypeScript com React, Next.js, Angular, NestJS, React Native e Cloudflare Workers."
     },
     {
       "en": "Moved into DevOps from day-to-day server and deployment ownership on freelance and SaaS work, including AWS environments provisioned with Terraform, and completed an MBA in DevOps, Automation & Cloud Strategy at FIAP.",
@@ -46,8 +46,8 @@
       "pt-br": "Construiu o Keeptask — plataforma B2B com web em Laravel e app nativo para iOS e Android — com um fluxo agêntico em que planos, testes, ADRs e revisão humana mantêm cada decisão documentada."
     },
     {
-      "en": "Also built personal local-first tooling such as PHPorto (a local-only PHP browser panel for Windows to manage WSL commands, Hyper-V VMs, allowlisted Windows admin actions, app installs, and a local Ollama instance, currently paused) and PHParrot to validate architectures locally before cloud spend.",
-      "pt-br": "Também construiu ferramentas pessoais locais como o PHPorto (painel PHP para Windows em localhost para gerenciar comandos no WSL, VMs Hyper-V, ações administrativas via allowlist, instalação de aplicativos e instância local do Ollama, atualmente pausado) e o PHParrot para validar arquiteturas localmente antes de subir infraestrutura."
+      "en": "Also built local-first personal tools such as PHPorto (currently paused) and PHParrot to validate architectures locally before cloud deployment.",
+      "pt-br": "Também construiu ferramentas pessoais locais como o PHPorto (atualmente pausado) e o PHParrot para validar arquiteturas localmente antes de subir infraestrutura em nuvem."
     }
   ],
   "links": {

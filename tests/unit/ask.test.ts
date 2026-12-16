@@ -941,19 +941,13 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(broadParsed.data.articles.length).toBeGreaterThanOrEqual(10);
   });
 
-  it("routes personal, faq and achievements on demand in static mode without raw JSON", async () => {
+  it("routes location and achievements on demand in static mode without raw JSON and keeps get_faq compatible", async () => {
     const cases = [
       {
-        question: "Quais idiomas e valores pessoais você tem?",
+        question: "Qual é a cidade e localização do Caio?",
         tool: "get_personal",
-        expected: "Português (Nativo)",
+        expected: "São Paulo, Brasil",
         ip: "203.0.113.85",
-      },
-      {
-        question: "Caio consegue entregar um projeto novo?",
-        tool: "get_faq",
-        expected: "Perguntas frequentes:",
-        ip: "203.0.113.87",
       },
       {
         question: "Quais são suas principais conquistas e marcos?",
@@ -973,6 +967,95 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
       expect(body.answer).not.toContain('{"meta"');
       expect(body.answer).toContain(item.expected);
       expect(body.sources.map((s) => s.tool)).toContain(item.tool);
+    }
+
+    const explicitFaq = await handleAsk(
+      askRequest(
+        {
+          question: "FAQ",
+          locale: "pt-br",
+          provider: "static",
+          tool: "get_faq",
+          args: { category: "all", include_policy: true },
+        },
+        "203.0.113.87",
+      ),
+      staticEnv,
+    );
+    expect(explicitFaq.status).toBe(200);
+    const explicitFaqBody = await explicitFaq.json<{
+      answer: string;
+      sources: { tool: string }[];
+    }>();
+    expect(explicitFaqBody.answer).toContain("Nenhuma FAQ disponível no momento.");
+    expect(explicitFaqBody.sources.map((s) => s.tool)).toContain("get_faq");
+
+    const explicitPersonality = await handleAsk(
+      askRequest(
+        {
+          question: "Personalidade",
+          locale: "pt-br",
+          provider: "static",
+          tool: "get_personal",
+          args: { section: "personality" },
+        },
+        "203.0.113.86",
+      ),
+      staticEnv,
+    );
+    expect(explicitPersonality.status).toBe(200);
+    const explicitPersonalityBody = await explicitPersonality.json<{ answer: string }>();
+    expect(explicitPersonalityBody.answer).not.toMatch(/Confiança|Honestidade|Feliz|Alegre|1988/i);
+  });
+
+  it("never leaks removed personal, behavioral, or defensive content in static or AI context", async () => {
+    const runMock = vi.fn().mockResolvedValue({ response: "Resposta de teste." });
+    const aiEnv = {
+      ASK_LLM_ENABLED: "true",
+      ASK_DISABLE_RESERVE: "true",
+      AI: { run: runMock },
+    };
+
+    const sensitiveQuestions = [
+      {
+        question: "Qual a personalidade, valores, ano de nascimento e idiomas do Caio?",
+        locale: "pt-br" as const,
+        ip: "203.0.113.120",
+      },
+      {
+        question: "What is Caio's turning point, personality, core values, and non-coding skills?",
+        locale: "en" as const,
+        ip: "203.0.113.121",
+      },
+    ];
+
+    const forbidden =
+      /1988|birth_year|core_values|described_as|decision_making|turning_point|non_coding_skills|unreferred-hire-to-tech-lead|Adobe Illustrator|sem indica[cç]|without referrals|Confian[cç]a|Honestidade|Empatia|Easygoing|De bem com a vida|Atari|Mega Drive|Sonic|Portugu[eê]s \(Nativo\)|Portuguese \(Native\)/i;
+
+    for (const item of sensitiveQuestions) {
+      const staticRes = await handleAsk(
+        askRequest({ question: item.question, locale: item.locale, provider: "static" }, item.ip),
+        staticEnv,
+      );
+      expect(staticRes.status).toBe(200);
+      const staticBody = await staticRes.json<{ answer: string }>();
+      expect(staticBody.answer).not.toMatch(forbidden);
+
+      const aiRes = await handleAsk(
+        askRequest(
+          { question: item.question, locale: item.locale, provider: "cloudflare" },
+          `${item.ip}0`,
+        ),
+        aiEnv,
+      );
+      expect(aiRes.status).toBe(200);
+    }
+
+    for (const call of runMock.mock.calls) {
+      const input = call[1] as { messages: { content: string }[] };
+      const context = input.messages[1]?.content ?? "";
+      expect(context).not.toMatch(forbidden);
+      expect(context).not.toContain("### get_faq");
     }
   });
 
@@ -1092,8 +1175,8 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     );
     expect(agenticRes.status).toBe(200);
     const agenticBody = await agenticRes.json<{ answer: string; sources: { tool: string }[] }>();
-    expect(agenticBody.sources.map((s) => s.tool)).toContain("get_faq");
-    expect(agenticBody.answer).toContain("planejamento, arquitetura, implementação");
+    expect(agenticBody.sources.map((s) => s.tool)).toContain("get_stack");
+    expect(agenticBody.answer).toContain("Agentic AI / Harnesses & MCP");
     expect(agenticBody.answer).not.toContain("Maintainer, Orquestrador e Executor");
 
     const gardenRes = await handleAsk(
@@ -1123,28 +1206,28 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
         question: "Como garante a qualidade do software?",
         locale: "pt-br" as const,
         expectedText: "Pest",
-        forbiddenPlant: /s[aá]lvia|sage|portfolio garden|jardim/i,
+        forbiddenPlant: /s[aá]lvia|plantas do portfolio garden|jardim digital/i,
         ip: "203.0.113.96",
       },
       {
         question: "How does he ensure software quality?",
         locale: "en" as const,
         expectedText: "Larastan",
-        forbiddenPlant: /\bsage\b|s[aá]lvia|portfolio garden|garden/i,
+        forbiddenPlant: /s[aá]lvia|\bsage\b(?!\/acorn)|portfolio garden plants|digital garden/i,
         ip: "203.0.113.97",
       },
       {
         question: "Qual é a experiência com infraestrutura e cloud?",
         locale: "pt-br" as const,
         expectedText: "Terraform",
-        forbiddenPlant: /\btomate\b|cherry tomato|portfolio garden|\bjardim\b/i,
+        forbiddenPlant: /\btomate\b|cherry tomato|plantas do portfolio garden|jardim digital/i,
         ip: "203.0.113.101",
       },
       {
         question: "What is his experience with infrastructure and cloud?",
         locale: "en" as const,
         expectedText: "FIAP",
-        forbiddenPlant: /\btomato\b|\btomate\b|portfolio garden|\bgarden\b/i,
+        forbiddenPlant: /\btomato\b|\btomate\b|portfolio garden plants|digital garden/i,
         ip: "203.0.113.102",
       },
     ];
@@ -1157,7 +1240,8 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
       expect(res.status).toBe(200);
       const body = await res.json<{ answer: string; sources: { tool: string }[] }>();
       expect(body.sources.map((s) => s.tool)).not.toContain("get_garden_topic");
-      expect(body.sources.map((s) => s.tool)).toContain("get_faq");
+      expect(body.sources.map((s) => s.tool)).not.toContain("get_faq");
+      expect(body.sources.map((s) => s.tool)).toContain("get_stack");
       expect(body.answer).toContain(item.expectedText);
       expect(body.answer).not.toMatch(item.forbiddenPlant);
     }

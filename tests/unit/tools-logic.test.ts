@@ -112,29 +112,39 @@ describe("tools deterministic logic and response budgets", () => {
     expect(queried.data.total).toBe(2);
   });
 
-  it("filters get_personal, get_faq and returns get_achievements", () => {
-    const personal = handleGetPersonal(
+  it("preserves compatibility on get_personal, get_faq and returns cleaned get_achievements", () => {
+    const personalOrigin = handleGetPersonal(
+      GetPersonalInputSchema.parse({ lang: "pt-br", section: "origin" }),
+    );
+    expect(personalOrigin.data["origin"]).toEqual({ city: "São Paulo, Brasil" });
+    expect(personalOrigin.data["personality"]).toBeUndefined();
+    expect(personalOrigin.data["languages"]).toBeUndefined();
+    expect(personalOrigin.data["background"]).toBeUndefined();
+
+    const personalPersonality = handleGetPersonal(
       GetPersonalInputSchema.parse({ lang: "pt-br", section: "personality" }),
     );
-    expect(personal.data["personality"]).toBeDefined();
-    expect(personal.data["origin"]).toBeUndefined();
-    expect(personal.data["lifestyle"]).toBeUndefined();
+    expect(personalPersonality.data).toEqual({});
 
     const capabilityFaq = handleGetFaq(
       GetFaqInputSchema.parse({ lang: "pt-br", category: "capability", include_policy: true }),
     );
-    expect(capabilityFaq.data.total).toBeGreaterThanOrEqual(2);
-    expect(capabilityFaq.data.capability_policy).toBeDefined();
+    expect(capabilityFaq.data.total).toBe(0);
+    expect(capabilityFaq.data.faqs).toEqual([]);
 
     const larustFaq = handleGetFaq(
       GetFaqInputSchema.parse({ lang: "pt-br", tag: "larust-piano", include_policy: false }),
     );
-    expect(larustFaq.data.total).toBe(1);
-    expect(larustFaq.data.faqs[0]?.answer).toContain("Synthesia");
+    expect(larustFaq.data.total).toBe(0);
+    expect(larustFaq.data.faqs).toEqual([]);
 
     const achievements = handleGetAchievements(GetAchievementsInputSchema.parse({ lang: "en" }));
-    expect(achievements.data.total_milestones).toBeGreaterThanOrEqual(5);
-    expect(achievements.data.turning_point.title.length).toBeGreaterThan(0);
+    expect(achievements.data.total_milestones).toBe(8);
+    expect(achievements.data.milestones.some((m) => m.id === "unreferred-hire-to-tech-lead")).toBe(
+      false,
+    );
+    expect("turning_point" in achievements.data).toBe(false);
+    expect("non_coding_skills" in achievements.data).toBe(false);
   });
 
   it("retrieves Portfolio Garden index and all 14 topics by id or competency", () => {

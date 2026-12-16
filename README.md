@@ -61,12 +61,12 @@ All **10 tools** are **read-only** (`readOnlyHint: true`, `openWorldHint: false`
 | `get_experience`   | `lang?`, `section?` (`all\|primary\|earlier\|education\|certifications`)                                                            | Technical experience summary (responsibilities, stack, outcomes, 3 Tech Lead roles — without employer/client names), FIAP MBA, Senac, certifications, and links to official Experience page and résumé PDFs. |
 | `list_projects`    | `lang?`, `category?`, `status?`, `tier?`, `tech?`                                                                                   | Lists all 10 portfolio projects with `tier` (`flagship` vs `archive`) and `status` (`active`, `paused`, `completed`).                                                                                        |
 | `get_project`      | `slug` (closed enum of 10 slugs), `lang?`                                                                                           | Structured case study: problem, solution, ownership scope, public metrics, highlights, ADRs, stack, and links.                                                                                               |
-| `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary\|exploring`)                                                                      | Technology matrix separating primary production stack, secondary/earlier stack, and active study / recent exploration (e.g., Rust), linked to `project_slugs`.                                               |
+| `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary\|exploring`)                                                                      | Technology matrix distinguishing professional experience, personal projects, historical knowledge, and studies, linked to `project_slugs`.                                                                   |
 | `get_articles`     | `lang?`, `limit?` (`1..10`, default `3`), `offset?` (`>= 0`, default `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Consolidated catalog of **17 Medium articles** (`original_language: "pt-br"`) with pagination (`total`, `total_available`, `has_more`) and filtering.                                                        |
-| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality`, default `all`)                                                                     | Approved public background: origin (São Paulo, birth year `1988`), languages, tech origin story, social media policy, core values, and decision-making approach.                                             |
-| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, default `all`), `include_policy?` (default `true`)         | Curated FAQs plus an evidence-based `capability_policy` separating `proven_production`, `project_experience`, and `active_study`.                                                                            |
+| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality`, default `all`)                                                                     | Approved public geographic location (São Paulo, Brazil).                                                                                                                                                     |
+| `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, default `all`), `include_policy?` (default `true`)         | Compatibility tool for FAQ queries (currently returns an empty list).                                                                                                                                        |
 | `get_garden_topic` | `lang?`, `id?` (closed enum of 14 topic ids), `competency?`                                                                         | Complete bilingual narratives from the 14 Portfolio Garden competency modals (individually by id/competency, or a compact index of all 14 topics).                                                           |
-| `get_achievements` | `lang?`                                                                                                                             | Verifiable professional milestones (preserving accurate status such as open PRs), career turning point, and practical non-coding skills.                                                                     |
+| `get_achievements` | `lang?`                                                                                                                             | Verifiable technical and professional milestones (preserving accurate status such as open PRs and ongoing projects).                                                                                         |
 
 ### `get_articles` Pagination & Filters
 
@@ -84,7 +84,7 @@ The Medium catalog consolidates **17 published technical articles** covering hom
 
 - **`recruiter_brief`** (`lang?`, `role_focus?`, default `"fullstack"`): 30-second recruiting brief grounded strictly in tool outputs.
 - **`architecture_deep_dive`** (`project_slug`, `lang?`): senior interview deep dive covering ADRs, ownership boundaries, and trade-offs.
-- **`get_to_know_caio`** (`lang?`): natural, human introduction combining `get_profile`, `get_personal`, `get_achievements`, and `get_faq` while respecting privacy and distinguishing proven production experience from projects and active studies.
+- **`get_to_know_caio`** (`lang?`): objective professional overview combining `get_profile`, `get_stack`, `get_experience`, and `get_achievements` while respecting privacy and distinguishing production experience, personal projects, historical knowledge, and studies.
 
 ### Example Prompts to Try
 
@@ -93,14 +93,14 @@ The Medium catalog consolidates **17 published technical articles** covering hom
 3. _"List Caio's flagship projects using Laravel or Terraform and tell me which ones are active vs. paused."_
 4. _"Walk me through the architecture decisions (ADRs) and ownership scope on Keeptask and PHParrot."_
 5. _"List Caio's Medium articles in the `devops-iac` category or related to `phporto`, using pagination to browse all 17 posts."_
-6. _"Tell me about Caio's background: his origin (São Paulo, born in 1988), languages, core values, and technical trajectory in the Portfolio Garden."_
-7. _"Based on Caio's FAQ and capability policy, what is proven in production versus what is active study, and what are his main milestones?"_
+6. _"Summarize Caio's technical competencies and narratives in the Portfolio Garden."_
+7. _"What are Caio's verifiable technical milestones and open-source contributions, and what is production experience versus active study?"_
 
 ---
 
 ## Versioned Datasets (`data/`)
 
-All data is bundled statically from **10 Zod-validated bilingual JSON files** (`en` and `pt-br`, synced via `data/meta.json`):
+All data is bundled statically from **9 Zod-validated bilingual JSON files** (`en` and `pt-br`, synced via `data/meta.json`):
 
 | File                     | Scope                                                                                                                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,12 +108,11 @@ All data is bundled statically from **10 Zod-validated bilingual JSON files** (`
 | `data/profile.json`      | Technical identity, headline, timezone, current focus, factual availability, official links (portfolio, Experience page, résumé PDFs, GitHub, LinkedIn, Medium), and career story.            |
 | `data/experience.json`   | Technical experience summary (responsibilities, outcomes, Tech Lead roles — without employer/client names), formal education, certifications, and official links for full employment history. |
 | `data/projects.json`     | 10 documented portfolio projects with tier, status, metrics, ADRs, ownership scope, and links.                                                                                                |
-| `data/stack.json`        | Technology matrix by domain and focus (`primary`, `secondary`, `exploring`).                                                                                                                  |
+| `data/stack.json`        | Technology matrix by domain and focus (`primary`, `secondary`, `exploring`), distinguishing professional experience, personal projects, historical knowledge, and studies.                    |
 | `data/articles.json`     | 17 consolidated Medium articles (`original_language: "pt-br"`) with categories, topics, series, related projects, and featured flags.                                                         |
-| `data/personal.json`     | Approved public origin (São Paulo, `birth_year: 1988`), languages, tech origin story, social media policy, core values, and decision-making approach.                                         |
+| `data/personal.json`     | Approved public geographic location (São Paulo, Brazil).                                                                                                                                      |
 | `data/garden.json`       | 14 bilingual competency modals from the Portfolio Garden (PHP, JS/TS, Linux, Frontend, Cloud, Containers, Terraform, Laravel, Databases, Architecture, APIs, Quality, CI/CD, Agentic AI).     |
-| `data/faq.json`          | Curated FAQs and the evidence-based `capability_policy` (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).                                                      |
-| `data/achievements.json` | Verifiable milestones (preserving real status such as open pull requests), career turning point, and practical non-coding skills.                                                             |
+| `data/achievements.json` | Verifiable technical and professional milestones (preserving real status such as open pull requests and ongoing projects).                                                                    |
 
 ---
 
@@ -147,10 +146,9 @@ In addition to `/mcp`, the Worker exposes **`POST https://mcp.caiobarilli.worker
 To stay within token and latency budgets and avoid injecting full employment timelines into generic questions, `/ask` loads the core technical profile context (`get_profile`, `get_stack`, `list_projects`, plus `get_articles` featured posts — or keyword-filtered matches / a compact 17-post index when asking about articles) and dynamically injects additional datasets on demand:
 
 - `get_experience` (scoped to `primary`, `earlier`, `education`, or `certifications` — summarizing technical outcomes and pointing to the official Experience page and résumé PDFs for employer/role timelines)
-- `get_personal` (origin, birth year, languages, values, decision-making)
+- `get_personal` (public location)
 - `get_garden_topic` (selective retrieval of the relevant Portfolio Garden competency modal or compact index)
-- `get_faq` (FAQs and capability policy)
-- `get_achievements` (milestones, turning point, non-coding skills)
+- `get_achievements` (verifiable technical and professional milestones)
 
 Explicit `tool` and `args` fields can also target any of the 10 tools directly.
 

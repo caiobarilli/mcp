@@ -352,73 +352,16 @@ function selectArticlesForAsk(lang: Locale, question?: string): ArticlesSectionD
   return handleGetArticlesCompactIndex(lang);
 }
 
-function detectSpecificFaqTag(question: string): string | null {
-  if (isExplicitGardenQuery(question)) {
-    return null;
-  }
-  if (/\blarust\b/i.test(question)) {
-    return "larust-piano";
-  }
-  if (
-    /qualidade d[eo] software|software quality|garante a qualidade|ensure.*quality/i.test(question)
-  ) {
-    return "software-quality";
-  }
-  if (
-    /computa[cç][aã]o em nuvem|cloud computing|infraestrutura.*(nuvem|cloud)|infrastructure.*cloud|experi[eê]ncia.*(infraestrutura|cloud)/i.test(
-      question,
-    )
-  ) {
-    return "cloud-infrastructure";
-  }
-  if (/\bagentes? de ia\b|\bai agents?\b/i.test(question)) {
-    return "agentic-ai";
-  }
-  if (
-    /\bopen-?\s*source\b/i.test(question) &&
-    /\b(projeto|projetos|project|projects|possui|have|particip\w*|contribui\w*)\b/i.test(question)
-  ) {
-    return "open-source";
-  }
-  if (/\b(e-?commerce|loja virtual|online store)\b/i.test(question)) {
-    return "ecommerce";
-  }
-  if (/\b(quais projetos.*particip\w*|what projects.*involved)\b/i.test(question)) {
-    return "project-participation";
-  }
-  return null;
-}
-
 function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
   if (!question) {
     return [];
   }
   const extra: Section[] = [];
-  if (
-    /pessoal|personal|origem|origin|\bidiomas?\b|spoken language|valor|value|personalidade|personality/i.test(
-      question,
-    )
-  ) {
-    extra.push({ tool: "get_personal", data: handleGetPersonal({ lang, section: "all" }) });
-  }
-  const specificFaqTag = detectSpecificFaqTag(question);
-  if (specificFaqTag !== null) {
-    extra.push({
-      tool: "get_faq",
-      data: handleGetFaq({ lang, category: "all", tag: specificFaqTag, include_policy: false }),
-    });
-  } else if (
-    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role|open.?source|e-?commerce|larust|particip|involved|qualidade|quality|infraestrutura|infrastructure|cloud|nuvem/i.test(
-      question,
-    )
-  ) {
-    extra.push({
-      tool: "get_faq",
-      data: handleGetFaq({ lang, category: "all", include_policy: true }),
-    });
+  if (/\b(origem|origin|cidade|city|localiza\w*|location)\b/i.test(question)) {
+    extra.push({ tool: "get_personal", data: handleGetPersonal({ lang, section: "origin" }) });
   }
   if (
-    /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open.?source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i.test(
+    /conquista|achievement|marco|milestone|open.?source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i.test(
       question,
     )
   ) {
@@ -680,31 +623,28 @@ function retrieveSections(
 }
 
 const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
-  { match: /projet|project|portfólio|portfolio/i, tool: "list_projects" },
+  {
+    match: /projet|project|portfólio|portfolio|e-?commerce|loja virtual|online store/i,
+    tool: "list_projects",
+  },
   {
     match:
-      /experi|carreira|career|trajet[oó]ria|trajectory|empreg|trabalh|empresa|company|companies|employer|cliente|client|cargo|curr[ií]culo|\bcv\b|r[eé]sum[eé]|hist[oó]rico|history|tech lead|l[ií]der t[eé]cnic|forma[cç][aã]o|\bmba\b|fiap|senac/i,
+      /experi|carreira|career|trajet[oó]ria|trajectory|empreg|trabalh|empresa|company|companies|employer|cliente|client|cargo|curr[ií]culo|\bcv\b|r[eé]sum[eé]|hist[oó]rico|history|tech lead|l[ií]der t[eé]cnic|forma[cç][aã]o|\bmba\b|fiap|senac|certifica[cç]|certificado|certification|curso|course/i,
     tool: "get_experience",
   },
   {
     match:
-      /stack|tecno|tech|ferrament|linguage|programming language|framework|\bphp\b|\bpython\b|\bjavascript\b|\btypescript\b|\bjava\b|c#|\brust\b|docker|terraform|aws|azure|playwright|vitest|jest|litellm|mcp/i,
+      /stack|tecno|tech|ferrament|linguage|programming language|framework|\bphp\b|\bpython\b|\bjavascript\b|\btypescript\b|\bjava\b|c#|\brust\b|docker|terraform|aws|azure|playwright|vitest|jest|litellm|mcp|agentic|agentes?|ai agents?|orquestra|orchestrat|context engineering|engenharia de contexto|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|qualidade|quality|infraestrutura|infrastructure|cloud|nuvem/i,
     tool: "get_stack",
   },
   { match: /artigo|article|medium|post/i, tool: "get_articles" },
   {
-    match:
-      /pessoal|personal|origem|origin|idioma|spoken language|valor|value|personalidade|personality/i,
+    match: /\b(origem|origin|cidade|city|localiza\w*|location)\b/i,
     tool: "get_personal",
   },
   {
     match:
-      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|open.?source|e-?commerce|larust|particip|involved|qualidade d[eo] software|software quality|garante a qualidade|ensure.*quality|computa[cç][aã]o em nuvem|cloud computing|infraestrutura.*(nuvem|cloud)|infrastructure.*cloud|experi[eê]ncia.*(infraestrutura|cloud)/i,
-    tool: "get_faq",
-  },
-  {
-    match:
-      /conquista|achievement|marco|milestone|virada|turning point|curiosidade|open source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i,
+      /conquista|achievement|marco|milestone|open.?source|hermes|pagar\.?me|portfolio garden|larust|wordcamp|php day|laravel day|comunidade|community/i,
     tool: "get_achievements",
   },
 ];
@@ -873,35 +813,19 @@ function formatStaticSection(section: Section, lang: AskLocale, question?: strin
 
   if (section.tool === "get_personal") {
     const data = section.data.data;
-    const lines: string[] = [isPt ? "Perfil pessoal:" : "Personal profile:"];
-    const origin = data["origin"] as { city: string; birth_year: number } | undefined;
-    if (origin) {
-      lines.push(
-        `- ${isPt ? "Origem" : "Origin"}: ${origin.city} (${isPt ? "nascido em" : "born in"} ${String(origin.birth_year)}).`,
-      );
+    const origin = data["origin"] as { city: string } | undefined;
+    if (origin?.city) {
+      return `${isPt ? "Localização" : "Location"}: ${origin.city}.`;
     }
-    const languages = data["languages"] as { name: string; level: string }[] | undefined;
-    if (languages && languages.length > 0) {
-      lines.push(
-        `- ${isPt ? "Idiomas" : "Languages"}: ${languages.map((l) => `${l.name} (${l.level})`).join(", ")}`,
-      );
-    }
-    const personality = data["personality"] as
-      { core_values: string[]; described_as: string[]; decision_making: string } | undefined;
-    if (personality) {
-      lines.push(`- ${isPt ? "Valores" : "Values"}: ${personality.core_values.join(", ")}`);
-      lines.push(
-        `- ${isPt ? "Personalidade" : "Personality"}: ${personality.described_as.join(", ")}`,
-      );
-      lines.push(`- ${isPt ? "Decisão" : "Decision making"}: ${personality.decision_making}`);
-    }
-    return lines.join("\n");
+    return isPt
+      ? "Não há informações pessoais adicionais documentadas neste MCP."
+      : "No additional personal information is documented in this MCP.";
   }
 
   if (section.tool === "get_faq") {
     const faqs = section.data.data.faqs;
-    if (faqs.length === 1 && !section.data.data.capability_policy) {
-      return faqs[0]?.answer ?? "";
+    if (faqs.length === 0) {
+      return isPt ? "Nenhuma FAQ disponível no momento." : "No FAQs are currently available.";
     }
     const lines: string[] = [isPt ? "Perguntas frequentes:" : "FAQ:"];
     for (const item of faqs) {
@@ -956,7 +880,6 @@ function formatStaticSection(section: Section, lang: AskLocale, question?: strin
     for (const m of data.milestones) {
       lines.push(`- ${m.title} (${m.status}): ${m.summary}`);
     }
-    lines.push(`- ${data.turning_point.title}: ${data.turning_point.summary}`);
     return lines.join("\n");
   }
 
