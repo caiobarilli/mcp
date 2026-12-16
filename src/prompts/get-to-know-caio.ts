@@ -14,7 +14,7 @@ export function registerGetToKnowCaioPrompt(server: McpServer): void {
     {
       title: "Get to Know Caio Barilli",
       description:
-        "Guides the assistant to combine Caio Barilli's public profile, background, core values, milestones, and FAQ while respecting privacy and separating proven experience from active studies.",
+        "Guides the assistant to combine Caio Barilli's public technical profile, stack, experience, and milestones while respecting privacy and distinguishing production experience, personal projects, historical knowledge, and studies.",
       argsSchema: GetToKnowCaioArgsSchema,
     },
     (rawArgs) => {
@@ -23,18 +23,18 @@ export function registerGetToKnowCaioPrompt(server: McpServer): void {
       const text =
         lang === "pt-br"
           ? [
-              `Apresente Caio Barilli de forma natural, honesta e humana, indo além do currículo estrito.`,
-              `1. Chame get_profile(lang="pt-br"), get_personal(lang="pt-br"), get_achievements(lang="pt-br") e get_faq(lang="pt-br").`,
-              `2. Diferencie claramente fatos, experiência comprovada em produção, projetos e estudos ativos.`,
+              `Apresente Caio Barilli de forma objetiva e fiel ao escopo profissional autorizado.`,
+              `1. Chame get_profile(lang="pt-br"), get_stack(lang="pt-br"), get_experience(lang="pt-br", section="all") e get_achievements(lang="pt-br").`,
+              `2. Diferencie claramente experiência profissional em produção, projetos autorais, conhecimento histórico e estudos.`,
               `3. Preserve o estado real das contribuições (ex.: pull request aberto não é integrado) e não transforme estudos ou cursos livres em certificações ou experiência comercial.`,
-              `4. Regra estrita: use apenas os fatos retornados pelas tools; não invente nomes de empregadores/clientes nem extrapole informações privadas omitidas. Se houver interesse em histórico empregatício detalhado, indique a página Experiência do portfólio ou o currículo oficial sem afirmar ter consultado esses links em tempo real.`,
+              `4. Regra estrita: use apenas os fatos retornados pelas tools; não invente nomes de empregadores/clientes nem extrapole informações privadas ou pessoais omitidas. Se houver interesse em histórico empregatício detalhado, indique a página Experiência do portfólio ou o currículo oficial sem afirmar ter consultado esses links em tempo real.`,
             ].join("\n")
           : [
-              `Introduce Caio Barilli in a natural, honest, and human way beyond a strict resume.`,
-              `1. Call get_profile(lang="en"), get_personal(lang="en"), get_achievements(lang="en"), and get_faq(lang="en").`,
-              `2. Clearly distinguish facts, proven production experience, project work, and active studies.`,
+              `Introduce Caio Barilli objectively within the authorized professional scope.`,
+              `1. Call get_profile(lang="en"), get_stack(lang="en"), get_experience(lang="en", section="all"), and get_achievements(lang="en").`,
+              `2. Clearly distinguish professional production experience, personal projects, historical knowledge, and studies.`,
               `3. Preserve the actual status of contributions (e.g., an open pull request is not merged) and never present studies or courses as certifications or commercial production experience.`,
-              `4. Strict rule: rely only on facts returned by the tools; never invent employer/client names or extrapolate omitted private details. If detailed employment history is requested, point to the official Experience page or résumé PDF without claiming real-time retrieval.`,
+              `4. Strict rule: rely only on facts returned by the tools; never invent employer/client names or extrapolate omitted private or personal details. If detailed employment history is requested, point to the official Experience page or résumé PDF without claiming real-time retrieval.`,
             ].join("\n");
 
       return {

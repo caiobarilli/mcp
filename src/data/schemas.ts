@@ -283,34 +283,11 @@ export type ArticlesData = z.infer<typeof ArticlesDataSchema>;
 export const PersonalSectionSchema = z.enum(["all", "origin", "personality"]);
 export type PersonalSection = z.infer<typeof PersonalSectionSchema>;
 
-const PersonalLanguageSchema = z
-  .object({
-    code: LocaleSchema,
-    name: LocalizedStringSchema,
-    level: LocalizedStringSchema,
-  })
-  .strict();
-
 export const PersonalDataSchema = z
   .object({
     origin: z
       .object({
         city: LocalizedStringSchema,
-        birth_year: z.number().int().min(1900).max(2100),
-      })
-      .strict(),
-    languages: z.array(PersonalLanguageSchema).min(1),
-    background: z
-      .object({
-        tech_origin_story: LocalizedStringSchema,
-        social_media_policy: LocalizedStringSchema,
-      })
-      .strict(),
-    personality: z
-      .object({
-        core_values: z.array(LocalizedStringSchema).min(1),
-        described_as: z.array(LocalizedStringSchema).min(1),
-        decision_making: LocalizedStringSchema,
       })
       .strict(),
   })
@@ -326,32 +303,6 @@ export const FaqCategorySchema = z.enum([
 ]);
 export type FaqCategory = z.infer<typeof FaqCategorySchema>;
 
-const FaqItemSchema = z
-  .object({
-    id: z.string().min(1),
-    category: z.enum(["capability", "career", "collaboration", "profile"]),
-    question: LocalizedStringSchema,
-    answer: LocalizedStringSchema,
-    evidence_type: z.enum(["fact", "policy", "preference"]),
-    tags: z.array(z.string().min(1)).min(1),
-  })
-  .strict();
-
-export const FaqDataSchema = z
-  .object({
-    capability_policy: z
-      .object({
-        proven_production: z.array(z.string().min(1)).min(1),
-        project_experience: z.array(z.string().min(1)).min(1),
-        active_study: z.array(z.string().min(1)).min(1),
-        assessment_rules: z.array(LocalizedStringSchema).min(1),
-      })
-      .strict(),
-    faqs: z.array(FaqItemSchema).min(1),
-  })
-  .strict();
-export type FaqData = z.infer<typeof FaqDataSchema>;
-
 const AchievementMilestoneSchema = z
   .object({
     id: z.string().min(1),
@@ -364,23 +315,9 @@ const AchievementMilestoneSchema = z
   })
   .strict();
 
-const NonCodingSkillSchema = z
-  .object({
-    area: LocalizedStringSchema,
-    summary: LocalizedStringSchema,
-  })
-  .strict();
-
 export const AchievementsDataSchema = z
   .object({
     milestones: z.array(AchievementMilestoneSchema).min(1),
-    turning_point: z
-      .object({
-        title: LocalizedStringSchema,
-        summary: LocalizedStringSchema,
-      })
-      .strict(),
-    non_coding_skills: z.array(NonCodingSkillSchema).min(1),
   })
   .strict();
 export type AchievementsData = z.infer<typeof AchievementsDataSchema>;

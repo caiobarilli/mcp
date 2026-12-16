@@ -3,16 +3,17 @@ import { getPortfolioData } from "../../src/data/loader.js";
 import { GardenTopicIdValues, ProjectSlugValues } from "../../src/data/schemas.js";
 
 describe("data schemas and factual integrity", () => {
-  it("loads and validates all 6 JSON datasets strictly", () => {
+  it("loads and validates all 9 JSON datasets strictly", () => {
     const data = getPortfolioData();
     expect(data.meta.default_locale).toBe("en");
     expect(data.meta.locales).toEqual(["en", "pt-br"]);
     expect(data.projects.projects).toHaveLength(10);
     expect(data.articles.articles).toHaveLength(17);
-    expect(data.personal.languages).toHaveLength(2);
-    expect(data.faq.faqs.length).toBeGreaterThanOrEqual(6);
+    expect(data.personal.origin.city.en).toBe("São Paulo, Brazil");
+    expect(data.personal.origin.city["pt-br"]).toBe("São Paulo, Brasil");
+    expect(Object.keys(data.personal)).toEqual(["origin"]);
     expect(data.garden.topics).toHaveLength(14);
-    expect(data.achievements.milestones.length).toBeGreaterThanOrEqual(5);
+    expect(data.achievements.milestones).toHaveLength(8);
   });
 
   it("keeps articles unique, chronologically sorted, referentially valid, and excludes pending #18", () => {
@@ -41,42 +42,36 @@ describe("data schemas and factual integrity", () => {
     }
   });
 
-  it("enforces final personal interview corrections and privacy safeguards", () => {
+  it("enforces structural cleanup and privacy safeguards", () => {
     const data = getPortfolioData();
 
-    // Languages: Portuguese native, English intermediate
-    const pt = data.personal.languages.find((l) => l.code === "pt-br");
-    const en = data.personal.languages.find((l) => l.code === "en");
-    expect(pt?.level["pt-br"]).toBe("Nativo");
-    expect(en?.level["pt-br"]).toBe("Intermediário");
+    expect(Object.keys(data.personal)).toEqual(["origin"]);
+    expect(Object.keys(data.personal.origin)).toEqual(["city"]);
 
-    // Personality: feliz, alegre, de bem com a vida, calmo
-    expect(data.personal.personality.described_as.map((d) => d["pt-br"])).toEqual([
-      "Feliz",
-      "Alegre",
-      "De bem com a vida",
-      "Calmo",
-    ]);
+    expect(Object.keys(data.achievements)).toEqual(["milestones"]);
+    expect(data.achievements.milestones.some((m) => m.id === "unreferred-hire-to-tech-lead")).toBe(
+      false,
+    );
 
     const hermesPr = data.achievements.milestones.find((m) => m.id === "hermes-agent-pr-160350");
     expect(hermesPr?.status).toBe("open_pr");
 
-    expect(data.faq.capability_policy.active_study).not.toContain("C#");
-    expect(data.faq.capability_policy.active_study).not.toContain("Java");
-    expect(data.faq.capability_policy.active_study).not.toContain("Kubernetes");
-    expect(data.faq.capability_policy.proven_production).not.toContain("C#");
-    expect(data.faq.capability_policy.proven_production).not.toContain("Java");
+    expect(data.meta.privacy_boundary.en).toMatch(/professional/i);
+    expect(data.meta.privacy_boundary["pt-br"]).toMatch(/profissional/i);
 
-    // Approved public birth year + remaining privacy safeguards (no ROM size, no home audio brands)
-    expect(data.personal.origin.birth_year).toBe(1988);
     const serialized = JSON.stringify({
       personal: data.personal,
-      faq: data.faq,
       achievements: data.achievements,
+      profile: data.profile,
+      stack: data.stack,
     });
     expect(serialized).not.toContain("40 GB");
     expect(serialized).not.toContain("Marshall");
     expect(serialized).not.toContain("Bose");
+    expect(serialized).not.toContain("1988");
+    expect(serialized).not.toContain("personality");
+    expect(serialized).not.toContain("turning_point");
+    expect(serialized).not.toContain("non_coding_skills");
   });
 
   it("enforces approved portfolio facts and corrections", () => {
@@ -124,13 +119,12 @@ describe("data schemas and factual integrity", () => {
       expect(stackById.has(id), `Missing language in stack.json: ${id}`).toBe(true);
     }
     expect(stackById.get("rust")?.focus).toBe("exploring");
-    expect(data.faq.capability_policy.proven_production).not.toContain("Rust");
-    expect(data.faq.capability_policy.active_study.some((entry) => /rust/i.test(entry))).toBe(
-      false,
-    );
     expect(stackById.get("rust")?.notes?.["pt-br"]).toContain("LaRust Piano");
+    expect(stackById.get("java")?.notes?.en).toMatch(/Historical knowledge/i);
+    expect(stackById.get("csharp")?.notes?.en).toMatch(/Historical knowledge/i);
+    expect(stackById.get("php")?.notes?.en).toMatch(/Professional experience/i);
+    expect(stackById.get("aws")?.notes?.en).toMatch(/active study/i);
 
-    // Tech Lead count (3 roles)
     const techLeadCount = data.experience.earlier_roles.filter((role) => role.is_tech_lead).length;
     expect(techLeadCount).toBe(3);
   });
