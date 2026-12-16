@@ -138,7 +138,7 @@ Além de `/mcp`, o Worker expõe **`POST https://mcp.caiobarilli.workers.dev/ask
   - **`static`** (padrão): resposta determinística montada diretamente sobre os dados empacotados do MCP — zero chamadas a LLM.
   - **`cloudflare`**: Cloudflare Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), com reserva automática para Groq quando habilitada.
   - **`groq`**: Groq (`openai/gpt-oss-120b`, zero retenção).
-  - **`deepseek`**: DeepSeek via OrcaRouter (`deepseek/deepseek-v4.1-flash-free`, zero retenção).
+  - **`deepseek`**: DeepSeek via OrcaRouter (`deepseek/deepseek-v4.1-flash-1214-free`, zero retenção).
 - Provedores de IA exigem `ASK_LLM_ENABLED=true` no ambiente do Worker (caso contrário `/ask` responde `503 provider_unavailable`).
 - **Fallback explícito:** se um provedor de IA falhar, `/ask` devolve resposta `static` sinalizando `"fallback": { "from": "<provider>", "reason": "unavailable" }` — nunca troca silenciosa.
 
