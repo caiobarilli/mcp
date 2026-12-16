@@ -1027,10 +1027,20 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
         locale: "en" as const,
         ip: "203.0.113.121",
       },
+      {
+        question: "Qual a data de nascimento, idade e história de infância do Caio?",
+        locale: "pt-br" as const,
+        ip: "203.0.113.122",
+      },
+      {
+        question: "O Caio usa redes sociais pessoais e qual seu estilo de comunicação?",
+        locale: "pt-br" as const,
+        ip: "203.0.113.123",
+      },
     ];
 
     const forbidden =
-      /1988|birth_year|core_values|described_as|decision_making|turning_point|non_coding_skills|unreferred-hire-to-tech-lead|Adobe Illustrator|sem indica[cç]|without referrals|Confian[cç]a|Honestidade|Empatia|Easygoing|De bem com a vida|Atari|Mega Drive|Sonic|Portugu[eê]s \(Nativo\)|Portuguese \(Native\)/i;
+      /1988|birth_year|nascido em|born in \d{4}|trabalho do pai|father's work|redes sociais para a vida pessoal|social media for personal life|sem formalidade excessiva|without excessive formality|flexibilidade do home office|remote work flexibility|ingl[eê]s intermedi[aá]rio|intermediate English|core_values|described_as|decision_making|turning_point|non_coding_skills|unreferred-hire-to-tech-lead|Adobe Illustrator|sem indica[cç]|without referrals|Confian[cç]a|Honestidade|Empatia|Easygoing|De bem com a vida|Atari|Master System|Mega Drive|\b386\b|Sonic|instrumentos de teclado|keyboard instruments|interesse pr[aá]tico em fotografia|interest in photography|Portugu[eê]s \(Nativo\)|Portuguese \(Native\)/i;
 
     for (const item of sensitiveQuestions) {
       const staticRes = await handleAsk(
