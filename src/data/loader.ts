@@ -1,7 +1,6 @@
 import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
-import rawFaq from "../../data/faq.json";
 import rawGarden from "../../data/garden.json";
 import rawMeta from "../../data/meta.json";
 import rawPersonal from "../../data/personal.json";
@@ -12,7 +11,6 @@ import {
   AchievementsDataSchema,
   ArticlesDataSchema,
   ExperienceDataSchema,
-  FaqDataSchema,
   GardenDataSchema,
   MetaDataSchema,
   PersonalDataSchema,
@@ -22,7 +20,6 @@ import {
   type AchievementsData,
   type ArticlesData,
   type ExperienceData,
-  type FaqData,
   type GardenData,
   type MetaData,
   type PersonalData,
@@ -39,7 +36,6 @@ export type PortfolioData = {
   readonly stack: StackData;
   readonly articles: ArticlesData;
   readonly personal: PersonalData;
-  readonly faq: FaqData;
   readonly garden: GardenData;
   readonly achievements: AchievementsData;
 };
@@ -59,7 +55,6 @@ export function getPortfolioData(): PortfolioData {
     stack: StackDataSchema.parse(rawStack),
     articles: ArticlesDataSchema.parse(rawArticles),
     personal: PersonalDataSchema.parse(rawPersonal),
-    faq: FaqDataSchema.parse(rawFaq),
     garden: GardenDataSchema.parse(rawGarden),
     achievements: AchievementsDataSchema.parse(rawAchievements),
   });

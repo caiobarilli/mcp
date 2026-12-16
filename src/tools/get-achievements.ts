@@ -29,14 +29,6 @@ export function handleGetAchievements(input: GetAchievementsInput) {
         ? { related_project_slug: item.related_project_slug }
         : {}),
     })),
-    turning_point: {
-      title: pickLocale(achievements.turning_point.title, lang),
-      summary: pickLocale(achievements.turning_point.summary, lang),
-    },
-    non_coding_skills: achievements.non_coding_skills.map((skill) => ({
-      area: pickLocale(skill.area, lang),
-      summary: pickLocale(skill.summary, lang),
-    })),
   });
 }
 
@@ -46,7 +38,7 @@ export function registerGetAchievementsTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Achievements & Milestones",
       description:
-        "Returns Caio Barilli's verifiable professional milestones (preserving accurate status such as open pull requests), career turning point, and practical visual design skills.",
+        "Returns Caio Barilli's verifiable technical and professional milestones (preserving accurate status such as open pull requests and ongoing projects).",
       inputSchema: GetAchievementsInputSchema,
       annotations: {
         readOnlyHint: true,

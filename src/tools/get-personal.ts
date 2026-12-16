@@ -25,13 +25,6 @@ export function handleGetPersonal(input: GetPersonalInput) {
     };
   }
 
-  if (section === "all" || section === "personality") {
-    data["personality"] = {
-      core_values: personal.personality.core_values.map((v) => pickLocale(v, lang)),
-      decision_making: pickLocale(personal.personality.decision_making, lang),
-    };
-  }
-
   return buildEnvelope(meta, lang, "", data);
 }
 
@@ -39,9 +32,9 @@ export function registerGetPersonalTool(server: McpServer): void {
   server.registerTool(
     "get_personal",
     {
-      title: "Get Caio Barilli Personal Background & Values",
+      title: "Get Caio Barilli Public Location",
       description:
-        "Returns Caio Barilli's approved public professional context: location (São Paulo), core professional values, and decision-making approach.",
+        "Returns Caio Barilli's approved public geographic location (São Paulo, Brazil).",
       inputSchema: GetPersonalInputSchema,
       annotations: {
         readOnlyHint: true,

@@ -28,19 +28,6 @@
       "status": "ongoing"
     },
     {
-      "id": "unreferred-hire-to-tech-lead",
-      "kind": "career",
-      "title": {
-        "en": "From unreferred hire to Tech Lead at a digital agency",
-        "pt-br": "Contratação sem indicação, efetivação e Tech Lead em agência digital"
-      },
-      "summary": {
-        "en": "Earned a full-time position at a digital agency without referrals, was confirmed in the role, and later progressed to Tech Lead.",
-        "pt-br": "Conquistou uma oportunidade CLT em uma agência digital sem indicação, foi efetivado e posteriormente chegou ao cargo de Tech Lead."
-      },
-      "status": "completed"
-    },
-    {
       "id": "pagarme-laravel-package",
       "kind": "open_source",
       "title": {
@@ -121,28 +108,6 @@
         "pt-br": "Participou do WordCamp Brasil 2025 (UERJ), PHP Day São Paulo 2026 e Laravel Day SP (encontro com Nuno Maduro e mensagem especial de Taylor Otwell)."
       },
       "status": "completed"
-    }
-  ],
-  "turning_point": {
-    "title": {
-      "en": "Breaking into tech during a crisis through design and initiative",
-      "pt-br": "Entrada na área durante uma crise por iniciativa própria e design"
-    },
-    "summary": {
-      "en": "After graduating without prior experience and facing unsuccessful interviews during an economic crisis, Caio applied his design skills to craft a modern resume in Adobe Illustrator and landed an agency role on his own initiative without referrals — marking the start of his career growth.",
-      "pt-br": "Durante uma crise, após concluir a formação ainda sem experiência profissional e passar por entrevistas sem sucesso, usou seus conhecimentos de design para criar um currículo moderno no Adobe Illustrator e conquistou uma vaga em agência por iniciativa própria, sem indicações — marcando o início de seu crescimento profissional."
-    }
-  },
-  "non_coding_skills": [
-    {
-      "area": {
-        "en": "Design",
-        "pt-br": "Design"
-      },
-      "summary": {
-        "en": "Practical background in visual design and graphics tools.",
-        "pt-br": "Experiência prática com design visual e ferramentas gráficas."
-      }
     }
   ]
 }

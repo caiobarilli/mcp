@@ -86,9 +86,8 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true);
       expect(tool.annotations?.openWorldHint).toBe(false);
-      expect(tool.description ?? "").not.toMatch(/keepcloud|agronegociar|contabilizei/i);
       expect(tool.description ?? "").not.toMatch(
-        /1988|birth|Portuguese native|English intermediate|tech origin story|social media|music, photography/i,
+        /keepcloud|agronegociar|contabilizei|1988|birth|Portuguese native|English intermediate|tech origin story|social media|core values|turning point|non-coding skills|photography|music/i,
       );
     }
   });
@@ -182,6 +181,10 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
     const personalPayload = await parseMcpResponse(personalRes);
     expect(personalPayload.error).toBeUndefined();
     expect(Array.isArray(personalPayload.result?.["messages"])).toBe(true);
+    const personalMessages = personalPayload.result?.["messages"] as {
+      content?: { text?: string };
+    }[];
+    expect(personalMessages[0]?.content?.text).not.toMatch(/get_faq|valores|personalidade/i);
     const defaultBriefRes = await postMcp({
       jsonrpc: "2.0",
       id: 34,

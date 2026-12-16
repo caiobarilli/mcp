@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import rawAchievements from "../../data/achievements.json";
 import rawArticles from "../../data/articles.json";
 import rawExperience from "../../data/experience.json";
-import rawFaq from "../../data/faq.json";
 import rawGarden from "../../data/garden.json";
 import rawMeta from "../../data/meta.json";
 import rawPersonal from "../../data/personal.json";
@@ -62,14 +61,9 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boole
       /father's work|trabalho do pai|\bAtari\b|Master System|Mega Drive|\b386\b|\bSonic\b|tech_origin_story/i,
   },
   {
-    label: "removed personal social media preferences",
+    label: "removed personal social media and communication preferences",
     pattern:
-      /social_media_policy|social-media-and-public-channels|redes sociais para a vida pessoal|social media for personal life/i,
-  },
-  {
-    label: "removed personal communication preferences",
-    pattern:
-      /work-style-and-collaboration|without excessive formality|sem formalidade excessiva|flexibilidade do home office|remote work flexibility/i,
+      /social_media_policy|social-media-and-public-channels|work-style-and-collaboration|redes sociais para a vida pessoal|social media for personal life|without excessive formality|sem formalidade excessiva|flexibilidade do home office|remote work flexibility/i,
   },
   {
     label: "removed spoken languages and proficiency levels",
@@ -77,9 +71,18 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boole
       /languages-spoken|ingl[eê]s intermedi[aá]rio|intermediate English|Portugu[eê]s \(nativo\)|Portuguese \(native\)|Ingl[eê]s \(intermedi[aá]rio\)|English \(intermediate\)/i,
   },
   {
-    label: "removed non-professional personal habits, hobbies and traits",
+    label: "removed personality traits, behavioral values and evaluations",
     pattern:
-      /\bdescribed_as\b|Easygoing and upbeat|De bem com a vida|keyboard instruments|instrumentos de teclado|interest in photography|interesse pr[aá]tico em fotografia/i,
+      /\b(core_values|described_as|decision_making)\b|Easygoing and upbeat|De bem com a vida|Openness to dialogue|Abertura ao di[aá]logo|Willingness to clarify questions|Disposi[cç][aã]o para esclarecer d[uú]vidas/i,
+  },
+  {
+    label: "removed turning_point, non_coding_skills and unreferred-hire-to-tech-lead",
+    pattern:
+      /\b(turning_point|non_coding_skills|unreferred-hire-to-tech-lead)\b|Adobe Illustrator|without referrals|sem indica[cç][aã]o|sem indica[cç][oõ]es|keyboard instruments|instrumentos de teclado|interest in photography|interesse pr[aá]tico em fotografia/i,
+  },
+  {
+    label: "removed faq.json structures and defensive narratives",
+    pattern: /\b(short-tenures-context|beyond-paid-certifications|capability_policy)\b/i,
   },
 ];
 
@@ -93,7 +96,6 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "stack.json", value: rawStack, isArticles: false },
       { name: "articles.json", value: rawArticles, isArticles: true },
       { name: "personal.json", value: rawPersonal, isArticles: false },
-      { name: "faq.json", value: rawFaq, isArticles: false },
       { name: "garden.json", value: rawGarden, isArticles: false },
       { name: "achievements.json", value: rawAchievements, isArticles: false },
     ];
@@ -256,7 +258,6 @@ describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {
       { name: "stack.json", value: rawStack },
       { name: "articles.json", value: rawArticles },
       { name: "personal.json", value: rawPersonal },
-      { name: "faq.json", value: rawFaq },
       { name: "garden.json", value: rawGarden },
       { name: "achievements.json", value: rawAchievements },
     ];

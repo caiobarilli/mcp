@@ -4,33 +4,5 @@
       "en": "São Paulo, Brazil",
       "pt-br": "São Paulo, Brasil"
     }
-  },
-  "personality": {
-    "core_values": [
-      {
-        "en": "Trust",
-        "pt-br": "Confiança"
-      },
-      {
-        "en": "Honesty",
-        "pt-br": "Honestidade"
-      },
-      {
-        "en": "Openness to dialogue",
-        "pt-br": "Abertura ao diálogo"
-      },
-      {
-        "en": "Willingness to clarify questions",
-        "pt-br": "Disposição para esclarecer dúvidas"
-      },
-      {
-        "en": "Empathy",
-        "pt-br": "Empatia"
-      }
-    ],
-    "decision_making": {
-      "en": "Considers different perspectives and chooses the most reasonable path to achieve a solid delivery.",
-      "pt-br": "Procura considerar diferentes perspectivas e escolher o caminho mais razoável para alcançar uma boa entrega."
-    }
   }
 }
