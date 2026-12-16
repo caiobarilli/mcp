@@ -43,7 +43,7 @@ const WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const GROQ_MODEL = "openai/gpt-oss-120b";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const ORCAROUTER_URL = "https://api.orcarouter.ai/v1/chat/completions";
-const ORCAROUTER_ALLOWED_MODEL = "deepseek/deepseek-v4.1-flash-free";
+const ORCAROUTER_ALLOWED_MODEL = "deepseek/deepseek-v4.1-flash-1214-free";
 
 type RateLimitBinding = { limit({ key }: { key: string }): Promise<{ success: boolean }> };
 type KvBinding = {
@@ -1295,6 +1295,13 @@ function extractLlmText(result: unknown): string | null {
   return null;
 }
 
+function isTimeoutError(error: unknown): boolean {
+  if (error instanceof DOMException || error instanceof Error) {
+    return error.name === "TimeoutError" || error.name === "AbortError";
+  }
+  return false;
+}
+
 async function llmAnswer(
   via: AskProvider,
   question: string,
@@ -1302,6 +1309,7 @@ async function llmAnswer(
   sections: Section[],
   env: AskEnv,
 ): Promise<{ answer: string; provider: string } | null> {
+  const startedAt = Date.now();
   const system = SYSTEM_PROMPT[lang];
   const user = `Contexto:\n${contextBlock(sections, question)}\n\nPergunta: ${question}`;
   const messages = [
@@ -1311,6 +1319,12 @@ async function llmAnswer(
   try {
     if (via === "cloudflare") {
       if (!env.AI) {
+        emitMinimalLog({
+          tool: "ask.cloudflare",
+          status: 503,
+          durationMs: Date.now() - startedAt,
+          errorCode: "WORKERS_AI_MISSING_BINDING",
+        });
         return null;
       }
       const result = await env.AI.run(WORKERS_AI_MODEL, {
@@ -1322,7 +1336,22 @@ async function llmAnswer(
       return answer ? { answer, provider: "cloudflare" } : null;
     }
     if (via === "deepseek") {
-      if (!env.ORCAROUTER_API_KEY || env.ORCAROUTER_MODEL !== ORCAROUTER_ALLOWED_MODEL) {
+      if (!env.ORCAROUTER_API_KEY) {
+        emitMinimalLog({
+          tool: "ask.deepseek",
+          status: 503,
+          durationMs: Date.now() - startedAt,
+          errorCode: "ORCAROUTER_MISSING_KEY",
+        });
+        return null;
+      }
+      if (env.ORCAROUTER_MODEL !== ORCAROUTER_ALLOWED_MODEL) {
+        emitMinimalLog({
+          tool: "ask.deepseek",
+          status: 400,
+          durationMs: Date.now() - startedAt,
+          errorCode: "ORCAROUTER_MODEL_MISMATCH",
+        });
         return null;
       }
       const response = await fetch(ORCAROUTER_URL, {
@@ -1340,12 +1369,24 @@ async function llmAnswer(
         signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
       });
       if (!response.ok) {
+        emitMinimalLog({
+          tool: "ask.deepseek",
+          status: response.status,
+          durationMs: Date.now() - startedAt,
+          errorCode: `ORCAROUTER_HTTP_${String(response.status)}`,
+        });
         return null;
       }
       const answer = extractLlmText(await response.json());
       return answer ? { answer, provider: "deepseek" } : null;
     }
     if (!env.GROQ_API_KEY) {
+      emitMinimalLog({
+        tool: "ask.groq",
+        status: 503,
+        durationMs: Date.now() - startedAt,
+        errorCode: "GROQ_MISSING_KEY",
+      });
       return null;
     }
     const response = await fetch(GROQ_URL, {
@@ -1363,11 +1404,26 @@ async function llmAnswer(
       signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
     });
     if (!response.ok) {
+      emitMinimalLog({
+        tool: "ask.groq",
+        status: response.status,
+        durationMs: Date.now() - startedAt,
+        errorCode: `GROQ_HTTP_${String(response.status)}`,
+      });
       return null;
     }
     const answer = extractLlmText(await response.json());
     return answer ? { answer, provider: "groq" } : null;
-  } catch {
+  } catch (error) {
+    const providerPrefix =
+      via === "deepseek" ? "ORCAROUTER" : via === "groq" ? "GROQ" : "WORKERS_AI";
+    const timedOut = isTimeoutError(error);
+    emitMinimalLog({
+      tool: `ask.${via}`,
+      status: timedOut ? 504 : 502,
+      durationMs: Date.now() - startedAt,
+      errorCode: timedOut ? `${providerPrefix}_TIMEOUT` : `${providerPrefix}_ERROR`,
+    });
     return null;
   }
 }

@@ -398,7 +398,7 @@ describe("POST /ask — frontend V2 contract", () => {
     const env = {
       ASK_LLM_ENABLED: "true",
       ORCAROUTER_API_KEY: "test-key",
-      ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-free",
+      ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1214-free",
     };
     const response = await handleAsk(
       askRequest({ question: "quem é o Caio?", provider: "deepseek" }, "203.0.113.44"),
@@ -407,7 +407,7 @@ describe("POST /ask — frontend V2 contract", () => {
     expect(response.status).toBe(200);
     const body = await response.json<{ provider: string; meta: { model: string | null } }>();
     expect(body.provider).toBe("deepseek");
-    expect(body.meta.model).toBe("deepseek/deepseek-v4.1-flash-free");
+    expect(body.meta.model).toBe("deepseek/deepseek-v4.1-flash-1214-free");
     expect(fetchMock).toHaveBeenCalledWith(
       "https://api.orcarouter.ai/v1/chat/completions",
       expect.objectContaining({ method: "POST" }),
@@ -689,24 +689,96 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(errBody.fallback).toEqual({ from: "groq", reason: "unavailable" });
   });
 
-  it("falls back to static on DeepSeek timeout and HTTP error", async () => {
-    const abortError = new DOMException("Timed out", "TimeoutError");
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
-    const timeoutRes = await handleAsk(
-      askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
-      {
-        ASK_LLM_ENABLED: "true",
-        ORCAROUTER_API_KEY: "mock-key",
-        ORCAROUTER_MODEL: "deepseek/deepseek-chat",
-      },
-    );
-    expect(timeoutRes.status).toBe(200);
-    const timeoutBody = await timeoutRes.json<{
-      provider: string;
-      fallback: { from: string; reason: string };
-    }>();
-    expect(timeoutBody.provider).toBe("static");
-    expect(timeoutBody.fallback).toEqual({ from: "deepseek", reason: "unavailable" });
+  it("falls back to static on DeepSeek timeout, HTTP error, missing key and model mismatch with minimal diagnostic logs", async () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    try {
+      const missingKeyRes = await handleAsk(
+        askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
+        {
+          ASK_LLM_ENABLED: "true",
+          ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1214-free",
+        },
+      );
+      expect(missingKeyRes.status).toBe(200);
+      expect(
+        await missingKeyRes.json<{
+          provider: string;
+          fallback: { from: string; reason: string };
+        }>(),
+      ).toMatchObject({
+        provider: "static",
+        fallback: { from: "deepseek", reason: "unavailable" },
+      });
+
+      const mismatchRes = await handleAsk(
+        askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
+        {
+          ASK_LLM_ENABLED: "true",
+          ORCAROUTER_API_KEY: "secret-should-not-log",
+          ORCAROUTER_MODEL: "deepseek/deepseek-chat",
+        },
+      );
+      expect(mismatchRes.status).toBe(200);
+      expect(
+        await mismatchRes.json<{ provider: string; fallback: { from: string; reason: string } }>(),
+      ).toMatchObject({
+        provider: "static",
+        fallback: { from: "deepseek", reason: "unavailable" },
+      });
+
+      const abortError = new DOMException("Timed out", "TimeoutError");
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
+      const timeoutRes = await handleAsk(
+        askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
+        {
+          ASK_LLM_ENABLED: "true",
+          ORCAROUTER_API_KEY: "secret-should-not-log",
+          ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1214-free",
+        },
+      );
+      expect(timeoutRes.status).toBe(200);
+      expect(
+        await timeoutRes.json<{ provider: string; fallback: { from: string; reason: string } }>(),
+      ).toMatchObject({
+        provider: "static",
+        fallback: { from: "deepseek", reason: "unavailable" },
+      });
+
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(new Response("model not found", { status: 404 })),
+      );
+      const httpRes = await handleAsk(
+        askRequest({ question: "Stack?", provider: "deepseek" }, "203.0.113.67"),
+        {
+          ASK_LLM_ENABLED: "true",
+          ORCAROUTER_API_KEY: "secret-should-not-log",
+          ORCAROUTER_MODEL: "deepseek/deepseek-v4.1-flash-1214-free",
+        },
+      );
+      expect(httpRes.status).toBe(200);
+      expect(
+        await httpRes.json<{ provider: string; fallback: { from: string; reason: string } }>(),
+      ).toMatchObject({
+        provider: "static",
+        fallback: { from: "deepseek", reason: "unavailable" },
+      });
+
+      const logs = logSpy.mock.calls.map((call) => String(call[0]));
+      expect(logs.some((line) => line.includes('"errorCode":"ORCAROUTER_MISSING_KEY"'))).toBe(true);
+      expect(logs.some((line) => line.includes('"errorCode":"ORCAROUTER_MODEL_MISMATCH"'))).toBe(
+        true,
+      );
+      expect(logs.some((line) => line.includes('"errorCode":"ORCAROUTER_TIMEOUT"'))).toBe(true);
+      expect(logs.some((line) => line.includes('"errorCode":"ORCAROUTER_HTTP_404"'))).toBe(true);
+      for (const line of logs) {
+        expect(line).not.toContain("secret-should-not-log");
+        expect(line).not.toContain("Stack?");
+        expect(line).not.toContain("model not found");
+      }
+    } finally {
+      logSpy.mockRestore();
+    }
   });
 
   it("returns model metadata for cloudflare and groq when mocked providers succeed", async () => {
