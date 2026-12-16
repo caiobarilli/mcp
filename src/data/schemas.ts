@@ -283,33 +283,16 @@ export type ArticlesData = z.infer<typeof ArticlesDataSchema>;
 export const PersonalSectionSchema = z.enum(["all", "origin", "personality"]);
 export type PersonalSection = z.infer<typeof PersonalSectionSchema>;
 
-const PersonalLanguageSchema = z
-  .object({
-    code: LocaleSchema,
-    name: LocalizedStringSchema,
-    level: LocalizedStringSchema,
-  })
-  .strict();
-
 export const PersonalDataSchema = z
   .object({
     origin: z
       .object({
         city: LocalizedStringSchema,
-        birth_year: z.number().int().min(1900).max(2100),
-      })
-      .strict(),
-    languages: z.array(PersonalLanguageSchema).min(1),
-    background: z
-      .object({
-        tech_origin_story: LocalizedStringSchema,
-        social_media_policy: LocalizedStringSchema,
       })
       .strict(),
     personality: z
       .object({
         core_values: z.array(LocalizedStringSchema).min(1),
-        described_as: z.array(LocalizedStringSchema).min(1),
         decision_making: LocalizedStringSchema,
       })
       .strict(),

@@ -87,6 +87,9 @@ describe("MCP Streamable HTTP protocol integration (workerd)", () => {
       expect(tool.annotations?.readOnlyHint).toBe(true);
       expect(tool.annotations?.openWorldHint).toBe(false);
       expect(tool.description ?? "").not.toMatch(/keepcloud|agronegociar|contabilizei/i);
+      expect(tool.description ?? "").not.toMatch(
+        /1988|birth|Portuguese native|English intermediate|tech origin story|social media|music, photography/i,
+      );
     }
   });
 

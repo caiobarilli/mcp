@@ -63,7 +63,7 @@ Todas as **10 ferramentas** são **somente leitura** (`readOnlyHint: true`, `ope
 | `get_project`      | `slug` (enum fechado dos 10 slugs), `lang?`                                                                                       | Estudo de caso estruturado: problema, solução, escopo de ownership, métricas públicas, destaques, ADRs, stack e links.                                                                                           |
 | `get_stack`        | `lang?`, `domain?`, `focus?` (`primary\|secondary\|exploring`)                                                                    | Matriz de tecnologias separando stack principal em produção, secundária/anterior e estudo ativo / exploração recente (ex.: Rust), vinculada aos `project_slugs`.                                                 |
 | `get_articles`     | `lang?`, `limit?` (`1..10`, padrão `3`), `offset?` (`>= 0`, padrão `0`), `category?`, `topic?`, `project?`, `featured?`, `query?` | Catálogo consolidado de **17 artigos no Medium** (`original_language: "pt-br"`) com paginação (`total`, `total_available`, `has_more`) e filtros combináveis.                                                    |
-| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality`, padrão `all`)                                                                    | Contexto público aprovado: origem (São Paulo, ano de nascimento `1988`), idiomas, história de origem em tecnologia, política de redes sociais, valores centrais e tomada de decisão.                             |
+| `get_personal`     | `lang?`, `section?` (`all\|origin\|personality`, padrão `all`)                                                                    | Contexto profissional público aprovado: localização (São Paulo), valores centrais e abordagem de tomada de decisão.                                                                                              |
 | `get_faq`          | `lang?`, `category?` (`all\|capability\|career\|collaboration\|profile`, padrão `all`), `include_policy?` (padrão `true`)         | FAQs curadas e `capability_policy` baseada em evidências separando `proven_production`, `project_experience` e `active_study`.                                                                                   |
 | `get_garden_topic` | `lang?`, `id?` (enum fechado dos 14 identificadores), `competency?`                                                               | Narrativas bilíngues completas dos 14 modais de competências do Portfolio Garden (consulta individual por id/competência ou índice compacto dos 14 tópicos).                                                     |
 | `get_achievements` | `lang?`                                                                                                                           | Marcos profissionais verificáveis (preservando status reais, como PRs abertos), ponto de virada na carreira e habilidades práticas fora de código.                                                               |
@@ -93,7 +93,7 @@ O catálogo do Medium consolida **17 artigos técnicos publicados** sobre homela
 3. _"Liste os projetos flagship do Caio com Laravel ou Terraform e informe quais estão ativos ou pausados."_
 4. _"Explique as decisões de arquitetura (ADRs) e o escopo de responsabilidade no Keeptask e no PHParrot."_
 5. _"Liste os artigos do Caio no Medium na categoria `devops-iac` ou ligados ao `phporto`, usando paginação para percorrer os 17 posts."_
-6. _"Apresente o contexto do Caio: origem (São Paulo, nascido em 1988), idiomas, valores centrais e trajetória técnica no Portfolio Garden."_
+6. _"Apresente o contexto profissional do Caio: localização (São Paulo), valores centrais, tomada de decisão e trajetória técnica no Portfolio Garden."_
 7. _"Com base na FAQ e na política de capacidades do Caio, o que é experiência comprovada em produção versus estudo ativo, e quais são seus principais marcos?"_
 
 ---
@@ -110,7 +110,7 @@ Todos os dados são empacotados estaticamente a partir de **10 arquivos JSON bil
 | `data/projects.json`     | 10 projetos documentados do portfólio com tier, status, métricas públicas, ADRs, escopo de ownership e links.                                                                                         |
 | `data/stack.json`        | Matriz tecnológica por domínio e foco (`primary`, `secondary`, `exploring`).                                                                                                                          |
 | `data/articles.json`     | 17 artigos consolidados do Medium (`original_language: "pt-br"`) com categorias, tópicos, séries, projetos relacionados e marcação `featured`.                                                        |
-| `data/personal.json`     | Origem pública aprovada (São Paulo, `birth_year: 1988`), idiomas, história de origem em tecnologia, política de redes sociais, valores centrais e tomada de decisão.                                  |
+| `data/personal.json`     | Localização pública aprovada (São Paulo), valores centrais e abordagem de tomada de decisão.                                                                                                          |
 | `data/garden.json`       | 14 modais bilíngues de competências do Portfolio Garden (PHP, JS/TS, Linux, Frontend, Cloud, Containers, Terraform, Laravel, Bancos de Dados, Arquitetura, APIs, Qualidade, CI/CD, IA Agêntica).      |
 | `data/faq.json`          | FAQs curadas e `capability_policy` baseada em evidências (`proven_production`, `project_experience`, `active_study`, `assessment_rules`).                                                             |
 | `data/achievements.json` | Marcos verificáveis (preservando status reais, como pull requests abertos), ponto de virada na carreira e habilidades práticas fora de código.                                                        |
@@ -147,7 +147,7 @@ Além de `/mcp`, o Worker expõe **`POST https://mcp.caiobarilli.workers.dev/ask
 Para manter o orçamento de tokens enxuto e evitar injetar histórico empregatício completo em perguntas genéricas, `/ask` carrega o contexto central do perfil técnico (`get_profile`, `get_stack`, `list_projects`, além de `get_articles` em destaque — ou resultados filtrados por palavra-chave / índice compacto dos 17 posts quando a pergunta envolve artigos) e injeta datasets adicionais sob demanda:
 
 - `get_experience` (filtrado para `primary`, `earlier`, `education` ou `certifications` — resumindo entregas técnicas e apontando para a página Experiência e currículos oficiais em PDF para histórico detalhado de empregadores/cargos)
-- `get_personal` (origem, ano de nascimento, idiomas, valores, tomada de decisão)
+- `get_personal` (localização, valores centrais, tomada de decisão)
 - `get_garden_topic` (recuperação seletiva do modal de competência pertinente do Portfolio Garden ou índice compacto)
 - `get_faq` (FAQs e política de capacidades)
 - `get_achievements` (marcos, ponto de virada e habilidades fora de código)

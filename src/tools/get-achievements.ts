@@ -46,7 +46,7 @@ export function registerGetAchievementsTool(server: McpServer): void {
     {
       title: "Get Caio Barilli Achievements & Milestones",
       description:
-        "Returns Caio Barilli's verifiable professional milestones (preserving accurate status such as open pull requests), career turning point, and practical non-coding skills (design, music, photography).",
+        "Returns Caio Barilli's verifiable professional milestones (preserving accurate status such as open pull requests), career turning point, and practical visual design skills.",
       inputSchema: GetAchievementsInputSchema,
       annotations: {
         readOnlyHint: true,

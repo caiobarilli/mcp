@@ -67,8 +67,8 @@
         "pt-br": "Para quais oportunidades e papéis o Caio está aberto?"
       },
       "answer": {
-        "en": "Positioned as Full Stack Engineer · DevOps · Agentic AI, with core specialties in PHP, Laravel, JavaScript, and TypeScript. Open to opportunities in Software Engineering, Full Stack Development, DevOps, Cloud, and Artificial Intelligence — remote, full-time (CLT), international, or freelance/contractor, from São Paulo (UTC-3) with intermediate English.",
-        "pt-br": "Posicionado como Full Stack Engineer · DevOps · Agentic AI, com especialidades primárias em PHP, Laravel, JavaScript e TypeScript. Aberto a oportunidades em Engenharia de Software, Desenvolvimento Full Stack, DevOps, Cloud e Inteligência Artificial — remoto, CLT, internacional ou freelance/PJ, a partir de São Paulo (UTC-3) com inglês intermediário."
+        "en": "Positioned as Full Stack Engineer · DevOps · Agentic AI, with core specialties in PHP, Laravel, JavaScript, and TypeScript. Open to opportunities in Software Engineering, Full Stack Development, DevOps, Cloud, and Artificial Intelligence — remote, full-time (CLT), international, or freelance/contractor, from São Paulo (UTC-3).",
+        "pt-br": "Posicionado como Full Stack Engineer · DevOps · Agentic AI, com especialidades primárias em PHP, Laravel, JavaScript e TypeScript. Aberto a oportunidades em Engenharia de Software, Desenvolvimento Full Stack, DevOps, Cloud e Inteligência Artificial — remoto, CLT, internacional ou freelance/PJ, a partir de São Paulo (UTC-3)."
       },
       "evidence_type": "fact",
       "tags": ["availability", "positioning", "remote", "hiring"]
@@ -156,48 +156,6 @@
       },
       "evidence_type": "fact",
       "tags": ["career", "tenure", "experience"]
-    },
-    {
-      "id": "languages-spoken",
-      "category": "profile",
-      "question": {
-        "en": "What languages does Caio speak?",
-        "pt-br": "Quais idiomas o Caio fala?"
-      },
-      "answer": {
-        "en": "Portuguese (native) and English (intermediate).",
-        "pt-br": "Português (nativo) e inglês (intermediário)."
-      },
-      "evidence_type": "fact",
-      "tags": ["languages", "english", "portuguese"]
-    },
-    {
-      "id": "work-style-and-collaboration",
-      "category": "collaboration",
-      "question": {
-        "en": "What work environment and communication style does Caio prefer?",
-        "pt-br": "Qual ambiente de trabalho e estilo de comunicação o Caio prefere?"
-      },
-      "answer": {
-        "en": "Values remote work flexibility, autonomy, and straightforward, respectful dialogue without excessive formality. Makes decisions by weighing different perspectives to reach a reasonable path toward a solid delivery.",
-        "pt-br": "Valoriza a flexibilidade do home office, autonomia e diálogo direto e respeitoso sem formalidade excessiva. Toma decisões considerando diferentes perspectivas para escolher o caminho mais razoável para uma boa entrega."
-      },
-      "evidence_type": "preference",
-      "tags": ["remote", "communication", "collaboration", "values"]
-    },
-    {
-      "id": "social-media-and-public-channels",
-      "category": "profile",
-      "question": {
-        "en": "Does Caio maintain personal social media profiles?",
-        "pt-br": "O Caio mantém perfis pessoais em redes sociais?"
-      },
-      "answer": {
-        "en": "No. Caio does not use social media for personal life; GitHub and LinkedIn are maintained exclusively for professional work.",
-        "pt-br": "Não. Caio não utiliza redes sociais para a vida pessoal; GitHub e LinkedIn são voltados exclusivamente à atuação profissional."
-      },
-      "evidence_type": "fact",
-      "tags": ["social-media", "privacy", "links"]
     },
     {
       "id": "open-source-projects",

@@ -52,6 +52,35 @@ const FORBIDDEN_PATTERNS: { label: string; pattern: RegExp; skipArticles?: boole
     pattern:
       /\b(ideal_weekend|small_pleasures|rest_style|calopsita|cockatiel|buchada|dobradinha|Trist[aã]o da Cunha|Tristan da Cunha)\b/i,
   },
+  {
+    label: "removed birth date and age details",
+    pattern: /\b1988\b|\bbirth_year\b|nascido em|born in \d{4}/i,
+  },
+  {
+    label: "removed family history and childhood details",
+    pattern:
+      /father's work|trabalho do pai|\bAtari\b|Master System|Mega Drive|\b386\b|\bSonic\b|tech_origin_story/i,
+  },
+  {
+    label: "removed personal social media preferences",
+    pattern:
+      /social_media_policy|social-media-and-public-channels|redes sociais para a vida pessoal|social media for personal life/i,
+  },
+  {
+    label: "removed personal communication preferences",
+    pattern:
+      /work-style-and-collaboration|without excessive formality|sem formalidade excessiva|flexibilidade do home office|remote work flexibility/i,
+  },
+  {
+    label: "removed spoken languages and proficiency levels",
+    pattern:
+      /languages-spoken|ingl[eê]s intermedi[aá]rio|intermediate English|Portugu[eê]s \(nativo\)|Portuguese \(native\)|Ingl[eê]s \(intermedi[aá]rio\)|English \(intermediate\)/i,
+  },
+  {
+    label: "removed non-professional personal habits, hobbies and traits",
+    pattern:
+      /\bdescribed_as\b|Easygoing and upbeat|De bem com a vida|keyboard instruments|instrumentos de teclado|interest in photography|interesse pr[aá]tico em fotografia/i,
+  },
 ];
 
 describe("NUNCA ENTRA blocklist & anti-injection guardrails", () => {

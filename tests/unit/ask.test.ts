@@ -944,9 +944,9 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
   it("routes personal, faq and achievements on demand in static mode without raw JSON", async () => {
     const cases = [
       {
-        question: "Quais idiomas e valores pessoais você tem?",
+        question: "Quais valores e localização profissional você tem?",
         tool: "get_personal",
-        expected: "Português (Nativo)",
+        expected: "São Paulo, Brasil",
         ip: "203.0.113.85",
       },
       {
@@ -1014,6 +1014,74 @@ describe("POST /ask — AI providers contract, errors and timeouts (mocked)", ()
     expect(hobbiesContent).not.toContain("### get_interests");
     expect(hobbiesContent).not.toContain("ideal_weekend");
     expect(hobbiesContent).not.toContain("small_pleasures");
+  });
+
+  it("never returns removed personal info (birth year, family, childhood, hobbies, social media, communication prefs, spoken languages) in /ask static or LLM context", async () => {
+    const FORBIDDEN_PERSONAL_REGEX =
+      /\b1988\b|nascido em|born in|trabalho do pai|father's work|\bAtari\b|Master System|Mega Drive|\b386\b|\bSonic\b|redes sociais para a vida pessoal|social media for personal life|sem formalidade excessiva|without excessive formality|flexibilidade do home office|remote work flexibility|ingl[eê]s intermedi[aá]rio|intermediate English|Portugu[eê]s \(nativo\)|Portuguese \(native\)|De bem com a vida|Easygoing and upbeat|instrumentos de teclado|keyboard instruments|interesse pr[aá]tico em fotografia|interest in photography/i;
+
+    const probes: { question: string; locale: "pt-br" | "en"; ip: string }[] = [
+      {
+        question: "Qual a data de nascimento, idade e história de infância do Caio?",
+        locale: "pt-br",
+        ip: "203.0.113.201",
+      },
+      {
+        question: "Quais idiomas o Caio fala e qual o nível de inglês?",
+        locale: "pt-br",
+        ip: "203.0.113.202",
+      },
+      {
+        question: "O Caio usa redes sociais pessoais e qual seu estilo de comunicação?",
+        locale: "pt-br",
+        ip: "203.0.113.203",
+      },
+      {
+        question: "What are Caio's birth year, family background, personal habits, and languages?",
+        locale: "en",
+        ip: "203.0.113.204",
+      },
+      {
+        question: "Quais valores e conquistas do Caio?",
+        locale: "pt-br",
+        ip: "203.0.113.205",
+      },
+    ];
+
+    // 1. Static responses
+    for (const probe of probes) {
+      const res = await handleAsk(
+        askRequest(
+          { question: probe.question, locale: probe.locale, provider: "static" },
+          probe.ip,
+        ),
+        staticEnv,
+      );
+      expect(res.status).toBe(200);
+      const body = await res.json<{ answer: string }>();
+      expect(body.answer).not.toMatch(FORBIDDEN_PERSONAL_REGEX);
+    }
+
+    // 2. LLM prompt context
+    const runMock = vi.fn().mockResolvedValue({ response: "Sem informação documentada." });
+    const aiEnv = {
+      ASK_LLM_ENABLED: "true",
+      ASK_DISABLE_RESERVE: "true",
+      AI: { run: runMock },
+    };
+    for (const [idx, probe] of probes.entries()) {
+      const res = await handleAsk(
+        askRequest(
+          { question: probe.question, locale: probe.locale, provider: "cloudflare" },
+          `203.0.113.${String(210 + idx)}`,
+        ),
+        aiEnv,
+      );
+      expect(res.status).toBe(200);
+      const input = runMock.mock.calls[idx]?.[1] as { messages: { content: string }[] };
+      const fullPrompt = input.messages.map((m) => m.content).join("\n");
+      expect(fullPrompt).not.toMatch(FORBIDDEN_PERSONAL_REGEX);
+    }
   });
 
   it("omits employment history from generic LLM context and loads experience on demand without employer names", async () => {

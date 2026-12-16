@@ -9,7 +9,7 @@ describe("data schemas and factual integrity", () => {
     expect(data.meta.locales).toEqual(["en", "pt-br"]);
     expect(data.projects.projects).toHaveLength(10);
     expect(data.articles.articles).toHaveLength(17);
-    expect(data.personal.languages).toHaveLength(2);
+    expect(data.personal.origin.city["pt-br"]).toBe("São Paulo, Brasil");
     expect(data.faq.faqs.length).toBeGreaterThanOrEqual(6);
     expect(data.garden.topics).toHaveLength(14);
     expect(data.achievements.milestones.length).toBeGreaterThanOrEqual(5);
@@ -41,22 +41,23 @@ describe("data schemas and factual integrity", () => {
     }
   });
 
-  it("enforces final personal interview corrections and privacy safeguards", () => {
+  it("enforces privacy safeguards and excludes removed personal content", () => {
     const data = getPortfolioData();
 
-    // Languages: Portuguese native, English intermediate
-    const pt = data.personal.languages.find((l) => l.code === "pt-br");
-    const en = data.personal.languages.find((l) => l.code === "en");
-    expect(pt?.level["pt-br"]).toBe("Nativo");
-    expect(en?.level["pt-br"]).toBe("Intermediário");
+    expect(data.personal.personality.core_values.length).toBeGreaterThan(0);
+    expect(data.personal.personality.decision_making["pt-br"].length).toBeGreaterThan(0);
+    expect("birth_year" in data.personal.origin).toBe(false);
+    expect("languages" in data.personal).toBe(false);
+    expect("background" in data.personal).toBe(false);
+    expect("described_as" in data.personal.personality).toBe(false);
 
-    // Personality: feliz, alegre, de bem com a vida, calmo
-    expect(data.personal.personality.described_as.map((d) => d["pt-br"])).toEqual([
-      "Feliz",
-      "Alegre",
-      "De bem com a vida",
-      "Calmo",
-    ]);
+    const faqIds = data.faq.faqs.map((item) => item.id);
+    expect(faqIds).not.toContain("languages-spoken");
+    expect(faqIds).not.toContain("work-style-and-collaboration");
+    expect(faqIds).not.toContain("social-media-and-public-channels");
+
+    const nonCodingAreas = data.achievements.non_coding_skills.map((item) => item.area.en);
+    expect(nonCodingAreas).toEqual(["Design"]);
 
     const hermesPr = data.achievements.milestones.find((m) => m.id === "hermes-agent-pr-160350");
     expect(hermesPr?.status).toBe("open_pr");
@@ -67,8 +68,6 @@ describe("data schemas and factual integrity", () => {
     expect(data.faq.capability_policy.proven_production).not.toContain("C#");
     expect(data.faq.capability_policy.proven_production).not.toContain("Java");
 
-    // Approved public birth year + remaining privacy safeguards (no ROM size, no home audio brands)
-    expect(data.personal.origin.birth_year).toBe(1988);
     const serialized = JSON.stringify({
       personal: data.personal,
       faq: data.faq,
@@ -77,6 +76,7 @@ describe("data schemas and factual integrity", () => {
     expect(serialized).not.toContain("40 GB");
     expect(serialized).not.toContain("Marshall");
     expect(serialized).not.toContain("Bose");
+    expect(serialized).not.toContain("1988");
   });
 
   it("enforces approved portfolio facts and corrections", () => {

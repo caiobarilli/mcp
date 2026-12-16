@@ -140,28 +140,8 @@
         "pt-br": "Design"
       },
       "summary": {
-        "en": "Practical background in drawing, visual design, and graphics tools.",
-        "pt-br": "Experiência prática com desenho, design visual e ferramentas gráficas."
-      }
-    },
-    {
-      "area": {
-        "en": "Music",
-        "pt-br": "Música"
-      },
-      "summary": {
-        "en": "Strong musical interest and experience with keyboard instruments.",
-        "pt-br": "Forte interesse musical e prática com instrumentos de teclado."
-      }
-    },
-    {
-      "area": {
-        "en": "Photography",
-        "pt-br": "Fotografia"
-      },
-      "summary": {
-        "en": "Practical interest in photography beyond software engineering.",
-        "pt-br": "Interesse prático em fotografia além da engenharia de software."
+        "en": "Practical background in visual design and graphics tools.",
+        "pt-br": "Experiência prática com design visual e ferramentas gráficas."
       }
     }
   ]

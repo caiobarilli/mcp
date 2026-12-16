@@ -394,11 +394,7 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
     return [];
   }
   const extra: Section[] = [];
-  if (
-    /pessoal|personal|origem|origin|\bidiomas?\b|spoken language|valor|value|personalidade|personality/i.test(
-      question,
-    )
-  ) {
+  if (/pessoal|personal|origem|origin|valor|value|decis[aã]o|decision/i.test(question)) {
     extra.push({ tool: "get_personal", data: handleGetPersonal({ lang, section: "all" }) });
   }
   const specificFaqTag = detectSpecificFaqTag(question);
@@ -408,7 +404,7 @@ function onDemandPersonalSections(lang: Locale, question?: string): Section[] {
       data: handleGetFaq({ lang, category: "all", tag: specificFaqTag, include_policy: false }),
     });
   } else if (
-    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role|open.?source|e-?commerce|larust|particip|involved|qualidade|quality|infraestrutura|infrastructure|cloud|nuvem/i.test(
+    /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|playwright|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|vaga|role|open.?source|e-?commerce|larust|particip|involved|qualidade|quality|infraestrutura|infrastructure|cloud|nuvem/i.test(
       question,
     )
   ) {
@@ -693,13 +689,12 @@ const SECTION_ROUTES: { match: RegExp; tool: SectionTool }[] = [
   },
   { match: /artigo|article|medium|post/i, tool: "get_articles" },
   {
-    match:
-      /pessoal|personal|origem|origin|idioma|spoken language|valor|value|personalidade|personality/i,
+    match: /pessoal|personal|origem|origin|valor|value|decis[aã]o|decision/i,
     tool: "get_personal",
   },
   {
     match:
-      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|redes sociais|social media|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|open.?source|e-?commerce|larust|particip|involved|qualidade d[eo] software|software quality|garante a qualidade|ensure.*quality|computa[cç][aã]o em nuvem|cloud computing|infraestrutura.*(nuvem|cloud)|infrastructure.*cloud|experi[eê]ncia.*(infraestrutura|cloud)/i,
+      /faq|consegue entregar|deliver|capacidade|capability|certifica[cç]|estuda|study|agentic|agentes?|ai agents?|orquestra|orchestrat|swarm|neon|hydrogen|antigravity|opendesign|litellm|finops|context engineering|engenharia de contexto|guardrail|arquitetura|architecture|clean architecture|solid|ddd|tdd|devsecops|wcag|acessibilidade|accessibility|lakehouse|dbt|trino|oportunidade|opportunit|disponib|availab|open.?source|e-?commerce|larust|particip|involved|qualidade d[eo] software|software quality|garante a qualidade|ensure.*quality|computa[cç][aã]o em nuvem|cloud computing|infraestrutura.*(nuvem|cloud)|infrastructure.*cloud|experi[eê]ncia.*(infraestrutura|cloud)/i,
     tool: "get_faq",
   },
   {
@@ -873,26 +868,15 @@ function formatStaticSection(section: Section, lang: AskLocale, question?: strin
 
   if (section.tool === "get_personal") {
     const data = section.data.data;
-    const lines: string[] = [isPt ? "Perfil pessoal:" : "Personal profile:"];
-    const origin = data["origin"] as { city: string; birth_year: number } | undefined;
+    const lines: string[] = [isPt ? "Contexto profissional:" : "Professional context:"];
+    const origin = data["origin"] as { city: string } | undefined;
     if (origin) {
-      lines.push(
-        `- ${isPt ? "Origem" : "Origin"}: ${origin.city} (${isPt ? "nascido em" : "born in"} ${String(origin.birth_year)}).`,
-      );
-    }
-    const languages = data["languages"] as { name: string; level: string }[] | undefined;
-    if (languages && languages.length > 0) {
-      lines.push(
-        `- ${isPt ? "Idiomas" : "Languages"}: ${languages.map((l) => `${l.name} (${l.level})`).join(", ")}`,
-      );
+      lines.push(`- ${isPt ? "Localização" : "Location"}: ${origin.city}.`);
     }
     const personality = data["personality"] as
-      { core_values: string[]; described_as: string[]; decision_making: string } | undefined;
+      { core_values: string[]; decision_making: string } | undefined;
     if (personality) {
       lines.push(`- ${isPt ? "Valores" : "Values"}: ${personality.core_values.join(", ")}`);
-      lines.push(
-        `- ${isPt ? "Personalidade" : "Personality"}: ${personality.described_as.join(", ")}`,
-      );
       lines.push(`- ${isPt ? "Decisão" : "Decision making"}: ${personality.decision_making}`);
     }
     return lines.join("\n");
